@@ -30,8 +30,8 @@ namespace EB
             var src = sk.prefab.transform; rig = new GameObject("Body").transform; rig.SetParent(transform, false); rig.localRotation = src.localRotation; rig.localScale = src.localScale; transform.localScale = new Vector3(l.height * l.width, l.height, l.height * l.width);
             var bones = new Transform[sk.bones.Count]; for (int i = 0; i < bones.Length; i++) { var b = sk.bones[i]; var t = new GameObject(b.name).transform; var pa = i == 0 ? rig : bones[sk.index[b.parent.name]]; t.SetParent(pa, false); t.localPosition = b.localPosition; t.localRotation = b.localRotation; t.localScale = b.localScale; bones[i] = t; B[b.name] = t; }
             var use = new List<string> { "head" }; void U(string pre, string n) { if (!string.IsNullOrEmpty(n) && n != "none") foreach (var q in n.Split('+')) use.Add(pre + q); }
-            U("out_", l.outfit); U("out_", l.extra); U("hair_", l.hair is "bald" ? "" : l.hair); U("beard_", l.beard); U("ears_", l.ears); U("horns_", l.horns); U("hat_", l.hat); U("wings_", l.wings); U("tail_", l.tail);
-            if (l.outfit == "golem") use.RemoveAll(x => x != "out_golem"); if (l.hat is "kabuto" or "hood") { use.RemoveAll(x => x.StartsWith("hair_") && !(x is "hair_long" or "hair_twin" or "hair_braids")); }
+            foreach (var q in l.outfit.Split('+')) if (sk.parts.ContainsKey("out_" + q)) use.Add("out_" + q); else { use.Add("out_" + (l.gearT != "" ? l.gearT : q) + "_t"); use.Add("out_" + (l.gearA != "" ? l.gearA : q) + "_a"); use.Add("out_" + (l.gearL != "" ? l.gearL : q) + "_l"); use.Add("out_" + (l.gearF != "" ? l.gearF : q) + "_f"); } U("out_", l.extra); U("hair_", l.hair is "bald" ? "" : l.hair); U("beard_", l.beard); U("ears_", l.ears); U("horns_", l.horns); U("hat_", l.hat); U("wings_", l.wings); U("tail_", l.tail);
+            if (l.outfit == "golem") use.RemoveAll(x => x != "out_golem"); if (l.hat is "kabuto" or "hood" or "hood2" or "kabuto2") { use.RemoveAll(x => x.StartsWith("hair_") && !(x is "hair_long" or "hair_twin" or "hair_braids")); }
             var parts = use.Select(n => { if (sk.parts.TryGetValue(n, out var p)) return p; Debug.LogError($"[EB] missing part {n} on {l.build}"); return null; }).Where(p => p != null).ToList(); int nv = parts.Sum(p => p.v.Length), nt = parts.Sum(p => p.t.Length); var V = new Vector3[nv]; var N = new Vector3[nv]; var C = new Color32[nv]; var UV = new Vector2[nv]; var W = new BoneWeight[nv]; var T = new int[nt]; int o = 0, ot = 0;
             foreach (var p in parts)
             {
@@ -46,7 +46,7 @@ namespace EB
         }
         public void Repaint()
         {
-            var l = look; if (pal) Destroy(pal); pal = PaletteBuilder.Build(l); mat.SetTexture("_Pal", pal); mat.SetColor("_EyeCol", PaletteBuilder.Hex(l.eye)); mat.SetColor("_InkCol", Color.Lerp(new Color(.10f, .05f, .10f), PaletteBuilder.Hex(l.hairCol), .12f)); mat.SetFloat("_MarkCell", Mathf.Max(0, l.mark)); var mc = PaletteBuilder.Hex(l.markCol); mc.a = l.mark < 0 ? 0 : .88f; mat.SetColor("_MarkCol", mc); mat.SetVector("_FaceCell", new Vector4(l.face, 0, l.slit ? 1 : 0, l.eyeGlow));
+            var l = look; if (pal) Destroy(pal); pal = PaletteBuilder.Build(l); mat.SetTexture("_Pal", pal); mat.SetColor("_EyeCol", PaletteBuilder.Hex(l.eye)); mat.SetColor("_InkCol", Color.Lerp(new Color(.10f, .05f, .08f), PaletteBuilder.Hex(l.hairCol), .10f)); mat.SetFloat("_MarkCell", Mathf.Max(0, l.mark)); var mc = PaletteBuilder.Hex(l.markCol); mc.a = l.mark < 0 ? 0 : .88f; mat.SetColor("_MarkCol", mc); mat.SetVector("_FaceCell", new Vector4(l.face, 0, l.slit ? 1 : 0, l.eyeGlow));
         }
         void Clips(string build)
         {
@@ -57,7 +57,7 @@ namespace EB
         Vector3 L(float x, float y, float z) => new(sk.flip ? -x : x, y, z);
         const float DX = .6691f, DZ = -.7431f;
         void Weapons() { weapon = weapon2 = tip = tip2 = null; string w = look.weapon; if (w is "bow" or "tome") weapon2 = Attach(w, "L"); else if (!string.IsNullOrEmpty(w)) weapon = Attach(w, "R"); if (look.offhand != "") weapon2 = Attach(look.offhand, "L"); Marks(weapon, w, out hilt, out tip); Marks(weapon2, look.offhand == "" ? w : look.offhand, out hilt2, out tip2); }
-        void Marks(Transform w, string n, out Transform a, out Transform b) { a = b = null; if (!w) return; float l = n switch { "katana" => .95f, "odachi" => 1.45f, "dagger" => .38f, "greataxe" => .95f, "sword" => .86f, "staff" => 1.05f, "druidstaff" => 1.05f, "scythe" => 1.0f, "rapier" => .95f, "spear" => 1.32f, "club" => 1.1f, "hammer" => .5f, "fists" => .16f, _ => .5f }; a = new GameObject("hilt").transform; a.SetParent(w, false); a.localPosition = new(0, 0, n == "fists" ? 0 : l * .28f); b = new GameObject("tip").transform; b.SetParent(w, false); b.localPosition = new(0, n == "scythe" ? -.5f : 0, l); }
+        void Marks(Transform w, string n, out Transform a, out Transform b) { a = b = null; if (!w) return; float l = n switch { "katana" or "kissaki" => 1.12f, "odachi" => 1.5f, "greatsword" => 1.3f, "dagger" => .39f, "sickle" => .42f, "greataxe" => .9f, "maul" => .74f, "sword" => .94f, "staff" or "druidstaff" => 1.1f, "scythe" => 1.0f, "rapier" => 1.02f, "spear" => 1.36f, "glaive" => 1.42f, "club" => .92f, "hammer" => .48f, "fists" => .16f, "fan" or "tome" => .33f, _ => .5f }; a = new GameObject("hilt").transform; a.SetParent(w, false); a.localPosition = new(0, 0, n == "fists" ? 0 : l * .28f); b = new GameObject("tip").transform; b.SetParent(w, false); b.localPosition = new(0, n == "scythe" ? -.5f : 0, l); }
         Transform Attach(string n, string sd)
         {
             var src = Catalog.Prefab("weapons").GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(m => m.name == "w_" + n); if (!src) { Debug.LogError("[EB] no weapon " + n); return null; }

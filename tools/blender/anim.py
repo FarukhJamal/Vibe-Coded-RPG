@@ -85,6 +85,9 @@ def stance(k):
     b=ST[k]; g=A(b.get('LH',BASE['LH']))
     def f(p): s=sn(p); s2=sn(p-.12); return mix(b,dict(H=tuple(A(b['H'])+A([0,0,-.008+.008*s])),C=tuple(A(b['C'])+A([1.6*s,0,0])),RH=tuple(A(b['RH'])+A([0,0,.018*s2])),LH=tuple(g+A([0,0,.018*s2]))))
     return f
+POSE=dict(H=(-.035,0,-.012),HR=(0,-12,-4),C=(-3,14,5),L=(0,20,0),RF=(-.13,-.03,0),RT=(-14,0,0),LF=(.17,.13,0),LT=(26,0,0),RP=(-.55,-1,-.2),LP=(.55,-1,-.2))
+clip('pose_blade',2.6,fn=lambda p:mix(POSE,dict(RH=(-.50,.26,-.86),RB=(.52,.50,-.70),RE=(-.10,.45,-.9),LH=(.42,.02,-.97),C=(-3+1.2*sn(p),14,5))),loop=True)
+clip('pose_calm',2.6,fn=lambda p:mix(POSE,dict(RH=(-.44,.12,-.97),RB=(-.1,.35,-.95),RE=(.1,.6,-.8),LH=(.42,.10,-.96),C=(-3+1.2*sn(p),14,5))),loop=True)
 for k in ST: clip('idle_'+k,2.6,fn=stance(k),loop=True)
 clip('idle',3.2,fn=lambda p:dict(H=(.012*sn(p),0,-.006+.005*sn(p*2)),HR=(0,0,-1.2*sn(p)),C=(1.3*sn(p*2),0,1.0*sn(p)),RH=(-.5,.09,-.96+.014*sn(p*2-.1)),LH=(.5,.09,-.96+.014*sn(p*2-.1)),L=(0,3*sn(p),0)),loop=True)
 # ---- locomotion --------------------------------------------------------------------

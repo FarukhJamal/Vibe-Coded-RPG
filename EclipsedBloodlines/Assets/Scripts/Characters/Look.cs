@@ -10,7 +10,7 @@ namespace EB
     [Serializable]
     public class Look
     {
-        public string build = "masc", outfit = "villager", hair = "short", beard = "", ears = "human", horns = "", hat = "", wings = "", tail = "", extra = "", weapon = "", offhand = "";
+        public string build = "masc", outfit = "villager", hair = "short", beard = "", ears = "human", horns = "", hat = "", wings = "", tail = "", extra = "", gearT = "", gearA = "", gearL = "", gearF = "", weapon = "", offhand = "";
         public float height = 1, width = 1; public int face, mark = -1; public bool slit; public float eyeGlow;
         public string skin = "f3c9a8", hairCol = "3a2a3c", eye = "7a4ad8", markCol = "c8303a", cloth = "5a3a8c,2c2450,c8a24a,4a3050,b03a4a", glow = "8fd8ff", glow2 = "b080ff", fur = "f0e6d8,c86a3a", horn = "e8dcc0", scale = "4a8a7a", membrane = "6a3050", feather = "f4f4ff", leather = "6a4632", metal = "b8bccc", gold = "e0b050", blade = "e4ecf8";
         public Look Clone() => (Look)MemberwiseClone();

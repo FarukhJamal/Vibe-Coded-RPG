@@ -20,6 +20,7 @@ namespace EclipsedBloodlines.EditorTools
         {
             if (assetPath.StartsWith("Assets/Resources/UI")) { var u = (TextureImporter)assetImporter; u.textureType = TextureImporterType.Default; u.npotScale = TextureImporterNPOTScale.None; u.alphaIsTransparency = true; u.mipmapEnabled = Path.GetFileName(assetPath).StartsWith("i_"); u.wrapMode = TextureWrapMode.Clamp; u.textureCompression = TextureImporterCompression.Uncompressed; u.sRGBTexture = true; return; }
             if (!assetPath.StartsWith("Assets/Art/Textures")) return; var t = (TextureImporter)assetImporter; var n = Path.GetFileNameWithoutExtension(assetPath);
+            if (n == "patterns") { t.sRGBTexture = false; t.textureShape = TextureImporterShape.Texture2DArray; var ts = new TextureImporterSettings(); t.ReadTextureSettings(ts); ts.flipbookColumns = 6; ts.flipbookRows = 3; t.SetTextureSettings(ts); t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 6; t.mipmapEnabled = true; t.maxTextureSize = 4096; t.npotScale = TextureImporterNPOTScale.None; t.textureCompression = TextureImporterCompression.CompressedHQ; return; }
             t.sRGBTexture = n != "noise" && n != "clouds" && n != "faces" && n != "marks"; if (n == "faces" || n == "marks") { t.maxTextureSize = 4096; t.textureCompression = TextureImporterCompression.CompressedHQ; t.wrapMode = TextureWrapMode.Clamp; t.anisoLevel = 4; t.alphaIsTransparency = false; t.mipmapEnabled = true; return; } t.wrapMode = n.StartsWith("leaf") || n == "grass" ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; t.anisoLevel = 6; t.mipmapEnabled = true; t.maxTextureSize = 1024; t.alphaIsTransparency = false;
             if (n.StartsWith("leaf") || n == "grass") { t.mipMapsPreserveCoverage = true; t.alphaTestReferenceValue = .42f; }
             if (n == "noise" || n == "clouds") t.textureCompression = TextureImporterCompression.Uncompressed;
@@ -54,7 +55,7 @@ namespace EclipsedBloodlines.EditorTools
             Leaf("petal", null, C("ffffff"), C("999999"), C("707070"), .8f, 0); Leaf("bloom_a", null, C("e8322e"), C("a01838"), C("ff5040"), .8f, 0); Leaf("bloom_b", null, C("ffd23f"), C("c08020"), C("ffd040"), .8f, 0); Leaf("bloom", null, C("ffffff"), C("b0a0c0"), C("909090"), .8f, 0); Leaf("banner", "banner", C("6a35c8"), C("4a2090"), C("7040d0"), 1.2f, 0); Leaf("grass", "grass", C("ffffff"), C("88aa66"), C("a0b040"));
             var t = Make("terrain", "EB/Terrain"); t.SetTexture("_Grass", Tex("g_grass")); t.SetTexture("_Path", Tex("g_cobble")); t.SetTexture("_Dirt", Tex("g_dirt")); t.SetTexture("_Rock", Tex("rock")); EditorUtility.SetDirty(t);
             Make("grassfield", "EB/Grass"); Make("water", "EB/Water"); Make("waterfall", "EB/Water").SetFloat("_Fall", 1); Make("sky", "EB/Sky").SetTexture("_Clouds", Tex("clouds"));
-            var ch = Make("toon", "EB/Toon"); ch.SetTexture("_Face", Tex("faces")); ch.SetTexture("_Marks", Tex("marks")); EditorUtility.SetDirty(ch);
+            var ch = Make("toon", "EB/Toon"); ch.SetTexture("_Face", Tex("faces")); ch.SetTexture("_Marks", Tex("marks")); ch.SetTexture("_Pat", AssetDatabase.LoadAssetAtPath<Texture2DArray>("Assets/Art/Textures/patterns.png")); EditorUtility.SetDirty(ch);
             AssetDatabase.SaveAssets();
         }
 

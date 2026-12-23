@@ -211,7 +211,7 @@ def weapons():
         c.tube([(0,-a,0),(0,-b,0)],r,'c',K(slot),seg=8)
         if wrap is not None: n=int(abs(b-a)/.022); [c.tube([(math.cos(t)*(r+.002),-a-(b-a)*(i+.5+.4*math.sin(t+i%2*3.14))/n,math.sin(t)*(r+.002)) for t in np.linspace(0,TAU,9)],.0035,'c',K(wrap),seg=4,caps=False) for i in range(n)]
     def disc(c,y,r,slot=GO,th=.008): c.lathe([(0,-th),(r,-th),(r,th),(0,th)],'c',K(slot),(0,-y,0),seg=16,R=rotx(math.pi/2))
-    c=new(); grip(c,-.14,.12); disc(c,.13,.042); blade(c,.14,.78,.034,.005,.075,tip=.08); c.lathe([(.018,-.01),(.018,.01),(0,.014)],'c',K(GO),(0,.14,0),seg=8,R=rotx(-math.pi/2)); W['katana']=c
+    c=new(); grip(c,-.14,.12); disc(c,.13,.042); blade(c,.14,.98,.031,.0048,.105,tip=.07,ne=22); c.tube([(0,-.150-.02*0,0),(0,-.165,0)],.0165,'c',K(GO),seg=8); c.lathe([(.018,-.01),(.018,.01),(0,.014)],'c',K(GO),(0,.14,0),seg=8,R=rotx(-math.pi/2)); W['katana']=c
     c=new(); grip(c,-.16,.13,.016); disc(c,.14,.055); blade(c,.15,1.25,.052,.007,.12,tip=.08); [c.lathe([(.05,-.006),(.058,0),(.05,.006)],'c',K(GO),(0,-.16-.02*i,0),seg=12,R=rotx(math.pi/2)) for i in range(2)]; W['odachi']=c
     c=new(); grip(c,-.055,.06,.012,LE,CC); disc(c,.065,.026,ME); blade(c,.07,.3,.032,.0045,-.03,tip=.35); c.tube([(0,.055+.02+math.cos(t)*.018,math.sin(t)*.018) for t in np.linspace(0,TAU,13)],.005,'c',K(ME),seg=5,caps=False); W['dagger']=c
     c=new(); grip(c,-.5,.62,.019,WD,None); grip(c,-.12,.12,.021,LE,CC); [c.lathe([(.03,-.02),(.036,0),(.03,.02)],'c',K(GO),(0,-y,0),seg=10,R=rotx(math.pi/2)) for y in (-.5,.45,.72)]
