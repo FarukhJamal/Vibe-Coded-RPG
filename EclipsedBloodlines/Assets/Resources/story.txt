@@ -1,0 +1,1306 @@
+// ============================================================ MOONVEIL SANCTUARY
+npc g_kitsune "Lady Tamayori" voice:1.15
+node early [q:lamp,!q:lamp=3]
+"Awake, and already walking. How enterprising. Finish what you were doing first, little thread. I have waited three hundred years; I can wait for you to tidy up."
+node meet [q:lamp=3]
+"There you are. Do come closer. I want to see whose eyes they gave you."
+(race:kitsune) "Mine. Oh, that is unkind of them. That is very nearly funny."
+(!race:kitsune) "Hm. A {race} face. Underneath it, eleven others, all holding their breath."
+me: "Who are you? Where is this?"
+"Tamayori, nine tails, keeper of Moonveil. This is a sanctuary, which is a polite word for a place where people put what they cannot look at."
+> "And what am I?" -> .what
+> "Something here can't look at me?" -> .what
+node .what
+"You are a Kin-weaver. Blood of any people will answer you, if its keeper lets it. There has been one other."
+"The moon is going out again. Slowly, this time, from the edges. The hollow things you met on the bridge are what falls off it."
+> "What happened to the other one?" -> .other
+> "Tell me how to stop it." -> .stop
+node .other
+"That is the question, isn't it? Twelve peoples, twelve answers. I could give you mine, but I am a fox. You would have to spend a week finding out which half was true."
+> "Then who should I ask?" -> .stop
+node .stop
+"Twelve guardians hold the seal, one for each people. Ask them what they remember. When they lie, and they will, ask harder."
+"Start close. Blossomwind lights a lamp every dawn and has forgotten why. Emeraldspirit sings a song with a hole in it. I have opened both roads."
+"Come back when you have heard both, and I will tell you something true. One thing. I am rationing."
+node wait [!g_kitsune,!q:tails=2,!q:tails=3]
+"Both halves, I said. A lamp and a song. You cannot trick a fox with half a story; we invented it."
+> "Any advice?" -> .advice
+> "I'll be back."
+node .advice
+"Watch their shoulders, not their weapons. Everyone here has been carrying something for three hundred years, and it shows before they swing."
+node ready [q:tails=2]
+"You smell of lamp-oil and moss. So. What did they tell you?"
+me: "That there was a thirteenth. That everyone agreed to leave him out."
+"Yes. We are very good at agreeing."
+> "You promised me something true." -> .true
+> "You knew all along." -> .true
+node .true
+"I did. But a fox's truth is only worth what it costs. Hold still, and I shall make it cost something. Three of me ought to do."
+> "Then let's begin." {fight:g_kitsune}
+> "Give me a moment."
+node duel [q:tails=3]
+"Are you warm enough now? I was beginning to feel sincere, and it is dreadful for the complexion."
+> "Three of you, one of me. Fair." {fight:g_kitsune}
+> "Not yet."
+node oath [g_kitsune,!oath:kitsune]
+"A child. There, I have said it twice in one day. We made him together, all twelve of us, to carry the Concord in his blood. When the moon dimmed we were frightened, and he was small, and there was a room with a lock."
+"And you? You are the apology. A shard of him, woven again. We thought that if we sent someone in his own shape, he might open the door from the inside."
+> "You could have asked me." -> .asked
+> "Will you help me, then?" -> .swear
+node .asked
+"We could have asked him, too. You are noticing a pattern. Good."
+> "Swear you won't do it again." -> .swear
+node .swear {oath:kitsune,rep:kitsune+2}
+"I swear it, by the one tail I have never told a lie on. When you stand in front of him, say my name first."
+"Collect the others while you are about it. Beaten is not the same as sorry. When each of them has lost, go back and ask them to swear. Eight oaths would be enough to mean something."
+"I have opened the road to Scarlet Blade Province. Three courts lie beyond it. Take them in any order. They all think they are the first."
+node after [g_kitsune]
+"Eight tails and a clear conscience. I feel positively draughty."
+(ending:mend) "He came by, you know. He asked if the owls were real. I said that depended on the owl."
+> "About the red moon, and the two cups you set out." [g_vampire,!q:fx_crimson,!done:fx_crimson] -> .cups
+> "What should I do next?" -> .next
+> "Goodbye, Lady Tamayori."
+node .cups {quest:fx_crimson}
+"Oh. You have been drinking with Akahane. My sister married into that house. The first of the crimson foxes, and the best of us at cards."
+"One cup is mine. The other has been full for three centuries. It stands above the old pond, west of the lamp. Take it. I think she would like to be asked for."
+node .next
+(!g_hobgoblin) "Kurogane still drills an army in Scarlet Blade. Someone ought to tell them it is over."
+(!g_dwarf) "Brunda is under Ironheart, hammering at the same door. She will respect you if you are rude."
+(!g_vampire) "Akahane is at the Crimson Moon Estate, being hospitable. Take care with that."
+(g_hobgoblin,g_dwarf,g_vampire,!g_demon) "Down, now. Azhkar guards the bottom of a very long stair, and has not once complained. Worry about people who do not complain."
+(g_hobgoblin,g_dwarf,g_vampire,!g_celestial) "Up. The Choir will apologise to you before you have opened your mouth. Don't let it work."
+(g_demon,g_celestial,!g_sovereign) "The arch behind the main hall is not only an arch any more. Rest first. Then go and see him."
+(g_sovereign) "Next? Dear thing. Have some tea."
+
+npc koto "Koto" voice:1.45
+node owls [q:owls]
+"Did you do the owl yet? You have to look where it's looking. That's the entire trick. Don't tell anyone I told you."
+node owlsdone [q:owls=3]
+"You found it! It was my whole treasure! Well, it was somebody's treasure. I was looking after it by not telling anyone."
+node first [!done:lamp]
+"You're the one from under the shrine! I'm Koto. I'm in charge of the lamp when nobody else is."
+"You have to touch it. It's not scary. If you fall over, it catches you, and you get to try again."
+> "Thank you, Koto."
+node hub
+(form:crimsonkitsune) "Your tails are RED. Can I have red? How long did it take?"
+(!form:crimsonkitsune) "Lady Tamayori says if I count all the owls I'll get a second tail. I think she's lying, but I'm on fourteen."
+(race:kitsune) "Yours is so fluffy. Do you brush it, or does it just do that?"
+> "What are the owls looking at?" [!q:owls,!done:owls] {quest:owls} -> .owls
+> "Keep counting."
+node .owls
+"That's what NOBODY asks! They're not the same. Each one looks at the next one, and the last one looks at a secret. The first one's right behind you."
+
+npc hanae "Hanae" voice:1.2
+node hub
+(race:goblin) "Cousin! For you, the goblin price. It is the same price, but I wink."
+(!race:goblin) "Welcome, welcome. Everything here fell off something. I do not ask what, and I would take it as a kindness if you did not either."
+(rep:goblin>=2) "And how is my favourite customer? Fifteen percent off how, that's how."
+> "Show me what you have." {shop:moon}
+> "Why run a shop in a sanctuary?" -> .why
+> "Just looking."
+node .why
+"Because people who have come here to forget things always leave something behind. And then other people come wanting it. It is practically a holy calling."
+
+npc hagga "Hagga" voice:.8
+node hub
+(race:dwarf) "Finally, someone who will hold it properly. Mates' rates on the anvil."
+(!race:dwarf) "Mind the sparks. That's not a warning, they're expensive."
+(g_dwarf) "You beat Brunda? With THAT? Give it here. If you're going to embarrass the Undermountain, do it with a straight edge."
+> "Temper something for me." {forge}
+> "What do you need?" -> .need
+> "Later."
+node .need
+"Moonsteel. It turns up in chests, in golems, and in the pockets of people who say they've never seen any. For the third tempering I need an Eclipse Tear as well. The guardians have those. They'll not give them up for asking."
+
+npc genji "Old Genji" voice:.75
+node first [!met_genji] {flag:met_genji}
+"Hm. You stand like a {class}. Whoever made you paid attention."
+"Guard with the right hand. If you raise it at the very instant the blow lands, the blow becomes their problem. We call that a parry. Everyone else calls it luck."
+"A gold ring at your feet means step aside. A red one means step aside sooner. No guard will stop a red one."
+> "Teach me." {train}
+> "I'll remember."
+node hub
+"Every level is a point. A point spent on what you already use is worth two spent on what you admire."
+(lv>=8) "You no longer look at your feet. Good. They were never going anywhere without you."
+> "I want to practise my techniques." {train}
+> "Tell me about breaking a foe's stance." -> .poise
+> "Thank you, teacher."
+node .poise
+"Everyone has a balance. Heavy blows and parries spend it. When it is gone they will kneel, and for a little while every strike counts for more. Even a guardian kneels. It is good for them."
+
+npc ume "Sister Ume" voice:1.0
+node first [!met_ume] {flag:met_ume}
+"Mind the glyph, it is older than the floor. I am Ume, the Twinbinder. I was two people once. It took me a century to stop interrupting myself."
+"This is the Shrine of Two Bloods. When you carry two bloodlines and a memory they share, bring them here. I will introduce them."
+> "What happens to me when they meet?" -> .risk
+> "Can you change how I look?" -> .look
+> "I'll come back."
+node .risk
+"You become a third thing. Not half and half. People are always so disappointed that it isn't half and half. It can be set aside and taken up again as you please, once you have met it."
+> "Show me the shrine." {fuse}
+> "I'll think about it."
+node .look
+"Easily. A face is only the first thing you say. You may say something else."
+> "Then let me choose again." {restyle}
+> "Another time."
+node witness [q:witness=2]
+"You went, and you let them look at you. How was it?"
+> "They weren't afraid." {rep:revenant+1}
+> "They were, a little. Then they weren't."
+node hub
+(fusions>=1) "I can hear both of you in there. Getting on, I hope?"
+(!fusions>=1,bloods>=2) "You carry more than one people now. They will want a memory in common. Listen to what the keepers let slip."
+(!bloods>=2) "One bloodline is a solo. Come back when you have a duet."
+> "Open the shrine." {fuse}
+> "I'd like a new face." {restyle}
+> "How do I find a shared memory?" -> .memory
+> "Is there anything I can do for you?" [fusions>=1,!q:witness,!done:witness] -> .witness
+> "Be well, Sister."
+node .memory
+(blood:goblin,!done:fx_phantom) "Goblins and vampires: ask Grub in Hollowroot what he used to carry."
+(blood:hobgoblin,!done:fx_titan) "Hobgoblins and ogres: Kordo, at the Scarlet forge, has a story about a blank flag."
+(blood:vampire,!done:fx_oni) "Ogres and vampires: Isolde remembers a very large dinner guest."
+(blood:vampire,!done:fx_crimson) "Foxes and vampires: Lady Tamayori. Be gentle about it."
+(blood:revenant,!done:fx_sylvan) "Elves and revenants: Shiori hums something in her sleep."
+(blood:human,!done:fx_dawn) "Humans and celestials: ask Reika who lights the lamp when she is tired."
+(blood:dwarf,!done:fx_forge) "Dwarves and demons: Torvin will not talk about the torn page. Make him."
+(blood:dragonkin,!done:fx_dragononi) "Ogres and dragonkin: Skarn keeps the bones at Skyreach."
+(blood:celestial,!done:fx_astral) "Dragonkin and celestials: Mikazu fell with a map in his hand."
+(blood:celestial,blood:demon,!done:fx_seraph) "Celestials and demons. ...Seren will know. It was her handwriting."
+"Every joining began as something two peoples did together, before they agreed to forget it."
+node .witness {quest:witness}
+"There are two people who have never seen a third thing and been told it was all right. Morrow, among the bones in Hollowroot. And little Enma, in the Underworld. Go to them in a fused form, or don't, but tell them what you are."
+
+npc rin "Rin" voice:1.1
+node cit [g_rin,!rin_ally,g_demon]
+"Took you long enough. I was going to go in by myself, and then I thought about it for eleven hours."
+(oaths>=8) "Tamayori says you've got enough of them to swear. That there might be another way to end it. I'd like that. I'm tired of being good at this."
+(!oaths>=8) "Tamayori said to tell you: beaten isn't sorry. If you haven't gone back and asked the guardians to swear, you've only got a sword to offer him. Eight oaths, she said."
+> "Come with me." {join} -> .join
+> "I have to do this alone." -> .alone
+node .join
+"Finally. I'll take the left. I always take the left."
+node .alone
+"No you don't. But I'll hold the stairs. If you change your mind, I'll be right here, being right."
+node cit2 [g_demon]
+"Left side's mine. Go on, I'm right behind you."
+node first [!met_rin] {flag:met_rin}
+"So you're what was under the shrine. I'm Rin. I've trained for eleven years to be the one who goes and talks to the guardians."
+"Then last night a hole opens in the floor, and it's you."
+> "I didn't ask for this." -> .same
+> "You can still come along." -> .along
+> "Maybe they wanted someone taller." -> .joke
+node .same
+"No. Nobody asked you, did they? ...That's worse, actually. Fine. Hollows on the road ahead. Try not to die before I've beaten you."
+node .along {flag:rin_kind}
+"I don't come along. I go ahead. ...But you didn't have to say it, and you did. Hollows on the road. Watch the one with the long arms."
+node .joke
+"Ha. All right. One point to the hole in the floor. Hollows on the road ahead. We'll see how funny you are after."
+node hub
+(clear:m_first) "Not bad. You drop your shoulder before a heavy swing. I'm only telling you because I want to win fairly."
+(!clear:m_first) "They're just down the road. You can hear them. It's like someone trying to remember a word."
+(done:lamp) "I'm heading for Scarlet Blade, the long way. When you get there, find the practice ground in the west. Bring everything."
+> "See you there." [done:lamp,!q:rival] {quest:rival}
+> "Right."
+
+// ------------------------------------------------------------ quests at Moonveil
+quest lamp main "A Lamp in the Fog" in:moonveil next:daughter
+desc "Something made of twelve peoples has woken beneath Moonveil. Begin with the light."
+stage lamp lamp_moon "Kindle the Moonveil Lamp"
+stage clear m_first "Clear the hollows from the pilgrim road"
+stage clear m_bridge "Clear the way to the fox shrine in the west"
+stage talk g_kitsune "Speak with Lady Tamayori"
+reward xp:60 coin:40
+
+quest tails main "Both Halves of a Story" in:moonveil
+desc "Lady Tamayori has promised one true thing to anyone who has heard both the lamp and the song."
+stage beat g_human @blossomwind "Hear Reika's half in Blossomwind Village"
+stage beat g_elf @emerald "Hear Ilyrien's half in Emeraldspirit Forest"
+stage talk g_kitsune "Return to Lady Tamayori"
+stage beat g_kitsune "Make the fox tell the truth"
+reward xp:160 coin:80 quest:physician quest:lock quest:courts quest:banner
+
+quest courts main "Three Courts, One Page" in:scarlet
+desc "The soldier who guarded the seal, the smith who forged it, and the physician who signed for it."
+stage beat g_hobgoblin @scarlet "Answer Kurogane in Scarlet Blade Province"
+stage beat g_dwarf @ironheart "Answer Brunda in the Ironheart Mountains"
+stage beat g_vampire @crimson "Answer Akahane at the Crimson Moon Estate"
+reward xp:200 give:tear quest:above quest:thirteenth quest:below
+
+quest thirteenth main "The Thirteenth Chair" in:citadel
+desc "Below, a vow. Above, a verdict. Behind both, a room with a lock, and someone who has kept it tidy."
+stage beat g_demon @ashen "Answer Azhkar in the Ashen Underworld"
+stage beat g_celestial @heights "Answer Hoshimiya in the Celestial Heights"
+stage goto citadel "Pass through the arch behind Moonveil's main hall"
+stage lamp lamp_last "Kindle the Last Lamp"
+stage beat g_sovereign "Meet the thirteenth"
+reward xp:400
+
+quest owls hidden "Where the Owls Look" in:moonveil from:koto
+desc "Koto has noticed that the stone owls are not looking at nothing."
+stage use owl1 "Follow the first owl's gaze, near the lamp"
+stage use owl2 "Follow the second owl's gaze, before the main hall"
+stage use owl3 "Find what the last owl is guarding, by the eastern storehouse"
+stage talk koto "Tell Koto"
+reward xp:80 coin:60 give:tear rep:kitsune+1
+
+quest witness fusion "To Be Looked At" in:moonveil from:ume
+desc "Two people have never seen a third thing and been told it was all right. Only someone who has been through the shrine can tell them."
+stage talk morrow @hollowroot "Show yourself to Morrow in Hollowroot"
+stage talk enma @ashen "Show yourself to Enma in the Ashen Underworld"
+stage talk ume "Return to Sister Ume"
+reward xp:250 give:tear*2 coin:150
+
+quest fx_crimson fusion "The Second Cup" in:moonveil from:g_kitsune
+desc "Tamayori's sister married into the Crimson Moon. Her cup has stood full for three hundred years."
+stage use redcup "Take the second cup above the old pond"
+stage fuse crimsonkitsune "Join fox and vampire at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ BLOSSOMWIND VILLAGE
+npc kiyo "Elder Kiyo" voice:.95
+node start [q:daughter=0]
+"Tamayori's thread, come to tug on us. Forgive me, I would offer you tea, but there are hollows in the hay barn and my granddaughter is behind them."
+"Mina went to fetch lamp oil this morning. Reika would go, but Reika will not leave the hill while the lamp is lit. That is the vow. I have never liked the vow."
+> "Where is she?" -> .where
+> "Why does the lamp matter more than Mina?" -> .lamp
+node .lamp
+"It doesn't. That is what I have been telling my daughter for thirty years. She says someone promised. She doesn't know who, or to whom. Humans are like that: we forget the reason and keep the chore."
+> "I'll bring Mina back." -> .where
+node .where
+"The east farm, over the bridge. Please hurry. She is brave, and it has never once helped."
+node wait [q:daughter=1]
+"The east farm, over the river. Please."
+node found [q:daughter=2]
+"I heard the bells stop. Go to her, would you? She'll pretend she wasn't frightened."
+node hill [q:daughter=3]
+"You brought her home. Then go up the hill and speak to Reika. She has something she has not even told me. A mother can hear the shape of it."
+node hub
+(g_human) "She sleeps now, some nights. Mina lights the lamp. It turns out the sun comes up regardless of who does it."
+(race:human) "You have a village face. If anyone asks, I shall say you are a cousin."
+(ending:mend) "A boy came through, asking which house left the light on. I said all of them, dear. That was the point."
+> "What do your people say about the Sundering?" -> .sunder
+> "Take care, Elder."
+node .sunder
+"That the moon went out and everyone was very brave. It's a short song. I used to think that was because nothing else happened."
+
+npc mina "Mina" voice:1.3
+node farm [q:daughter=2]
+"I wasn't frightened. I was guarding the oil."
+"They weren't trying to hurt me. They just stood there with their hands out, like they'd lost something and thought I'd have it."
+me: "Did they say anything?"
+"One word, over and over. 'Ouren.' Is that a place? ...Tell Mum I've got the oil. Tell her she can come down now."
+node farm2 [!g_human]
+"I'm going, I'm going. It's heavy, that's all."
+node hub
+"I do the lamp on odd days. Mum still comes up and checks. She says she isn't checking."
+(race:ogre) "Are you as strong as Danzo? He can lift a cow. He says he can't, but I've seen the cow's face."
+> "You're doing well."
+
+npc g_human "Reika" voice:.95
+node busy [q:daughter,!q:daughter=3]
+"I can hear the barn bells from here. I can't leave this hill. Please don't make me explain that. Just go."
+node ready [q:daughter=3]
+"She's safe? ...Thank you. I should have gone. I stood here with my hand on the rail and I should have gone."
+"Every keeper of this lamp is told one thing by the last. 'It is so he can find his way back.' No name. No one ever says who."
+me: "The hollows were saying a name. Ouren."
+"...Then he's real. All my life I've been leaving a light on for someone, and I never knew if it was love or a warning."
+> "Let me find out." -> .test
+> "Come down the hill, Reika."  -> .test
+node .test
+"Not yet. If you're what he left behind, I have to know what you'll do when you're frightened. That's the only thing worth knowing about anyone."
+> "Then find out." {fight:g_human}
+> "In a moment."
+node again [!g_human]
+"I'm here. I'm always here. That's rather the trouble."
+> "I'm ready." [q:daughter=3] {fight:g_human}
+> "Soon."
+node oath [g_human,!oath:human]
+"The part they leave out of the song is a verse. Twelve signed the Concord. And then: 'the least of them signed last, with his whole hand.'"
+"We were the least of the twelve. We thought it meant us. It meant someone small."
+> "Will you swear to stand by him, if I can reach him?" -> .swear
+node .swear {oath:human,rep:human+2}
+"I'll swear better than that. The lamp stays lit until he walks past it. And somebody will come down and meet him."
+node hub
+"I went to the market yesterday. I'd forgotten it had a smell."
+(ending:mend) "He walked past at dusk. He stopped. He looked at the lamp for a long time and asked if it was for him."
+> "Who lights it when you're tired?" [!q:fx_dawn,!done:fx_dawn] -> .dawn
+> "Good to see you off the hill."
+node .dawn {quest:fx_dawn}
+"There's an older lamp, behind the shrine. My grandmother swore one keeper lit it so faithfully that a star came down to watch, and they argued until morning about whose job it was."
+"It's been cold for years. Relight it for me, once. I'd like to know what it feels like when somebody else does."
+
+npc goro "Goro" voice:.8
+node done [q:sake=3]
+"All three? You found the one up by the hill? Nobody ever finds that one."
+"He was early, that one. Came home a day before the war ended and died of a cough. Sorry. Have a bottle. Have several."
+node hub
+"Goro's Stores. If it grows here, I sell it. If it doesn't, I say it's out of season."
+> "Let's trade." {shop:village}
+> "You keep looking at that sake." [!q:sake,!done:sake] -> .sake
+> "Good day."
+node .sake {quest:sake}
+"It's the grave-day today. Three stones, a cup each. My knees say one stone, no cups. Would you? There's one west of the square, one over the river by the bamboo, and one up near the hill shrine."
+
+npc danzo "Danzo" voice:.6
+node done [q:wolves=1]
+"Quiet field. Good. You move small for someone so loud. Here. Danzo pays."
+node hub
+"People ask what an ogre does in a human village. I carry things. They say thank you. It's a good arrangement."
+(race:ogre) "Ah! Family. Mind the doorframes. I have met all of them."
+(g_ogre) "You saw Gorrundo? ...Did he put it down? The stone? ...Good. Good."
+> "Anything need carrying?" [!q:wolves,!done:wolves] -> .wolves
+> "Be well, Danzo."
+node .wolves {quest:wolves}
+"Wolves in the paddies. I could go. But I frighten the rice. Would you?"
+
+npc fumi "Fumi" voice:1.15
+node done [q:lost=2]
+"He's all right? He's just SITTING there? I'm going to hug him and then I'm going to shout. Possibly at the same time."
+node hub
+"I sweep the petals. They come back. Everyone says it's a metaphor. It's a mess, is what it is."
+(done:lost) "Lin's written a song about it. It's four hours long. I liked it better when he was missing."
+> "You seem worried." [!q:lost,!done:lost] -> .lost
+> "Good luck with the petals."
+node .lost {quest:lost}
+"My brother Lin. He went into Emeraldspirit to learn the elven song, a month ago. He sent one letter. It said, 'Nearly at the second verse.' There are wolves in there. Could you look?"
+
+quest daughter main "The Lampkeeper's Daughter" in:blossomwind from:kiyo
+desc "Blossomwind has lit a lamp at dawn for three hundred years. Nobody remembers who asked."
+stage talk kiyo "Speak with Elder Kiyo in the square"
+stage clear v_farm "Drive the hollows from the east farm"
+stage talk mina "Speak with Mina"
+stage beat g_human "Climb Dawn Hill and answer Reika"
+reward xp:120 coin:60 rep:human+1 quest:tails quest:song
+
+quest sake side "Three Cups" in:blossomwind from:goro
+desc "It is grave-day, and Goro's knees are not what they were."
+stage use grave1 "Pour a cup at the stone west of the square"
+stage use grave2 "Pour a cup at the stone by the bamboo, over the river"
+stage use grave3 "Pour a cup at the stone near the hill shrine"
+stage talk goro "Return to Goro"
+reward xp:70 coin:50 give:tonic*2 rep:human+1
+
+quest wolves side "Frightening the Rice" in:blossomwind from:danzo
+desc "Danzo is too large to be subtle and too kind to be anything else."
+stage clear v_field "Clear the wolves from the paddies"
+stage talk danzo "Return to Danzo"
+reward xp:60 coin:55 rep:ogre+1
+
+quest lost side "Nearly at the Second Verse" in:emerald from:fumi
+desc "Fumi's brother Lin went to learn an elven song. Elven songs are long."
+stage clear e_stone2 @emerald "Clear the beasts from the southern song stone"
+stage talk lin @emerald "Speak with Lin"
+stage talk fumi @blossomwind "Tell Fumi"
+reward xp:110 coin:70 rep:elf+1 rep:human+1
+
+quest fx_dawn fusion "Somebody Else's Turn" in:blossomwind from:g_human
+desc "A keeper once lit a lamp so faithfully that a star came down to argue about it."
+stage use wick "Relight the old lamp behind Dawn Hill's shrine"
+stage fuse dawn @moonveil "Join human and celestial at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ EMERALDSPIRIT FOREST
+npc sorrel "Sorrel" voice:1.05
+node start [q:song=0]
+"You came quickly. It has only been a week since the fox sent word. I had not finished being surprised."
+"You want to see Ilyrien. She will ask you to finish the song. No one can. There is a rest in it, one breath long, and in three hundred years nobody has asked what it is for."
+(race:elf) "You have noticed it too. Of course you have. We all have. We are simply very well mannered."
+> "How do I learn the song?" -> .how
+> "Why doesn't anybody ask?" -> .why
+node .why
+"Because she would tell us. And then we would have to have known."
+> "Teach me the song." -> .how
+node .how
+"Three stones remember it: one on the western rise, one to the south among the wolves, one where the stream bends below us. Listen to each. Then go to the songglade, and do not cough."
+node mid [q:song,!q:song=4]
+"West, south, and the bend of the stream. There is no hurry. There is a little hurry."
+node ready [q:song=4]
+"You have heard it, then. Your face is doing what mine does. She is in the glade, to the south."
+node hub
+(g_elf) "We sing it whole now. It is not a better song. It is only a true one."
+(!g_elf) "She is waiting in the glade. She has been waiting since before your village had a name."
+(form:sylvan) "Oh. You look like someone I went to school with. Before. How are you?"
+> "What do elves say about the Sundering?" -> .sunder
+> "Goodbye, Sorrel."
+node .sunder
+"That it was a great sadness, and that it is not polite to ask whose."
+
+npc ivane "Ivane" voice:.9
+node hub
+"The Unhurried Exchange. I had a customer last spring. You are the busy season."
+(rep:elf>=2) "For a friend of the song, something off the price. Do not tell the others. There are no others."
+> "Let me see." {shop:elf}
+> "Another decade, then."
+
+npc lin "Lin" voice:1.1
+node found [q:lost=1]
+"Shh. It's the second verse. It's about to... no. It's still the first."
+me: "Your sister thinks you're dead."
+"Fumi? It's been an afternoon. ...It has not been an afternoon, has it. My beard has a mushroom in it."
+"I'll go home. But listen, in the gap there, after the eleventh voice. Do you hear that? Someone breathes in. Every time. And then nobody sings."
+node hub
+"I'm going, I'm going. After this bit."
+
+npc omu "Omu" voice:.7
+node done [q:carry=1]
+"He's up there. He put his sword in the ground and sat next to it. Go easy. He isn't angry; it's only his size."
+node after [done:carry,!omu_thanked] {flag:omu_thanked,rep:ogre+1}
+"He came down. First time in my life. He picked a flower and he didn't know where to put it, so he gave it to me."
+node hub
+"Grandfather lives on the Highpass. He carried the stone for the seal, and then he walked up there and didn't come back down."
+(race:ogre) "You've got his shoulders. Everybody's got his shoulders. He's got a lot of grandchildren."
+> "Shall I look in on him?" [!q:carry,!done:carry,!g_ogre] -> .carry
+> "He sounds tired."
+node .carry {quest:carry}
+"Would you? There's golems on the path. He makes them out of what he can't put down. I'd go but I always start crying, and then he starts, and it floods."
+
+npc g_elf "Ilyrien" voice:1.1
+node early [!q:song=4,!g_elf]
+"Listen first. I cannot play for someone who has not heard the part that is missing."
+node ready [q:song=4]
+"You walked in on the rest. Well placed. Most people cough."
+me: "Someone breathes in there. And doesn't sing."
+"He was six. He learned every part by ear, sitting under my chair. He used to come in early, because he was excited."
+"When it was decided, I did not object. I only marked a rest in the score, so there would be somewhere he had been. I have been so proud of that rest."
+> "That's not enough, Ilyrien." -> .test
+> "Then help me finish it." -> .test
+node .test
+"No. It isn't. So take it from me. I find I cannot simply hand it over; my hands have been holding it too long."
+> "Play, then." {fight:g_elf}
+> "Let me breathe first."
+node oath [g_elf,!oath:elf]
+"I sang it whole this morning. All the birds left. They will be back."
+> "Will you sing it where he can hear?" -> .swear
+node .swear {oath:elf,rep:elf+2}
+"I swear it. Badly, if I must. I had forgotten that one is allowed to do things badly."
+node hub
+"He came in early, you know. Every time. I used to rap his knuckles for it."
+(ending:mend) "He came in early yesterday. I cried so hard I lost my place."
+> "Rest well, Ilyrien."
+
+npc g_ogre "Gorrundo" voice:.5
+node first [!g_ogre]
+"Hm. Small. You came up on purpose?"
+"They asked me to bring a stone. Big one. Flat. They said it was for a wall. I'm not clever, but I know the size of a door."
+> "You carried it anyway." -> .anyway
+> "Put it down, Gorrundo." -> .down
+node .anyway
+"I did. I'm strong. When you're strong people hand you things. Nobody asks what it weighs after."
+> "Then hand it to me." -> .down
+node .down
+"You? Ha. All right. Let's see if you can hold it."
+> "Swing." {fight:g_ogre}
+> "Not today."
+node oath [g_ogre,!oath:ogre]
+"It's lighter. How's it lighter? You're only little."
+> "Would you help carry him out?" -> .swear
+node .swear {oath:ogre,rep:ogre+2}
+"Him? The small one? ...One arm. I could do it with one arm. I swear it. I'd be so careful."
+node hub
+"Omu brings me soup. It's bad soup. I have it every day."
+> "Good to see you, Gorrundo."
+
+quest song main "The Rest in the Song" in:emerald from:sorrel
+desc "The elves have sung one song for three hundred years. There is a gap in it, exactly one breath long."
+stage talk sorrel "Speak with Sorrel among the elf houses"
+stage use stone1 "Listen to the song stone on the western rise"
+stage use stone2 "Listen to the song stone in the south"
+stage use stone3 "Listen to the song stone at the bend of the stream"
+stage beat g_elf "Answer Ilyrien in the songglade"
+reward xp:140 coin:60 rep:elf+1 quest:tails
+
+quest carry champion "What He Can't Put Down" in:emerald from:omu
+desc "An ogre carried a stone up a hill once, and has been carrying it since."
+stage clear e_high "Clear the golems from the Highpass road"
+stage beat g_ogre "Answer Gorrundo at the Highpass"
+reward xp:180 coin:120 give:ore*2
+
+// ============================================================ HOLLOWROOT CAVERNS
+npc tikka "Tikka" voice:1.4
+node found [q:inventory=1]
+"You found it? It's WET. It's the missing one, though. Look, page nine. 'Item: one seal. Item: twelve signatures. Item: one small coffin, not used, returned.' Returned! Who returns a coffin?"
+"Grikka's got the rest. She'll say she hasn't. Then she'll say you can't afford it. Then she'll throw a knife. Do it in that order, it saves time."
+node hub
+(race:goblin) "You're one of us, so I'll be straight with you: I'm lying about something. Not that. Something else."
+(!race:goblin) "Tikka. I do the books. Everything lost ends up in Hollowroot, and everything in Hollowroot ends up in the books."
+(g_goblin) "She gave you the page, didn't she. She never gives anyone anything. She must feel awful."
+> "Do the books mention the Sundering?" [!q:inventory,!done:inventory,!g_goblin] -> .books
+> "What did goblins do in the Sundering?" -> .sunder
+> "Bye, Tikka."
+node .books {quest:inventory}
+"One of them does. Which is why it's missing. Grikka said a cave ate it. I think I know which cave. Bottom end, south-west, past the golem. Fetch it and I'll read you the good bits."
+node .sunder
+"Everyone says we robbed the vault. Every single people, twelve different stories, and in all of them it's the goblins. When twelve people who hate each other agree on something, check your pockets."
+
+npc grub "Grub" voice:.9
+node hub
+"Definitely Lawful Goods! Lawful since Tuesday!"
+(form:phantom) "Oh, that's a LOOK. Did you know you're standing in my shadow? I'll have to charge."
+> "Show me." {shop:goblin}
+> "What did you use to smuggle, Grub?" [g_goblin,!q:fx_phantom,!done:fx_phantom] -> .wine
+> "I'll keep my receipt."
+node .wine {quest:fx_phantom}
+"Who told you? It was Ume. It's always Ume. All right: wine. Out of the Crimson Moon cellars, in a cask, for a vampire lady who wanted to leave and a goblin lad who knew the drains."
+"They drank to it. Next morning there was one of them, and it could walk through walls. There's one bottle left in the ward at the Estate, in the west wing, in a cask with my mark on."
+
+npc morrow "Morrow" voice:.7
+node done [q:names=2]
+"She stopped. I have not heard it quiet in here since I died. ...She said all of them. She said his."
+node witness [q:witness=0]
+"Ume sent you. ...You are two, and you are not in pain. I did not know that was possible. I was two for one night, in the Sundering. No one told me I could stay."
+> "You can."
+node hub
+(race:revenant) "You as well? What did it take from you? ...No. We don't have to do that."
+(!race:revenant) "Walk softly, please. The floor is people."
+> "Who is that, praying further in?" [!q:names,!done:names,!g_revenant] -> .names
+> "Rest, Morrow."
+node .names {quest:names}
+"Shiori. She reads the names of everyone the Sundering took. When she reaches the end, she starts again, because she has left one out, and she knows it."
+"The bones between here and there are restless. They want to hear theirs. If you could be gentle, and then be quick."
+
+npc g_goblin "Grikka" voice:1.25
+node first [!g_goblin]
+"No refunds. No questions. No, I haven't got it. No, you can't afford it."
+(done:inventory) "And Tikka should learn to swim."
+> "Page nine, Grikka." -> .page
+> "I'll be going."
+node .page
+"...Who's been reading to you? Look. We bought the lock. That's all. Wholesale. The dwarves were busy with the door. I sold it at cost. At COST. Do you know what that does to a person?"
+> "Show me the ledger." {fight:g_goblin}
+> "Another time."
+node oath [g_goblin,!oath:goblin]
+"I kept the key. Obviously I kept the key, who sells a lock without keeping the key? I've had it round my neck for three hundred years. It's never once been the right size."
+> "Swear you'll give it to him." -> .swear
+node .swear {oath:goblin,rep:goblin+2}
+"Free of charge? ...Free of charge. Gods, it's like pulling out a tooth. I swear. Don't tell anyone I did it nicely."
+node hub
+"I'm doing a sale. 'Everything must go.' I've never meant it before. It's horrible."
+> "Good for you, Grikka."
+
+npc g_revenant "Shiori" voice:.95
+node first [!g_revenant]
+"...Hana of the river. Hanzo, her brother. Haru, who was left-handed... Forgive me. I am in the H's. I am always in the H's."
+> "There's a name you skip." -> .skip
+> "I'll let you read."
+node .skip
+"I do not skip it. I arrive there, and I begin again. If I say it he is dead, and I am the one who said so. As long as I am still reading, it is only a long list."
+> "Then say it to me." {fight:g_revenant}
+> "I'll come back."
+node oath [g_revenant,!oath:revenant]
+"I said it, and nothing fell down. I am a little cross. I thought at least a pillar."
+> "He isn't dead, Shiori." -> .swear
+node .swear {oath:revenant,rep:revenant+2}
+"...No? Then I have been reading him in the wrong list. I swear it: I will learn another. Names of people who are coming home."
+node hub
+"I am on the new list. It is very short. It is my favourite."
+> "What is that tune you hum?" [!q:fx_sylvan,!done:fx_sylvan] -> .note
+> "Sleep if you can."
+node .note {quest:fx_sylvan}
+"Do I? It is an elven rest. I must have been one, before. I remember a very long corridor, and being too polite to say I was dying."
+"There is a note missing. I think I dropped it here when I fell. There is a pillar on the lower side that still holds it. I cannot make myself listen."
+
+quest inventory champion "Page Nine" in:hollowroot from:tikka
+desc "In twelve different histories the goblins robbed the vault. The goblins would like to see an invoice."
+stage use ledger "Find the wet ledger past the golem, to the south-west"
+stage talk tikka "Bring it to Tikka"
+stage beat g_goblin "Collect the rest from Grikka"
+reward xp:180 coin:180 rep:goblin+1
+
+quest names champion "The Long List" in:hollowroot from:morrow
+desc "Someone has been reading the names of the dead for three centuries. She always stops at the same place."
+stage clear h_bones "Quiet the restless bones"
+stage beat g_revenant "Answer Shiori in the ossuary"
+stage talk morrow "Return to Morrow"
+reward xp:200 coin:80 give:ink*3 rep:revenant+1
+
+quest fx_phantom fusion "The Last Bottle" in:crimson from:grub
+desc "A vampire who wanted to leave, a goblin who knew the drains, and one bottle between them."
+stage use wine "Search the marked cask in the Estate's west ward"
+stage fuse phantom @moonveil "Join goblin and vampire at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+quest fx_sylvan fusion "The Missing Note" in:hollowroot from:g_revenant
+desc "An elf who died in the Sundering was too polite to mention it."
+stage use note "Catch the note in the ossuary stone"
+stage fuse sylvan @moonveil "Join elf and revenant at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ SCARLET BLADE PROVINCE
+npc tetsu "Sergeant Tetsu" voice:.75
+node start [q:banner=0]
+"Halt. State your unit."
+> "I haven't got one." -> .none
+> "The war's over, Sergeant." -> .over
+node .none
+"No unit. Lucky. I've got one, and I can't put it down."
+> "The war is over, Sergeant." -> .over
+node .over
+"We know. Everybody knows. But the General never gave the order to stand down, and the drums never stopped, and a hobgoblin without an order is only a person in a hot coat."
+"There's a squad out east who tried to leave. The captain's got them running drill until they drop. Get that captain off them. Then cut the ropes on the two war drums by the parade ground. If it goes quiet, she'll have to look up."
+(race:hobgoblin) "You'd do it as well, wouldn't you. If someone shouted. I can see your heels."
+node mid [q:banner,!q:banner=4]
+"East camp for the squad. Then the drums, either side of the parade gate. I'd do it myself, but I'm on duty. Gods help me, I am still on duty."
+node ready [q:banner=4]
+"Listen. ...That's leaves. That is what leaves sound like. Go up and talk to her, before somebody finds a trumpet."
+node raika [q:awol=0]
+"Raika's alive? And she wants to know if she can come back? Tell her there isn't a back. Tell her we're all going the other way."
+node hub
+(g_hobgoblin) "Stood down. Three hundred years of back pay. We've decided to be farmers. Nobody knows how. We've made a rota."
+(!g_hobgoblin) "Carry on. Please. Somebody has to."
+> "What do hobgoblins say about the Sundering?" -> .sunder
+> "At ease, Sergeant."
+node .sunder
+"That we held the line. If you ask which line, there's a silence, and then someone starts a marching song."
+
+npc raika "Raika" voice:1.0
+node hub
+"I walked away in the night. Four paces. I'd counted it out for years. Then the captain shouted and my legs came back without me."
+(done:awol) "The other way. He really said that? ...Then I suppose I'm in front, for once."
+> "Shall I speak to Tetsu for you?" [!q:awol,!done:awol] {quest:awol} -> .awol
+> "You're out now."
+node .awol
+"Would you? Just ask him if I can come back. I don't want to. I only want to know if I could."
+
+npc shiza "Quartermaster Shiza" voice:.95
+node hub
+"Sign here for looking. Sign here for buying. Sign here to say you signed."
+(rep:hobgoblin>=2) "You're on the list. The good list. It comes with a discount and a small form."
+> "Requisition, please." {shop:hob}
+> "I'll fill it in later."
+
+npc kordo "Kordo" voice:.65
+node hub
+"I straighten swords. They come back bent. I straighten them. It's restful, if you don't think."
+(form:titan) "That frame. Hob spine, ogre shoulders. There was one like you, once. She carried our flag because nobody else could lift it."
+> "Use the anvil." {forge}
+> "Who carried a blank flag?" [g_hobgoblin,!q:fx_titan,!done:fx_titan] -> .flag
+> "Keep at it."
+node .flag {quest:fx_titan}
+"General's sister-in-arms. Half ours, half hill-ogre. When the order came for the seal she tore the crest off the standard and wouldn't march under it. It's still up behind the parade ground, by the pagoda. Bare cloth. We've all been walking round it since."
+
+npc g_hobgoblin "General Kurogane" voice:.7
+node early [!q:banner=4,!g_hobgoblin]
+"The drums are sounding. While the drums sound I have nothing to say to you."
+node ready [q:banner=4]
+"The drums have stopped."
+"I was told: hold this line until relieved. I asked what was behind it. They said, a calamity. At night, for the first year, the calamity cried."
+me: "And you held the line."
+"I am a very good soldier. I have had a long time to think about how little that means."
+> "Consider yourself relieved." -> .test
+> "You could have turned around." -> .test
+node .test
+"I cannot be told. I have to be beaten. I am sorry. It is the only language I was issued."
+> "Form up, then." {fight:g_hobgoblin}
+> "Give me a minute."
+node oath [g_hobgoblin,!oath:hobgoblin]
+"I walked to the end of the parade ground this morning and kept going. No one shouted."
+> "I need a line held one more time. Facing the other way." -> .swear
+node .swear {oath:hobgoblin,rep:hobgoblin+2}
+"With my back to him, and my blade to anyone who comes for him. Yes. I should have thought of that. It is only one about-turn. I swear it."
+node hub
+"I am learning to grow radishes. They do not form ranks. I shout, and they are not at all impressed."
+> "As you were, General."
+
+npc g_rin "Rin" voice:1.1
+node first [!g_rin]
+"There you are. Eleven years, and Tamayori hands it to a hole in the floor."
+(rin_kind) "You asked me along, that first morning. I've thought about that more than I wanted to."
+(g_hobgoblin) "I watched you beat the General. You didn't even finish the kill. I'd have finished it. That's what bothers me."
+"I don't want the job any more. I just need to know that it's you. Properly."
+> "Then come and find out." {fight:g_rin}
+> "Later, Rin."
+node hub
+"All right. It's you. ...I'm not even angry. That's so annoying."
+"I'll go on ahead to the last door. When you get there, don't be noble about it. Just ask me."
+> "I will."
+
+quest banner main "The Drums of a Finished War" in:scarlet from:tetsu
+desc "The war ended three centuries ago. Nobody gave the order to stop."
+stage talk tetsu "Speak with Sergeant Tetsu in the yard"
+stage clear s_desert "Free the squad from the eastern drill camp"
+stage use post1 "Cut the western war drum"
+stage use post2 "Cut the eastern war drum"
+stage beat g_hobgoblin "Relieve General Kurogane"
+reward xp:200 coin:100 rep:hobgoblin+1
+
+quest awol side "Four Paces" in:scarlet from:raika
+desc "Raika walked away from the army once, and got as far as four paces."
+stage talk tetsu "Ask Sergeant Tetsu whether she may come back"
+stage talk raika "Bring Raika his answer"
+reward xp:120 coin:60 rep:hobgoblin+1
+
+quest fx_titan fusion "A Flag With Nothing On It" in:scarlet from:kordo
+desc "She tore off the crest and carried the pole anyway."
+stage use standard "Take down the blank standard by the pagoda"
+stage fuse titan @moonveil "Join hobgoblin and ogre at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ IRONHEART MOUNTAINS
+npc dagna "Thane Dagna" voice:.85
+node start [q:lock=0]
+"You're late. I don't know what for, but it's in the ledger. 'A visitor, regarding the lock. Late.' It's been written there since my grandmother."
+"Brunda's below. She made one thing wrong, three hundred years ago, and she's been unmaking it on the anvil ever since. The heat's gone out of the hall. Without it she won't stop to talk; she'll only hammer harder."
+> "How do I bring the heat back?" -> .vents
+> "What did she make?" -> .made
+node .made
+"A door. Finest work ever done under this mountain. No keyhole on the inside. She asked them why it was so small, and they said, 'to save on iron.' And she wrote that down, too."
+> "Tell me about the heat." -> .vents
+node .vents
+"Two vents. One's in the east mine, and it's full of golems. One's out west. Open both, and the forge will wake her up for you."
+(race:dwarf) "And wipe your feet. You were raised better."
+node mid [q:lock,!q:lock=4]
+"East mine, west vent. In whichever order offends you least."
+node hearth [q:hearth=2]
+"Someone lit the Orrin hearth? I saw the smoke. That's been cold since... It's not in the ledger. I'll put it in. 'Hearth lit. By whom: a friend. Owed: a great deal.'"
+node ready [q:lock=4]
+"Feel that? The floor's warm. Go down to her. If she throws something, it means she likes you."
+node hub
+(g_dwarf) "She came up for supper. She sat in the wrong chair and everyone cried."
+(!g_dwarf) "The ledger is kept. Whatever else goes wrong in the world, the ledger is kept."
+> "What does the ledger say about the Sundering?" -> .sunder
+> "Thane."
+node .sunder
+"'One page removed.' That's all. In a book that records who borrowed a spoon."
+
+npc borik "Borik" voice:.75
+node hub
+"Undermountain Counter. If it breaks, you were holding it wrong."
+(rep:dwarf>=2) "Your name's in the ledger, in green. Green's good. Take something off the price before I change my mind."
+> "Show me the good stuff." {shop:dwarf}
+> "I'll hold it right."
+
+npc torvin "Torvin" voice:.7
+node hearthdone [done:hearth,!torvin_thanked] {flag:torvin_thanked}
+"I saw the smoke. My brother's house. I've been walking the long way round it for six years. ...Tomorrow I'll walk past. Maybe I'll go in."
+node hub
+"Hot metal. Sharp edges. No small talk. Welcome."
+(form:forge) "Is that OUR iron on you? And that fire's no dwarf fire. Don't stand near the bellows. No, do. Do stand near the bellows."
+> "Use the anvil." {forge}
+> "You keep looking at that dark house." [!q:hearth,!done:hearth] -> .hearth
+> "What was on the torn page?" [g_dwarf,!q:fx_forge,!done:fx_forge] -> .page
+> "No small talk. Understood."
+node .hearth {quest:hearth}
+"I don't. ...The one on the south side. It was Orrin's. My brother. The hearth's cold. It shouldn't be. If someone was to light it, I'd not ask who."
+node .page {quest:fx_forge}
+"It wasn't torn. It was cut out, neatly, by someone who was ashamed. Brunda's door had a demon's fire in it. Two smiths, one anvil. They were friends. More than. It's in the book as 'consulting.'"
+"The page went down with the seal. Look on the underside, in the Underworld, past where Azhkar stands."
+
+npc skarn "Skarn" voice:.6
+node done [q:landing=1]
+"The young drakes are quiet. He is on the ledge above, with the bones. He will be looking up. He is always looking up."
+node hub
+(race:dragonkin) "Wing-kin. You feel it as well, up here? Like a word behind the teeth?"
+(!race:dragonkin) "You climbed. Good. Most people only point."
+(g_dragonkin) "He came down and asked me what I had been doing for the last century. I said, waiting for you to look at something else."
+> "Who watches from the peak?" [!q:landing,!done:landing,!g_dragonkin] -> .land
+> "Why does a dragon's skeleton wear a bridle?" [g_dragonkin,!q:fx_dragononi,!done:fx_dragononi] -> .bridle
+> "Clear skies, Skarn."
+node .land {quest:landing}
+"Ryuvane. He was a hatchling when the great wyrms folded their wings. They told him to look up, and then they died. He has never been told he could stop."
+"The drakes on the path have caught his mood. Settle them, and he might hear you coming."
+node .bridle {quest:fx_dragononi}
+"It isn't a bridle. It's a sling. The last wyrm was too weak to fly, and an ogre put her on his back and carried her up here so she could see the sky. It took nine days. By the end no one could say whose legs those were."
+"It lies among her bones. Take it. It was only ever a kindness, and it has been lonely."
+
+npc g_dwarf "Brunda" voice:.75
+node early [!q:lock=4,!g_dwarf]
+"Too cold! Can't hear you! Too cold!"
+node ready [q:lock=4]
+"Who's been at my vents? ...It's warm. Damn it. I'd got used to being miserable."
+"I know what you've come about. The lock. It was four foot by two. I've made coffins, I've made cradles. I know what four foot by two is."
+me: "You made it anyway."
+"I made it BEAUTIFULLY. That's what I can't hammer out. I was proud."
+> "Then break it with me." -> .test
+> "Pride's not the worst part." -> .test
+node .test
+"No. The worst part is I'd know that heartbeat anywhere, and it's coming out of you. Right. Come on. Let's see if I've ever made anything that could break."
+> "Strike first." {fight:g_dwarf}
+> "Let me warm up."
+node oath [g_dwarf,!oath:dwarf]
+"I've got a hammer, I've got two good arms, and I know exactly where the hinges are."
+> "Swear you'll take the door off." -> .swear
+node .swear {oath:dwarf,rep:dwarf+2}
+"Take it off? I'll melt it down and make him a kettle. Put it in the ledger. In ink. I SWEAR IT."
+node hub
+"I'm making something with a handle on both sides. You'd be amazed how hard that is once you've got the habit."
+> "Keep warm, Brunda."
+
+npc g_dragonkin "Ryuvane" voice:.8
+node first [!g_dragonkin]
+"Hush. ...No. Gone again. Every night there is a moment when the sky is about to say something."
+"The wyrms saw the seal close. From up there you could see everything: twelve tall people, and one small one, waving. He thought they were playing."
+> "They told you to look up so you wouldn't look down." -> .down
+> "I'll leave you to it."
+node .down
+"...Say that again. No. Don't. If that is true I have spent my whole life facing the wrong way. You had better be able to prove it."
+> "Come down here and I will." {fight:g_dragonkin}
+> "Another night."
+node oath [g_dragonkin,!oath:dragonkin]
+"I looked down. There are lights in the valley. How long have there been lights?"
+> "When I open that door, will you watch over him?" -> .swear
+node .swear {oath:dragonkin,rep:dragonkin+2}
+"From above, where I can see everything, and this time I will come down. I swear it on my wings, which I intend to use."
+node hub
+"The sky says it is going to rain. That was all. All those years, it was the weather."
+> "Clear skies."
+
+quest lock main "To Save On Iron" in:ironheart from:dagna
+desc "The best smith under the mountain once made a very small door."
+stage talk dagna "Speak with Thane Dagna"
+stage clear i_mine "Clear the golems from the east mine"
+stage use vent1 "Open the eastern vent"
+stage use vent2 "Open the western vent"
+stage beat g_dwarf "Answer Brunda at the great forge"
+reward xp:200 coin:100 give:ore*2 rep:dwarf+1
+
+quest hearth side "Not in the Ledger" in:ironheart from:torvin
+desc "There is a cold house in Ironheart, and a smith who walks the long way round it."
+stage goto ironheart "Go to the house on the south side"
+stage use hearth "Kindle the cold hearth"
+stage talk dagna "Tell the Thane, so that it is written down"
+reward xp:110 coin:90 give:ore rep:dwarf+1
+
+quest landing champion "Look Up" in:ironheart from:skarn
+desc "The great wyrms gave one instruction, and never said when it would end."
+stage clear i_sky "Settle the drakes on the Skyreach path"
+stage beat g_dragonkin "Answer Ryuvane at Skyreach"
+reward xp:240 coin:120 give:tear rep:dragonkin+1
+
+quest fx_dragononi fusion "Nine Days Up" in:ironheart from:skarn
+desc "An ogre carried a dying wyrm up a mountain so that she could see the sky."
+stage use bridle "Lift the great sling from the Skyreach bones"
+stage fuse dragononi @moonveil "Join ogre and dragonkin at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+quest fx_forge fusion "Consulting" in:ashen from:torvin
+desc "Two smiths made one door. The ledger was asked not to mention it."
+stage use page "Read the underside of the seal, beyond Azhkar"
+stage fuse forge @moonveil "Join dwarf and demon at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ CRIMSON MOON ESTATE
+npc isolde "Isolde" voice:1.05
+node start [q:physician=0]
+"Good evening. It is always evening. I am Isolde; I keep the house. Lady Akahane is receiving, and has been since the Sundering."
+"She was a physician. It is important that you know that first. The thirst was only ever meant to draw out poison. She was very good."
+> "And now?" -> .now
+> "What did she do?" -> .now
+node .now
+"Now she keeps patients who never get better, because if they did, she would have to stop being needed. They are in the west ward. Their guards will not let them leave, and nor will the vintage."
+"Let them out. Then break the two casks: one in the ward, one in the grave garden to the east. She drinks from them to avoid remembering. She will be terribly angry. Please do it anyway."
+(race:vampire) "You will be tempted to taste it. One is. It tastes like being forgiven."
+node mid [q:physician,!q:physician=4]
+"The ward is west, the garden is east. I will have a fresh carpet ready."
+node ready [q:physician=4]
+"She has asked for her instruments. I have not heard her ask for those in three hundred years. She is in the rose court."
+node hub
+(g_vampire) "She saw a patient this morning. A cough. She was so gentle that he thought he was dying."
+(!g_vampire) "Lady Akahane is in the rose court. Mind the step. Mind everything."
+(form:bloodoni) "Oh my. You will want the reinforced chair."
+> "Who drank from a cup that size?" [g_vampire,!q:fx_oni,!done:fx_oni] -> .cup
+> "What does the house say about the Sundering?" -> .sunder
+> "Good evening, Isolde."
+node .cup {quest:fx_oni}
+"You noticed. We had an ogre to dinner once. He had carried half a village here with the red fever, two under each arm. My lady healed them, and he held them still, and by morning you could not have said which of them was doing what."
+"His cup is behind the rose court. We never put it away. One doesn't, with guests who may come back."
+node .sunder
+"That a diagnosis was made. The house is careful to use the passive voice."
+
+npc lucan "Lucan" voice:.9
+node hub
+"The cloakroom. The previous owners will not be returning. Some of them are over there, in fact. They seem content."
+(rep:vampire>=2) "For a friend of the house: a discount, and my sincere advice, which is garlic. It's delicious."
+> "What have you got?" {shop:vamp}
+> "I'll keep my coat."
+
+npc corvin "Corvin" voice:.85
+node done [q:owners=3]
+"Emiko. She liked ducks. ...I shared a room with her, I think. A long time ago. Thank you. I was afraid I'd made her up."
+node hub
+"I'm all right. I'm only sitting. I came in with a sore throat, and there was always one more test."
+(g_vampire) "She came to see me. She cried. She said my throat was fine. It's been fine for ninety years."
+> "Is there anything you want?" [!q:owners,!done:owners] -> .owners
+> "Rest."
+node .owners {quest:owners}
+"There were others, before me. I can't get out to the garden. Would you read the stones, and tell me if any of them say a girl's name? There's a small one, one somebody turned round, and one in the roses by the court."
+
+npc g_vampire "Lady Akahane" voice:1.0
+node early [!q:physician=4,!g_vampire]
+"A visitor. How lovely. Do look around. I am with a patient. I am always with a patient."
+node ready [q:physician=4]
+"You have broken my cellar. Do you know what was in it? Every evening for three hundred years, so that I need not have this one."
+"They brought him to me. 'Is he dangerous?' I weighed him. I listened to his chest. He asked if the cold thing was a toy."
+me: "What did you write?"
+"What I was asked to."
+> "You were a doctor." -> .test
+> "You can still be one." -> .test
+node .test
+"I am so very thirsty. Would you mind terribly being the first honest thing I have done this century? You may need to hold me down."
+> "Hold still, then." {fight:g_vampire}
+> "A moment, my lady."
+node oath [g_vampire,!oath:vampire]
+"The first rule is to do no harm. The second, which they do not teach, is to go back."
+> "He'll need a physician when he comes out." -> .swear
+node .swear {oath:vampire,rep:vampire+2}
+"He will be underweight. He will flinch. I shall warm the instruments first. I swear it. And I will write down only what I see."
+node hub
+"Sit, sit. Not on that one. Tell me where it hurts, and I shall believe you."
+> "Another time, Doctor."
+
+quest physician main "The Second Opinion" in:crimson from:isolde
+desc "A physician once wrote what she was asked to write. Dinner has been served ever since."
+stage talk isolde "Speak with Isolde in the coachyard"
+stage clear c_ward "Free the patients in the west ward"
+stage use vial1 "Break the cask in the ward"
+stage use vial2 "Break the cask in the grave garden"
+stage beat g_vampire "Answer Lady Akahane in the rose court"
+reward xp:200 coin:100 rep:vampire+1
+
+quest owners side "Fond of Ducks" in:crimson from:corvin
+desc "A patient would like to know whether he imagined someone."
+stage use face1 "Read the smallest stone in the grave garden"
+stage use face2 "Read the stone that faces away"
+stage use face3 "Read the stone in the roses by the court"
+stage talk corvin "Tell Corvin"
+reward xp:140 coin:70 give:tonic*2 rep:vampire+1
+
+quest fx_oni fusion "The Reinforced Chair" in:crimson from:isolde
+desc "An ogre carried the sick, and a vampire drew out the fever, until morning."
+stage use cup "Lift the giant's cup behind the rose court"
+stage fuse bloodoni @moonveil "Join ogre and vampire at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+// ============================================================ ASHEN UNDERWORLD
+npc kael "Kael" voice:.65
+node start [q:below=0]
+"Stop there. Not because I'll make you. The bridge behind you is about to be on fire for a bit."
+"You've come for Azhkar. He swore to hold the seal from below. The rest of us swore to help him hold it. You can see how it's going. Everything's on fire, and nobody's left."
+> "Why hasn't anybody left?" -> .why
+> "How do I reach him?" -> .how
+node .why
+"Because we said we wouldn't. You topsiders think demons are wicked. We're not wicked. We're reliable. It's much worse."
+> "How do I reach him?" -> .how
+node .how
+"Two oath-brands feed the gate, one either side. They've got names on. Lift them, and whoever's in there can go home. West first: the ashguard there have forgotten which way they're facing."
+(race:demon) "You feel it pulling, don't you? Don't promise anything while you're down here. Not even lunch."
+node mid [q:below,!q:below=4]
+"West brand, then east. Don't touch the letters. They're still people."
+node ready [q:below=4]
+"Both brands are out. I've known those two my whole life, and I never knew their voices. Go on. He's through the gate."
+node hub
+(g_demon) "He's asleep. An actual sleep. We've all been standing round watching. It's the best thing that's ever happened here."
+(!g_demon) "He's through the gate. He'll be sorry about it. He's sorry about everything."
+> "What do demons say about the Sundering?" -> .sunder
+> "Good watch, Kael."
+node .sunder
+"That we promised. We don't say what. When you've got to the part where a demon won't tell you what they promised, you've got to the bottom of the story."
+
+npc sable "Sable" voice:1.0
+node hub
+"Cinder Pawn. Sold as seen. Seen as promised. No, I can't knock anything off; I swore an oath about it when I was young and stupid."
+(rep:demon>=2) "...I've found a loophole. For you. Fifteen percent."
+> "Let me see it." {shop:ash}
+> "A likely story."
+
+npc enma "Enma" voice:1.4
+node toy [q:promise=1]
+"DUCK! He made it! Azhkar made it. He said he'd bring it back when his shift was over."
+"...His shift's really long."
+node witness [q:witness=1]
+"Are you two people? Can I see the join? ...There isn't a join. That's so good. Mum's a demon and Dad's a dwarf, and everyone always asks which one I am."
+> "You can say 'yes'."
+node hub
+(g_demon) "He came and sat here. He's enormous. He said sorry for being late."
+(!g_demon) "I'm not lost. I live here. You're lost."
+> "Did you lose something?" [!q:promise,!done:promise] -> .toy
+> "Bye, Enma."
+node .toy {quest:promise}
+"My duck. It's wooden. It went over the edge, by the hot lake on the west side of the big gate. I'm not allowed past the guards. Are you allowed?"
+
+npc g_demon "Azhkar" voice:.55
+node early [!q:below=4,!g_demon]
+"Please go back. I would so much rather you went back."
+node ready [q:below=4]
+"You took their names off the gate. I felt them go. ...Thank you. I could not ask."
+"They said: will you swear that nothing leaves? And I am a demon, so I said yes, and then I looked at what I had sworn about. He was holding my finger."
+me: "Three hundred years, and you never opened it."
+"If I break my word there is nothing under it. That is what they never understood about us. It isn't a rule. It's the floor."
+> "Then make a better promise." -> .test
+> "I'll break it for you." -> .test
+node .test
+"You would have to be stronger than I am. I hope that you are. I have never hoped so hard for anything. Do not hold back. I can't."
+> "I won't." {fight:g_demon}
+> "Let me steady myself."
+node oath [g_demon,!oath:demon]
+"It is so quiet with nothing sworn. I do not know what to stand on."
+> "Swear something new." -> .swear
+node .swear {oath:demon,rep:demon+2}
+"Then: that he will never again be behind a door I cannot open. That when he reaches out there will be a finger. I swear it. Oh. Oh, that holds. That holds very well."
+node hub
+"I carved another duck. I have not had a great many hobbies. I am told this is two."
+> "Sleep well, Azhkar."
+
+quest below main "The Floor of a Promise" in:ashen from:kael
+desc "A demon's word is not a rule. It is what they stand on."
+stage talk kael "Speak with Kael, beyond the bridge"
+stage clear a_west "Relieve the western ashguard"
+stage use oath1 "Lift the western oath-brand"
+stage use oath2 "Lift the eastern oath-brand"
+stage beat g_demon "Answer Azhkar at the gate of the seal"
+reward xp:260 coin:120 rep:demon+1
+
+quest promise side "When His Shift Is Over" in:ashen from:enma
+desc "Somebody very large once carved something very small."
+stage use toy "Find the wooden duck by the hot lake"
+stage talk enma "Return it to Enma"
+reward xp:150 coin:80 give:tear rep:demon+1
+
+// ============================================================ CELESTIAL HEIGHTS
+npc seren "Seren" voice:1.2
+node start [q:above=0]
+"Oh! Oh, I'm so sorry. I didn't see you there. I'm sorry about the stairs. I'm Seren. I'm sorry, was there something you wanted?"
+> "Why is everyone apologising?" -> .why
+> "I'm here for the Choir." -> .why
+node .why
+"We don't know! Isn't that dreadful? We only know we ought to. It's in the music. There are eleven parts, and they all say sorry, and nobody will say what for."
+"Lady Hoshimiya knows. But the chimes are so loud now that you can't get a word in. If you could still the two of them, east and west, she might hear the question."
+(race:celestial) "You came back down once, didn't you? What was it like, not being sorry?"
+node mid [q:above,!q:above=4]
+"West chime, east chime. The sentinels will try to stop you. They're sorry about it."
+node ready [q:above=4]
+"It's so quiet. I just had a thought, all the way to the end. She's at the choir stair, north of here."
+node hub
+(g_celestial) "I spilled something this morning and didn't say anything. I just mopped it up. It was wonderful."
+(!g_celestial) "She's at the choir stair. Good luck. I'm not even sorry."
+(form:seraph) "You've got the broken halo. ...It suits you. It suited her, too."
+> "There were four minutes. Who kept the minutes?" [g_celestial,g_demon,!q:fx_seraph,!done:fx_seraph] -> .minutes
+> "Be well, Seren."
+node .minutes {quest:fx_seraph}
+"...I did. It's my handwriting. I was the clerk. There was one of us who voted no. She flew down to help the demon hold the door open, and it closed on both of them."
+"They struck her name out. The stone's by the choir stair, on the west side. Turn it over. I wrote it on the back. It was the bravest thing I ever did, and it was very small."
+
+npc auriel "Auriel" voice:.95
+node hub
+"Lost property. Please take something. We feel terrible about all of it."
+(rep:celestial>=2) "Take something off the price as well. Go on. I insist. Sorry. No, I'm not."
+> "What's been lost?" {shop:star}
+> "Nothing of mine, I hope."
+
+npc mikazu "Mikazu" voice:.8
+node done [q:fallen=1]
+"They were only frightened of me. I used to be one of them, and then I fell off. Embarrassing. Nobody tells you what to do afterwards."
+node hub
+"I fell, once. It isn't what they say. You don't stop being what you were. You only get to see it from underneath."
+(blood:dragonkin) "You've got wyrm in you! Then you'll know. They're still up there, aren't they. Looking."
+(form:astral) "THERE it is. Hold still. You've got the whole northern sky down your back."
+> "The sentinels seem afraid of you." [!q:fallen,!done:fallen] -> .fallen
+> "What's on your map?" [g_celestial,!q:fx_astral,!done:fx_astral] -> .star
+> "Look after yourself."
+node .fallen {quest:fallen}
+"They think it's catching. They stand in that court with their spears pointed at my porch. Would you have a word? You can use the sort of word you brought."
+node .star {quest:fx_astral}
+"The wyrms' chart. One of them caught me when I fell. We mapped the whole sky on the way down, and left one star off, because we couldn't agree whose it was. The spare's still hanging on the crystal by my porch. Take it to somebody who can be both."
+
+npc g_celestial "Hoshimiya" voice:1.1
+node early [!q:above=4,!g_celestial]
+"Forgive us. Forgive us. Forgive us. Forgive us."
+node ready [q:above=4]
+"...Someone has stopped the chimes. I can hear my own voice. I had hoped not to."
+"It took four minutes. 'All in favour.' We are a choir; we do not like to be the one who sings a different note. So we all sang the same one."
+me: "He was a child."
+"He was listening at the door. He had come to show us something he had made. He heard us all agree."
+> "Say you're sorry. To him." -> .test
+> "Apologies aren't a song." -> .test
+node .test
+"I have only ever been able to say it in harmony. If there is a voice under this one, you will have to take the rest away. Please be thorough."
+> "Sing, then." {fight:g_celestial}
+> "In a moment."
+node oath [g_celestial,!oath:celestial]
+"I am sorry. ...There. By myself. How small it is. It would have fitted in four minutes easily."
+> "Will you say it to his face?" -> .swear
+node .swear {oath:celestial,rep:celestial+2}
+"I will say it once, and then I will be quiet, and I will listen for as long as he likes. I swear it, in my own voice."
+node hub
+"We are rehearsing something new. It has thirteen parts. The altos are furious."
+> "I'd like to hear it."
+
+quest above main "Four Minutes" in:heights from:seren
+desc "The Choir has been apologising for three hundred years, and can no longer say what for."
+stage talk seren "Speak with Seren in the lower court"
+stage clear k_west "Clear the sentinels from the western court"
+stage use chime1 "Still the western chime"
+stage use chime2 "Still the eastern chime"
+stage beat g_celestial "Answer Hoshimiya at the choir stair"
+reward xp:260 coin:120 rep:celestial+1
+
+quest fallen side "From Underneath" in:heights from:mikazu
+desc "Falling, says Mikazu, is mostly a matter of who is looking."
+stage clear k_east "Persuade the sentinels in the eastern court"
+stage talk mikazu "Return to Mikazu"
+reward xp:160 coin:100 give:ore*2 rep:celestial+1
+
+quest fx_astral fusion "The Star Left Off" in:heights from:mikazu
+desc "A falling celestial and a rising wyrm drew a map of everything, except for one point of light."
+stage use star "Unhook the spare star near Mikazu's porch"
+stage fuse astral @moonveil "Join dragonkin and celestial at the Shrine of Two Bloods"
+reward xp:200 coin:100
+
+quest fx_seraph fusion "The One Who Voted No" in:heights from:seren
+desc "It was unanimous. Afterwards, they made sure that it had been."
+stage use verdict "Turn over the verdict stone by the choir stair"
+stage fuse seraph @moonveil "Join celestial and demon at the Shrine of Two Bloods"
+reward xp:300 coin:150
+
+quest rival champion "The One Who Trained For It" in:scarlet from:rin
+desc "Rin has practised for eleven years. She would like to know what for."
+stage beat g_rin @scarlet "Meet Rin at the practice ground in western Scarlet Blade"
+reward xp:200 coin:80 give:tear
+
+// ============================================================ THE ECLIPSE CITADEL
+npc g_sovereign "Ouren" voice:1.2
+node first [!g_sovereign]
+"You're here. I tidied. I wasn't sure when, so I've done it every day."
+"There are thirteen chairs. I dust the one. I didn't like to touch the others; they're not mine."
+me: "Ouren."
+"Oh. You know it. I'd thought that perhaps nobody did."
+"The moon's going out because I'm holding on to it. It's the only thing I could reach from in here. If I let go I'll be by myself in the dark again. So I'm not going to. I'm sorry. I know it's yours as well."
+(rin_ally) "And you brought a friend. I'd wondered what those were like."
+> "I'm not here to lock you in again." -> .doubt
+> "Let go of the moon, Ouren." -> .doubt
+> "Not yet. I'll come back." -> .back
+node .back
+"All right. I'll be here."
+"...That was a joke. I've been working on it."
+node .doubt
+"They said it was only for a night. They said it very kindly."
+"I don't know how to tell if you're kind or if you're only saying it. I never got to find out. So hit me as hard as you can, please, and I'll hit you, and if there's anything left over at the end that isn't a lie, we can talk to that."
+> "Then I'll see you at the end." {fight:g_sovereign}
+> "Let me get my breath." -> .back
+node .verdict
+"I let go. Look. It's coming back. I didn't think I could do that and still be here."
+"You've got my hands. What are you going to do with them?"
+(oaths>=8) me: "I didn't come alone. Tamayori said to say her name first. Then the others. They're on the stairs. They came to say something to you."
+(!oaths>=8) me: "..."
+(!oaths>=8) "There's nobody behind you, is there. It's all right. I looked too."
+> "Open the door. All of them are waiting. Come home." [oaths>=8] {ending:mend}
+> "Rest now, Ouren. It won't be dark." {ending:slay}
+> "Sit with me. I'll take the thirteenth chair." {ending:throne}
+node after
+"It's a nice morning, isn't it? I've seen six now. I'm keeping count."
+
+// ============================================================ BOOKS AND STONES
+lore concord "The Concord Stone"
+Here twelve peoples set down their knives and picked up one pen.
+What each could not carry alone they put into one blood, that it might be carried by all.
+Beneath, a line has been chiselled away. Whoever did it was crying, or in a hurry. The chisel slipped.
+lore twelve "The Twelve Seats"
+Fox, human, elf. Goblin, hobgoblin, ogre. Dwarf, wyrm-kin. Vampire, demon, star. And one the grave gave back.
+There are twelve names on this stone and thirteen hollows worn in the grass around it, where people used to sit. One of the hollows is very small.
+lore lampsong "The Lampkeeper's Song"
+Light it early, light it low,
+Light it so that he will know.
+If you ask me who he be,
+Ask the one who taught it me.
+lore signing "The Signing, As Told in Blossomwind"
+The tall ones signed with seals and the wise ones signed with feathers. The humans signed with a thumb, for they had walked a long way and their hands were dirty.
+And the least of them signed last, with his whole hand, and got ink on everybody.
+lore restsong "On the Matter of the Rest"
+To the junior choristers. You will notice a silence in the ninth bar. You will be tempted to fill it.
+It is one breath long. Please take the breath. Please do not ask me again.
+Ilyrien
+lore carriers "Carved By a Very Large Thumb"
+BROT STONE. PUT STONE. THEY SAY THANK YOU.
+STONE STILL HERE. NOT IN HANDS. SOMEWHERE ELSE.
+lore minutes "Minutes of the Hollowroot Trade Council"
+Item: that goblins robbed the vault. Resolved: we did not.
+Item: that everybody says we did. Resolved: to put up prices.
+Item: that Grikka knows something. Resolved: to ask her. Volunteers: none.
+lore ossuary "Over the Ossuary Arch"
+We were not taken. We were spent.
+Someone had to pay for the dark, and we were nearest.
+Speak softly. Some of us are only resting.
+lore orders "Standing Order No. 1"
+Hold this line until relieved.
+Below it, in three hundred years of different handwriting: Held. Held. Held. Held. Held.
+The last one says: Held. (Why?)
+lore roadwatch "Scratched Into the Watch Stone"
+Third watch. Nothing to report.
+Third watch. Nothing to report. The crying has stopped.
+Third watch. I wish it hadn't.
+lore ledger "The Ledger of Ironheart, Page Eight"
+Lent: one spoon, to Hild. Returned.
+Lent: one good hammer, to B. Not returned. She says she cannot put it down.
+Commissioned: one door, four foot by two. Paid for in full. See page nine.
+Page nine has been cut out with a very sharp, very steady knife.
+lore landing "The Landing"
+We were above when it was done. We saw twelve go in and twelve come out.
+We have wings. We could have been there in a moment.
+Tell the hatchlings to look up.
+lore physicians "Case Notes, Heavily Blotted"
+Patient: male, aged about six. Weight: good. Lungs: clear. Temperament: asks the names of all the instruments.
+Diagnosis: healthy.
+The word is struck out. Another has been written over it, in the same hand, but shaking.
+lore tasting "Tasting Notes"
+The '03: regret, with a long finish.
+The '41: somebody's wedding. Too sweet. Send back.
+Tonight's: nothing at all. That is the one she asks for most.
+lore vow "The Vow"
+Nothing shall leave by this gate while I stand.
+Nothing did.
+I have been over the wording many times. It does not say anything about going in.
+lore warden "Warden's Log"
+Day 1. He has asked for a story.
+Day 2. I am not permitted to speak through the gate. I have told a story to the wall beside the gate.
+Day 109,574. Finished the story. Began again. He likes the one about the duck.
+lore minutes4 "The Fifth Minute"
+Moved: that the thirteenth be sealed. Seconded. All in favour. Carried without dissent.
+Time elapsed: four minutes.
+In the margin, very small: without recorded dissent.
+lore stars "Notes Toward a Chart"
+If you lie on your back on the lowest cloud, you can see the underside of everything.
+Nobody dusts there. It's lovely.
+lore cradle "The Room Before the Throne"
+There are marks on the wall, where someone has been measured against it. The first is at the height of your hip.
+The next is a finger's width higher. Then the marks go on, hundreds of them, all at exactly the same height.
+lore asked "Questions, In Very Neat Letters"
+Did I do it wrong?
+Is it still night?
+If I am good at being by myself, will that be finished sooner?
+lore tidy "A List"
+Dust my chair. Sweep the stairs. Practise the joke.
+Look at the door.
+Put the moon somewhere I can see it.
+Look at the door.
+
+// ============================================================ ENDINGS
+lore ending_slay
+You sat with him until it was over. It did not take long, and it was not dark.
+The moon came back whole. People cheered in the squares, and did not know why some of the old ones were crying.
+In time there was a song about it. It was short. It said that everybody had been very brave.
+You went back once, to sweep the stairs.
+lore ending_mend
+Twelve people came up the stairs of the Citadel, slowly, none of them wanting to be first.
+Then the smallest of them, who was a goblin, or a human, or possibly an ogre, depending on who tells it, said his name.
+He asked whether it was morning. Somebody said yes. Somebody else had to go and stand by the wall for a while.
+The door was taken off its hinges. In due course it became a kettle.
+lore ending_throne
+You sat down in the thirteenth chair, and he sat on the arm of it, and nobody had to be alone in the dark.
+The moon came back, a little smaller than before. You are holding the rest of it.
+The door is open. Neither of you has gone through it yet. There is time.
+On certain nights, in Moonveil, a light can be seen in the east that is not a star. Koto waves at it.
+lore epilogue
+[g_human] In Blossomwind the lamp is lit by whoever is up. Reika sleeps until noon and is unbearable about it.
+[g_elf] The elves sing the whole song now. It takes a little longer. They were going to be late anyway.
+[g_hobgoblin] The army of Scarlet Blade was disbanded by unanimous rota. The radishes are, by all accounts, terrible.
+[g_dwarf] Page nine was put back in the ledger, in Brunda's own hand. Under 'Owed' she wrote: everything. Under 'Paid': some.
+[g_vampire] The Crimson Moon reopened as a hospital. The food remains suspicious.
+[g_demon] Azhkar has promised to be home for supper. So far he has always been early.
+[g_celestial] The Choir gave its first concert in three hundred years. In the second half someone coughed, and nobody apologised.
+[g_ogre] Gorrundo came down from the Highpass with nothing in his hands, and did not know what to do with them, until his granddaughter took one.
+[g_goblin] Grikka gave something away. Witnesses differ as to what. She denies it.
+[g_revenant] Shiori's second list has four hundred and six names on it. She reads it at breakfast.
+[g_dragonkin] Something enormous was seen over Ironheart at dawn, flying low, and looking down.
+[g_rin] Rin runs the practice ground at Moonveil. She has eleven students and beats all of them. She lets the small one win.
+[fusions>=1] And the Shrine of Two Bloods has a queue. Sister Ume has put out chairs.
+[ending:mend] There are thirteen of them.

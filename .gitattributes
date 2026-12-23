@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.fbx binary
+*.blend binary
+*.mp4 binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.png binary
+*.jpg binary
