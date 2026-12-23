@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: terrain
+  m_Shader: {fileID: 4800000, guid: f5be09ec8002d7345a528a84aa558649, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Dirt:
+        m_Texture: {fileID: 2800000, guid: d57be3f96acd5654a828ed2ad726468a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Grass:
+        m_Texture: {fileID: 2800000, guid: 5872e7c2932a7784494122793fab2e18, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Path:
+        m_Texture: {fileID: 2800000, guid: 26e42347732e2e14495024150067beea, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Rock:
+        m_Texture: {fileID: 2800000, guid: 030545f35a3f5af4785d8cf1877631b3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors:
+    - _CrackGlow: {r: 0, g: 0, b: 0, a: 1}
+    - _DirtTint: {r: 0.5, g: 0.39999998, b: 0.31999996, a: 1}
+    - _PathTint: {r: 0.75, g: 0.78, b: 0.75, a: 1}
+    - _RockTint: {r: 0.5, g: 0.54999995, b: 0.54999995, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

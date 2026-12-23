@@ -1,0 +1,1791 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52aaaa943f36d544cbec1b8a4188c467, type: 3}
+  m_Name: Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::EB.Catalog
+  prefabs:
+  - {fileID: 7417021205778834825, guid: 2ba268e7ba9701f47a555823e1ba2fdb, type: 3}
+  - {fileID: 7467439881362483202, guid: b6ab5888935a2e74b8b2a190db01ca3d, type: 3}
+  - {fileID: 9213065534311128465, guid: 10d751dc775b77c469906f66530fcd42, type: 3}
+  - {fileID: 7164071964841636354, guid: b79fc98d830ecac40bd2c0adda792ace, type: 3}
+  - {fileID: 7100264535851063409, guid: 7915fe1fb6e71d1498675e03b14379d1, type: 3}
+  - {fileID: 8032489302204703105, guid: 45df51d2984c2b840bad892867efd961, type: 3}
+  - {fileID: 8932836514249226728, guid: 4a90aff8c958964438c181e8d99c1549, type: 3}
+  - {fileID: 4957486685850947592, guid: 9cd1ecc5e9a138f49877cc7f3c4a1a48, type: 3}
+  - {fileID: 6616314142056776803, guid: 19052b48b87a50841b11a2ecb4dd7c85, type: 3}
+  - {fileID: 8986340345188210185, guid: 6f0092a82fa02e342a25a7887b4d613a, type: 3}
+  - {fileID: 1552882605336365799, guid: 90510be1572b1ac4e8da0cb6a70f2dd7, type: 3}
+  - {fileID: 3480414583509657135, guid: 1816022447cb3f74cbcc35bd0732377a, type: 3}
+  - {fileID: 7512911294120476062, guid: 32bffbc9ffd93c747a74de09a085833a, type: 3}
+  - {fileID: 7259679377585165929, guid: fbbdc09c9d1744b418366bcd0398c9e1, type: 3}
+  - {fileID: 2991637893048903278, guid: 79c9bb1e36c9de14dab16ff11919a7b8, type: 3}
+  - {fileID: 7060167170563982502, guid: 5e205cd8dd309f3429a792a4250e7648, type: 3}
+  - {fileID: 4086138815483239392, guid: 247558193699ccb4f9327707419ce764, type: 3}
+  - {fileID: 7195092366905765518, guid: 306eaa4fb093d544eac0ac22c5cee995, type: 3}
+  - {fileID: 8921785503140408708, guid: b3f2c360a61ff1349bba9ac0638abbf7, type: 3}
+  - {fileID: 3620377808760575122, guid: d1fc245d7ea900547ac15282a98819c6, type: 3}
+  - {fileID: 6760848388287877994, guid: d3f7c6bc56f984440a294ab325701d0e, type: 3}
+  - {fileID: 6163172080041073809, guid: 5426d35103ea527468bf1d52aca88aad, type: 3}
+  - {fileID: 7025128127957356584, guid: c8498010356ceda40a7e3ac4e84c3834, type: 3}
+  - {fileID: 5688600309872012285, guid: 3f1fb32d69a8e7e48806be21289c3eab, type: 3}
+  - {fileID: 754426728570436206, guid: d7be7da9667aca24baad114ca8ed07fe, type: 3}
+  - {fileID: 1161075508002734769, guid: d4d22551f8adebe42ba394b676d46baf, type: 3}
+  - {fileID: 4671391147118130810, guid: 1498173936a670846a0c3ff29f2a4741, type: 3}
+  - {fileID: 5544545144617512224, guid: 69397cfccd7ba02448a26fa73e5d4041, type: 3}
+  - {fileID: 6308877969185011102, guid: 86904b93a8579894fa939b6044f4d564, type: 3}
+  - {fileID: 1002430437061504520, guid: 9f163df6f8ef20546a27a7e3521bc57a, type: 3}
+  - {fileID: 7221281782520509523, guid: 96f82266cc31e9c4cbdaa2b610c6adfc, type: 3}
+  - {fileID: 4549551735001587095, guid: c684de93b8dd20141b58999200d01ad8, type: 3}
+  - {fileID: 4717370295708203391, guid: 95d53b3e155752b42b84c2b16b7f8895, type: 3}
+  - {fileID: 743597560105535109, guid: b3cc81beacf71824aa0f8ea415434ed1, type: 3}
+  - {fileID: 1798377158377032425, guid: 4eeaa35c83773a446a15426da6d6344a, type: 3}
+  - {fileID: 8449459411207559197, guid: f6cf3d412b14f6e40b8e328753647fee, type: 3}
+  - {fileID: 1387804016919192623, guid: 5aaaa90c20663a544a465d104487b33f, type: 3}
+  - {fileID: 6920863916316113407, guid: a157765cdbeaf6a42ba356128b7eb3fb, type: 3}
+  - {fileID: 2482657594281375808, guid: 1a40af0748710e249a906b593faf6d8a, type: 3}
+  - {fileID: 4898525497879440100, guid: 65dca24ad3398d64697ba0b86240b4f5, type: 3}
+  - {fileID: 102560917661069054, guid: ea66520e79702eb46af724c72ebac893, type: 3}
+  - {fileID: 1852201794875216428, guid: fcee32abb6928db47b99eaafb9cf699d, type: 3}
+  - {fileID: 2225361334472061282, guid: 3f6413c88fa545e4d8377ce511a1ef51, type: 3}
+  - {fileID: 7002820281032380942, guid: e0b3d4846b9d14b4ba0790140fce554d, type: 3}
+  - {fileID: 4967058878845280368, guid: 22caed3a11e031547a16bcd0a333c693, type: 3}
+  - {fileID: 226020750531087450, guid: a8dccedeb69b7cf46ab1993cfe828045, type: 3}
+  - {fileID: 8019576858606824605, guid: 2f6fb621fd6b6d4488fbd6273f71cfc9, type: 3}
+  - {fileID: 4558746908533159689, guid: d1a1041e65e1bd24499833a25a09382a, type: 3}
+  - {fileID: 7744695780923670263, guid: c5fb8053052430b4ab640d46b8eb7e1b, type: 3}
+  - {fileID: 8723020524564738699, guid: 91f196c66c7620145aba4344a358e93f, type: 3}
+  - {fileID: 6956155659114114451, guid: cd1906bc000c97241b75e2ec118e9003, type: 3}
+  - {fileID: 4335029136675702361, guid: b123b3b2f96b2ac45ae27330d0901110, type: 3}
+  - {fileID: 4788299812871480969, guid: cedd836e6337f7f46a84db3a589b910f, type: 3}
+  - {fileID: 4850723652730837605, guid: 5b94e0bcac9e8cd4e986cfead79d8d26, type: 3}
+  - {fileID: 2600240947677321427, guid: e6445c2357043af47ab85002adbd8189, type: 3}
+  - {fileID: 1550852401595581433, guid: f10274d30541d48409ea9841ee8691f2, type: 3}
+  - {fileID: 8835192036355912966, guid: decb94efd7db99b44a9196ad8179ae36, type: 3}
+  - {fileID: 2639185511386259436, guid: 0fbeec3f230f4ff49bf7bd057aabdf17, type: 3}
+  - {fileID: 5334989237852119736, guid: 0a0315f8bd4d40a47a77571ae18a9f0e, type: 3}
+  - {fileID: 3038225729981521674, guid: a85b3bf5120ad0a4a8b5c2b8d75f4658, type: 3}
+  - {fileID: 5159425028389612533, guid: a6070764a9037e64eaa655ac0239d8ec, type: 3}
+  - {fileID: 2946006646584951118, guid: 0a372b2910772894fb57ba366184750f, type: 3}
+  - {fileID: 6942623283812238202, guid: 8f8235ae24c59524d84409416c2a5ed2, type: 3}
+  - {fileID: 4423727118036026931, guid: d17ead38562c30d4e9c9703f18c635db, type: 3}
+  - {fileID: 2428889085806771640, guid: c8e44d1779e4a6443974a64dbc0d4e69, type: 3}
+  - {fileID: 6221486342778980134, guid: 286d9c6f18c4cf44b86f9b1daf8382cb, type: 3}
+  - {fileID: 7676851317006745372, guid: 321f582a706b13b438affcf8f4d7cc3e, type: 3}
+  - {fileID: 7682394776129656983, guid: c7b1476d99bdf514c95237c56b6de201, type: 3}
+  - {fileID: 5372305279713369079, guid: c49eab841d354934d9b866a6b4fdf384, type: 3}
+  - {fileID: 919132149155446097, guid: e7adab24a214dd34a9fe4cf7b2de37b5, type: 3}
+  - {fileID: 919132149155446097, guid: 819b2c90ad5335648b468578aca09571, type: 3}
+  - {fileID: 919132149155446097, guid: 3dcae0bc917b4f04da4986a8bda8f9ac, type: 3}
+  - {fileID: 919132149155446097, guid: 29060f5bad2da8748a6b20802f534b17, type: 3}
+  - {fileID: 919132149155446097, guid: 4af18d42fc4628347bde3d48fb3747c7, type: 3}
+  - {fileID: 919132149155446097, guid: a69c209e526490c4285a11d4a78ddb01, type: 3}
+  - {fileID: 919132149155446097, guid: 16462704c3858374b83a774630c1f60c, type: 3}
+  - {fileID: 919132149155446097, guid: 2722810064f0fce408819acdd82f2d48, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 31f949ef7603fcb429140724b5691910, type: 2}
+  - {fileID: 2100000, guid: 530e2c99bb1244a4fac874a82167a7fa, type: 2}
+  - {fileID: 2100000, guid: b2df19762b64af44ba9ed798dfddd349, type: 2}
+  - {fileID: 2100000, guid: bdf3bbfb9ecf6654f9adba7fd627ae33, type: 2}
+  - {fileID: 2100000, guid: 5f9bd4c226a5d3e48968fa5f1959d22b, type: 2}
+  - {fileID: 2100000, guid: f597a39413d6462489b2c2fa4f61e321, type: 2}
+  - {fileID: 2100000, guid: 5db27e7b833085d4690753d68d26e98e, type: 2}
+  - {fileID: 2100000, guid: 4c40a4e9b9faa994da3099c1d84c61c1, type: 2}
+  - {fileID: 2100000, guid: 02e7cc60ec3dee54c87835ba379ab5a7, type: 2}
+  - {fileID: 2100000, guid: b7988a23928cfff44b7fb3d774911e61, type: 2}
+  - {fileID: 2100000, guid: 5c792498b885e384b97e4ca01c90df30, type: 2}
+  - {fileID: 2100000, guid: 372e663ec20ad054280ae8b26551a26d, type: 2}
+  - {fileID: 2100000, guid: f9c8eabecced23940812992479fab2cd, type: 2}
+  - {fileID: 2100000, guid: 1a56abfe7f7a4f64ba176fe182b34319, type: 2}
+  - {fileID: 2100000, guid: 3674d4636e356e546b9f2957ea9ea301, type: 2}
+  - {fileID: 2100000, guid: c5cc3e5b5280a394ea6bcd9938019b62, type: 2}
+  - {fileID: 2100000, guid: d9934ad25695eae409fefca28085cb75, type: 2}
+  - {fileID: 2100000, guid: 71a28b390a6a7a8449acd684f0444eb6, type: 2}
+  - {fileID: 2100000, guid: ffee519cab5487945bd8933c20d5a6bc, type: 2}
+  - {fileID: 2100000, guid: bd83a4ea2eec58c4cadb1d8772831848, type: 2}
+  - {fileID: 2100000, guid: 667ccba333c070f49a8b76cd6d431245, type: 2}
+  - {fileID: 2100000, guid: afcf3c7eb1ce17c47981454db15e2432, type: 2}
+  - {fileID: 2100000, guid: ee52467e1c1adf9478a82caf2da29089, type: 2}
+  - {fileID: 2100000, guid: e5c2623638bcd4d42a51df529c97c312, type: 2}
+  - {fileID: 2100000, guid: dab1d403d4b4d4d4b88c5c398a1ad428, type: 2}
+  - {fileID: 2100000, guid: 051116ca1a78b4448952c86802d3c4da, type: 2}
+  - {fileID: 2100000, guid: 403e6dcc97f7fe142a012e7106127aa3, type: 2}
+  - {fileID: 2100000, guid: 576ad23f38199694cb9439763d627447, type: 2}
+  - {fileID: 2100000, guid: da5371c149837364ea8e5071c486e5a8, type: 2}
+  - {fileID: 2100000, guid: 4d69e56fedb10f146bc6760affbbb7bc, type: 2}
+  - {fileID: 2100000, guid: cc640bb681af3294a896a77204c6163a, type: 2}
+  - {fileID: 2100000, guid: e29a090e299f2c8478694900d8ede2b5, type: 2}
+  - {fileID: 2100000, guid: 5a0c2930cc5651240b056c2939c70fed, type: 2}
+  - {fileID: 2100000, guid: 633e5a94ef0129d4ca9f6444a57703f0, type: 2}
+  - {fileID: 2100000, guid: 8833046fd626a2440bdeef22f2dbf43d, type: 2}
+  - {fileID: 2100000, guid: def7f840ee74a404687f15c0f10a8b2d, type: 2}
+  - {fileID: 2100000, guid: 660d96cf271f1e54c94712904087f7c7, type: 2}
+  textures:
+  - {fileID: 2800000, guid: b333a52ec73e5de4baa9cacc087a7ebf, type: 3}
+  - {fileID: 2800000, guid: cf4b19624f211234bb75ac8ffb25afdb, type: 3}
+  - {fileID: 2800000, guid: d199c6740ca97c5498e3217152f2d512, type: 3}
+  - {fileID: 2800000, guid: e0a231a3e15f860448af5c248bdedb2a, type: 3}
+  - {fileID: 2800000, guid: 26e42347732e2e14495024150067beea, type: 3}
+  - {fileID: 2800000, guid: d57be3f96acd5654a828ed2ad726468a, type: 3}
+  - {fileID: 2800000, guid: 5872e7c2932a7784494122793fab2e18, type: 3}
+  - {fileID: 2800000, guid: 313b703b0bf6f394d9573573833451b5, type: 3}
+  - {fileID: 2800000, guid: 8b20536ac556d004db3038d57cddc77d, type: 3}
+  - {fileID: 2800000, guid: 4898a7ac985bc7045b32478d3b90a67b, type: 3}
+  - {fileID: 2800000, guid: c99b8f63287012348894a946ee4908b3, type: 3}
+  - {fileID: 2800000, guid: ca0b96aaa4ab4624c846a55cae90e5ee, type: 3}
+  - {fileID: 2800000, guid: 477b6af8ef586cd4ba9089af584d92c5, type: 3}
+  - {fileID: 2800000, guid: 5d9bb13383927ef428da87ef70ba2ca6, type: 3}
+  - {fileID: 2800000, guid: 90dd09fd065937a44b1151f28e7644ae, type: 3}
+  - {fileID: 2800000, guid: d5bdaea0000ad384f822ce6acfbeb8ff, type: 3}
+  - {fileID: 2800000, guid: 030545f35a3f5af4785d8cf1877631b3, type: 3}
+  - {fileID: 2800000, guid: 7d157257d4346ae4aa59869c3ea6db27, type: 3}
+  - {fileID: 2800000, guid: 4a46c6aea4ceaf545a208079e02e1788, type: 3}
+  - {fileID: 2800000, guid: 4ab51d3bc17f550498a367f3c50c7aa4, type: 3}
+  - {fileID: 2800000, guid: d25243121254504458a2e213daf83669, type: 3}
+  shaders:
+  - {fileID: 4800000, guid: 27702d2470b73124c8be89b3e3043dcf, type: 3}
+  - {fileID: 4800000, guid: 756b4a52fa988694fa291fc387383c50, type: 3}
+  - {fileID: 4800000, guid: 1db845e614ed76243b31cfaf9dd22064, type: 3}
+  - {fileID: 4800000, guid: 587c6c2766211d14b9e06f48c2eb3332, type: 3}
+  - {fileID: 4800000, guid: c02cbd59e61c97542a93fa35b343535b, type: 3}
+  - {fileID: 4800000, guid: f5be09ec8002d7345a528a84aa558649, type: 3}
+  - {fileID: 4800000, guid: 2f12d201030d3d2448128d13aab9a85e, type: 3}
+  - {fileID: 4800000, guid: 16710f49540fe194b9cdc48c1a261c99, type: 3}
+  clips:
+  - build: brute
+    name: kat_h
+    clip: {fileID: -9065164022428852497, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: cast_up
+    clip: {fileID: -8795414966371381554, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: spin
+    clip: {fileID: -8781221051174574376, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: interact
+    clip: {fileID: -8667874980845365635, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: strafe_l
+    clip: {fileID: -8475770272632076356, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: flurry
+    clip: {fileID: -8011060464465665102, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fist_4
+    clip: {fileID: -7970788927095696509, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: shield_h
+    clip: {fileID: -7459606996366146647, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_bow
+    clip: {fileID: -7313520689422189141, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: drink
+    clip: {fileID: -7282788884661248679, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_fist
+    clip: {fileID: -6993980308135799072, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: shield_2
+    clip: {fileID: -6989388512291897524, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_rap
+    clip: {fileID: -6755271799889881874, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: parry
+    clip: {fileID: -6685827256216501309, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_dual
+    clip: {fileID: -6539230464866806319, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: leap
+    clip: {fileID: -6307113215811113420, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fist_3
+    clip: {fileID: -6301972977422233501, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fist_1
+    clip: {fileID: -6188305602648233105, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: sprint_w
+    clip: {fileID: -6165584528380630410, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: shield_1
+    clip: {fileID: -5952747595705295382, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: staff_2
+    clip: {fileID: -5679655956243507754, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_dual
+    clip: {fileID: -5565397315016816406, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: walk_b
+    clip: {fileID: -5324900059862879391, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_staff
+    clip: {fileID: -5255218519405061482, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_shield
+    clip: {fileID: -5137428681426852552, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: rest
+    clip: {fileID: -4982867995692613578, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dual_2
+    clip: {fileID: -4773068299549427348, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dodge
+    clip: {fileID: -4546563416369855828, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_kneel
+    clip: {fileID: -4526683338157507891, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: kat_3
+    clip: {fileID: -4060838090712329305, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_rap
+    clip: {fileID: -3982021877618134406, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_great
+    clip: {fileID: -3656861268684858420, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: rap_1
+    clip: {fileID: -3589994632148212366, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: knock
+    clip: {fileID: -3419752300643703761, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: hover
+    clip: {fileID: -3374575707936475923, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_sit
+    clip: {fileID: -3234779558103255541, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_spear
+    clip: {fileID: -2692090933916987714, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: hover_f
+    clip: {fileID: -2507121929283380569, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: staff_1
+    clip: {fileID: -2460522122757302298, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: walk
+    clip: {fileID: -2261022580837840742, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dual_4
+    clip: {fileID: -2067484537146414337, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: rap_2
+    clip: {fileID: -2033331395203153385, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_dual
+    clip: {fileID: -1696928947059388858, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_bow
+    clip: {fileID: -1232176327585361911, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_cross
+    clip: {fileID: -1030863967736041544, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: buff
+    clip: {fileID: -633397743176567875, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: great_1
+    clip: {fileID: -613163717366832708, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_bow
+    clip: {fileID: -547279334620286890, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: jump
+    clip: {fileID: -150089887294474680, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_staff
+    clip: {fileID: 473885830860527482, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: hit
+    clip: {fileID: 623068554434957156, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_shield
+    clip: {fileID: 691784348542317781, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_calm
+    clip: {fileID: 1180872169569727663, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_spear
+    clip: {fileID: 1257804706010366361, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_fist
+    clip: {fileID: 1274750024995974268, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_kat
+    clip: {fileID: 1391607470888380309, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_staff
+    clip: {fileID: 1473651024794308054, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: rap_h
+    clip: {fileID: 1578114629781362555, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: kat_2
+    clip: {fileID: 1692712257371669637, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_kat
+    clip: {fileID: 1899624491268849150, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: run
+    clip: {fileID: 1919735637201925258, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dual_1
+    clip: {fileID: 2003811030007256483, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_sweep
+    clip: {fileID: 2149646929929267625, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: spear_2
+    clip: {fileID: 2312687570821938298, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: spear_1
+    clip: {fileID: 2534705039783702601, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: iai
+    clip: {fileID: 2744724201898313347, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_rap
+    clip: {fileID: 2892637931879072788, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_hip
+    clip: {fileID: 3167625344587156138, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: kat_1
+    clip: {fileID: 3329991054105335340, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: throw
+    clip: {fileID: 3545979222201128195, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dual_3
+    clip: {fileID: 3628245461216001585, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: shield_3
+    clip: {fileID: 3728000637883518553, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bow_h
+    clip: {fileID: 3758150655103620456, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_shield
+    clip: {fileID: 4018475597485740216, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fist_2
+    clip: {fileID: 4104686388790198076, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: staff_h
+    clip: {fileID: 4201384367086726102, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: block_great
+    clip: {fileID: 4574574844518234839, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: land
+    clip: {fileID: 4664120342698697654, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_fist
+    clip: {fileID: 4814884049959560650, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dual_h
+    clip: {fileID: 4907602801754732760, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bow_1
+    clip: {fileID: 4927718505407498858, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: sprint
+    clip: {fileID: 4963777367948713638, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dead
+    clip: {fileID: 5592012812072493353, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: rap_3
+    clip: {fileID: 5619772308021139911, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fall
+    clip: {fileID: 6260836076783205276, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle
+    clip: {fileID: 6770635348455542655, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: run_w
+    clip: {fileID: 6777915116399781389, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_wave
+    clip: {fileID: 6824879562116121083, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: great_3
+    clip: {fileID: 6925191862177871914, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: dodge_b
+    clip: {fileID: 6943378761329485885, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: fist_h
+    clip: {fileID: 7130262792051212040, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_talk
+    clip: {fileID: 7230647249483828673, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: transform
+    clip: {fileID: 7321392688901092211, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: stagger
+    clip: {fileID: 7422775601952631572, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: great_2
+    clip: {fileID: 7457213782996219409, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: bhit_spear
+    clip: {fileID: 7896537881123259714, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_bow
+    clip: {fileID: 7947893327759472128, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: cast_fwd
+    clip: {fileID: 8204470823290016528, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: cast_ground
+    clip: {fileID: 8356438752688526452, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_great
+    clip: {fileID: 8382084951964956648, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: hit_b
+    clip: {fileID: 8704732531851510207, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: death
+    clip: {fileID: 8822414025150593128, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: great_h
+    clip: {fileID: 9011973094624329246, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: npc_hammer
+    clip: {fileID: 9020481121784927725, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: slam
+    clip: {fileID: 9020846926553331363, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: idle_kat
+    clip: {fileID: 9120822638790325394, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: brute
+    name: strafe_r
+    clip: {fileID: 9168790773492685050, guid: e6f234f220db0254ab13ed27f90ad8bc, type: 3}
+  - build: fem
+    name: kat_h
+    clip: {fileID: -9065164022428852497, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: cast_up
+    clip: {fileID: -8795414966371381554, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: spin
+    clip: {fileID: -8781221051174574376, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: interact
+    clip: {fileID: -8667874980845365635, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: strafe_l
+    clip: {fileID: -8475770272632076356, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: flurry
+    clip: {fileID: -8011060464465665102, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fist_4
+    clip: {fileID: -7970788927095696509, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: shield_h
+    clip: {fileID: -7459606996366146647, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_bow
+    clip: {fileID: -7313520689422189141, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: drink
+    clip: {fileID: -7282788884661248679, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_fist
+    clip: {fileID: -6993980308135799072, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: shield_2
+    clip: {fileID: -6989388512291897524, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_rap
+    clip: {fileID: -6755271799889881874, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: parry
+    clip: {fileID: -6685827256216501309, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_dual
+    clip: {fileID: -6539230464866806319, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: leap
+    clip: {fileID: -6307113215811113420, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fist_3
+    clip: {fileID: -6301972977422233501, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fist_1
+    clip: {fileID: -6188305602648233105, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: sprint_w
+    clip: {fileID: -6165584528380630410, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: shield_1
+    clip: {fileID: -5952747595705295382, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: staff_2
+    clip: {fileID: -5679655956243507754, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_dual
+    clip: {fileID: -5565397315016816406, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: walk_b
+    clip: {fileID: -5324900059862879391, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_staff
+    clip: {fileID: -5255218519405061482, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_shield
+    clip: {fileID: -5137428681426852552, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: rest
+    clip: {fileID: -4982867995692613578, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dual_2
+    clip: {fileID: -4773068299549427348, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dodge
+    clip: {fileID: -4546563416369855828, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_kneel
+    clip: {fileID: -4526683338157507891, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: kat_3
+    clip: {fileID: -4060838090712329305, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_rap
+    clip: {fileID: -3982021877618134406, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_great
+    clip: {fileID: -3656861268684858420, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: rap_1
+    clip: {fileID: -3589994632148212366, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: knock
+    clip: {fileID: -3419752300643703761, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: hover
+    clip: {fileID: -3374575707936475923, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_sit
+    clip: {fileID: -3234779558103255541, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_spear
+    clip: {fileID: -2692090933916987714, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: hover_f
+    clip: {fileID: -2507121929283380569, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: staff_1
+    clip: {fileID: -2460522122757302298, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: walk
+    clip: {fileID: -2261022580837840742, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dual_4
+    clip: {fileID: -2067484537146414337, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: rap_2
+    clip: {fileID: -2033331395203153385, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_dual
+    clip: {fileID: -1696928947059388858, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_bow
+    clip: {fileID: -1232176327585361911, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_cross
+    clip: {fileID: -1030863967736041544, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: buff
+    clip: {fileID: -633397743176567875, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: great_1
+    clip: {fileID: -613163717366832708, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_bow
+    clip: {fileID: -547279334620286890, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: jump
+    clip: {fileID: -150089887294474680, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_staff
+    clip: {fileID: 473885830860527482, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: hit
+    clip: {fileID: 623068554434957156, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_shield
+    clip: {fileID: 691784348542317781, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_calm
+    clip: {fileID: 1180872169569727663, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_spear
+    clip: {fileID: 1257804706010366361, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_fist
+    clip: {fileID: 1274750024995974268, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_kat
+    clip: {fileID: 1391607470888380309, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_staff
+    clip: {fileID: 1473651024794308054, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: rap_h
+    clip: {fileID: 1578114629781362555, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: kat_2
+    clip: {fileID: 1692712257371669637, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_kat
+    clip: {fileID: 1899624491268849150, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: run
+    clip: {fileID: 1919735637201925258, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dual_1
+    clip: {fileID: 2003811030007256483, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_sweep
+    clip: {fileID: 2149646929929267625, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: spear_2
+    clip: {fileID: 2312687570821938298, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: spear_1
+    clip: {fileID: 2534705039783702601, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: iai
+    clip: {fileID: 2744724201898313347, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_rap
+    clip: {fileID: 2892637931879072788, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_hip
+    clip: {fileID: 3167625344587156138, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: kat_1
+    clip: {fileID: 3329991054105335340, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: throw
+    clip: {fileID: 3545979222201128195, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dual_3
+    clip: {fileID: 3628245461216001585, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: shield_3
+    clip: {fileID: 3728000637883518553, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bow_h
+    clip: {fileID: 3758150655103620456, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_shield
+    clip: {fileID: 4018475597485740216, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fist_2
+    clip: {fileID: 4104686388790198076, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: staff_h
+    clip: {fileID: 4201384367086726102, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: block_great
+    clip: {fileID: 4574574844518234839, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: land
+    clip: {fileID: 4664120342698697654, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_fist
+    clip: {fileID: 4814884049959560650, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dual_h
+    clip: {fileID: 4907602801754732760, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bow_1
+    clip: {fileID: 4927718505407498858, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: sprint
+    clip: {fileID: 4963777367948713638, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dead
+    clip: {fileID: 5592012812072493353, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: rap_3
+    clip: {fileID: 5619772308021139911, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fall
+    clip: {fileID: 6260836076783205276, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle
+    clip: {fileID: 6770635348455542655, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: run_w
+    clip: {fileID: 6777915116399781389, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_wave
+    clip: {fileID: 6824879562116121083, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: great_3
+    clip: {fileID: 6925191862177871914, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: dodge_b
+    clip: {fileID: 6943378761329485885, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: fist_h
+    clip: {fileID: 7130262792051212040, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_talk
+    clip: {fileID: 7230647249483828673, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: transform
+    clip: {fileID: 7321392688901092211, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: stagger
+    clip: {fileID: 7422775601952631572, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: great_2
+    clip: {fileID: 7457213782996219409, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: bhit_spear
+    clip: {fileID: 7896537881123259714, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_bow
+    clip: {fileID: 7947893327759472128, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: cast_fwd
+    clip: {fileID: 8204470823290016528, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: cast_ground
+    clip: {fileID: 8356438752688526452, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_great
+    clip: {fileID: 8382084951964956648, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: hit_b
+    clip: {fileID: 8704732531851510207, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: death
+    clip: {fileID: 8822414025150593128, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: great_h
+    clip: {fileID: 9011973094624329246, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: npc_hammer
+    clip: {fileID: 9020481121784927725, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: slam
+    clip: {fileID: 9020846926553331363, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: idle_kat
+    clip: {fileID: 9120822638790325394, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: fem
+    name: strafe_r
+    clip: {fileID: 9168790773492685050, guid: 3fd7c1bab68a3c1479858f2a236d2082, type: 3}
+  - build: masc
+    name: kat_h
+    clip: {fileID: -9065164022428852497, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: cast_up
+    clip: {fileID: -8795414966371381554, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: spin
+    clip: {fileID: -8781221051174574376, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: interact
+    clip: {fileID: -8667874980845365635, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: strafe_l
+    clip: {fileID: -8475770272632076356, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: flurry
+    clip: {fileID: -8011060464465665102, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fist_4
+    clip: {fileID: -7970788927095696509, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: shield_h
+    clip: {fileID: -7459606996366146647, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_bow
+    clip: {fileID: -7313520689422189141, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: drink
+    clip: {fileID: -7282788884661248679, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_fist
+    clip: {fileID: -6993980308135799072, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: shield_2
+    clip: {fileID: -6989388512291897524, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_rap
+    clip: {fileID: -6755271799889881874, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: parry
+    clip: {fileID: -6685827256216501309, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_dual
+    clip: {fileID: -6539230464866806319, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: leap
+    clip: {fileID: -6307113215811113420, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fist_3
+    clip: {fileID: -6301972977422233501, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fist_1
+    clip: {fileID: -6188305602648233105, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: sprint_w
+    clip: {fileID: -6165584528380630410, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: shield_1
+    clip: {fileID: -5952747595705295382, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: staff_2
+    clip: {fileID: -5679655956243507754, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_dual
+    clip: {fileID: -5565397315016816406, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: walk_b
+    clip: {fileID: -5324900059862879391, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_staff
+    clip: {fileID: -5255218519405061482, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_shield
+    clip: {fileID: -5137428681426852552, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: rest
+    clip: {fileID: -4982867995692613578, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dual_2
+    clip: {fileID: -4773068299549427348, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dodge
+    clip: {fileID: -4546563416369855828, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_kneel
+    clip: {fileID: -4526683338157507891, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: kat_3
+    clip: {fileID: -4060838090712329305, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_rap
+    clip: {fileID: -3982021877618134406, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_great
+    clip: {fileID: -3656861268684858420, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: rap_1
+    clip: {fileID: -3589994632148212366, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: knock
+    clip: {fileID: -3419752300643703761, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: hover
+    clip: {fileID: -3374575707936475923, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_sit
+    clip: {fileID: -3234779558103255541, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_spear
+    clip: {fileID: -2692090933916987714, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: hover_f
+    clip: {fileID: -2507121929283380569, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: staff_1
+    clip: {fileID: -2460522122757302298, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: walk
+    clip: {fileID: -2261022580837840742, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dual_4
+    clip: {fileID: -2067484537146414337, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: rap_2
+    clip: {fileID: -2033331395203153385, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_dual
+    clip: {fileID: -1696928947059388858, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_bow
+    clip: {fileID: -1232176327585361911, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_cross
+    clip: {fileID: -1030863967736041544, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: buff
+    clip: {fileID: -633397743176567875, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: great_1
+    clip: {fileID: -613163717366832708, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_bow
+    clip: {fileID: -547279334620286890, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: jump
+    clip: {fileID: -150089887294474680, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_staff
+    clip: {fileID: 473885830860527482, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: hit
+    clip: {fileID: 623068554434957156, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_shield
+    clip: {fileID: 691784348542317781, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_calm
+    clip: {fileID: 1180872169569727663, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_spear
+    clip: {fileID: 1257804706010366361, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_fist
+    clip: {fileID: 1274750024995974268, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_kat
+    clip: {fileID: 1391607470888380309, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_staff
+    clip: {fileID: 1473651024794308054, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: rap_h
+    clip: {fileID: 1578114629781362555, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: kat_2
+    clip: {fileID: 1692712257371669637, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_kat
+    clip: {fileID: 1899624491268849150, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: run
+    clip: {fileID: 1919735637201925258, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dual_1
+    clip: {fileID: 2003811030007256483, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_sweep
+    clip: {fileID: 2149646929929267625, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: spear_2
+    clip: {fileID: 2312687570821938298, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: spear_1
+    clip: {fileID: 2534705039783702601, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: iai
+    clip: {fileID: 2744724201898313347, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_rap
+    clip: {fileID: 2892637931879072788, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_hip
+    clip: {fileID: 3167625344587156138, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: kat_1
+    clip: {fileID: 3329991054105335340, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: throw
+    clip: {fileID: 3545979222201128195, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dual_3
+    clip: {fileID: 3628245461216001585, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: shield_3
+    clip: {fileID: 3728000637883518553, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bow_h
+    clip: {fileID: 3758150655103620456, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_shield
+    clip: {fileID: 4018475597485740216, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fist_2
+    clip: {fileID: 4104686388790198076, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: staff_h
+    clip: {fileID: 4201384367086726102, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: block_great
+    clip: {fileID: 4574574844518234839, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: land
+    clip: {fileID: 4664120342698697654, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_fist
+    clip: {fileID: 4814884049959560650, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dual_h
+    clip: {fileID: 4907602801754732760, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bow_1
+    clip: {fileID: 4927718505407498858, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: sprint
+    clip: {fileID: 4963777367948713638, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dead
+    clip: {fileID: 5592012812072493353, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: rap_3
+    clip: {fileID: 5619772308021139911, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fall
+    clip: {fileID: 6260836076783205276, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle
+    clip: {fileID: 6770635348455542655, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: run_w
+    clip: {fileID: 6777915116399781389, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_wave
+    clip: {fileID: 6824879562116121083, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: great_3
+    clip: {fileID: 6925191862177871914, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: dodge_b
+    clip: {fileID: 6943378761329485885, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: fist_h
+    clip: {fileID: 7130262792051212040, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_talk
+    clip: {fileID: 7230647249483828673, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: transform
+    clip: {fileID: 7321392688901092211, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: stagger
+    clip: {fileID: 7422775601952631572, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: great_2
+    clip: {fileID: 7457213782996219409, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: bhit_spear
+    clip: {fileID: 7896537881123259714, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_bow
+    clip: {fileID: 7947893327759472128, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: cast_fwd
+    clip: {fileID: 8204470823290016528, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: cast_ground
+    clip: {fileID: 8356438752688526452, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_great
+    clip: {fileID: 8382084951964956648, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: hit_b
+    clip: {fileID: 8704732531851510207, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: death
+    clip: {fileID: 8822414025150593128, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: great_h
+    clip: {fileID: 9011973094624329246, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: npc_hammer
+    clip: {fileID: 9020481121784927725, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: slam
+    clip: {fileID: 9020846926553331363, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: idle_kat
+    clip: {fileID: 9120822638790325394, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: masc
+    name: strafe_r
+    clip: {fileID: 9168790773492685050, guid: 070966d4ab9040e4c9dca8eb7fc7217c, type: 3}
+  - build: small
+    name: kat_h
+    clip: {fileID: -9065164022428852497, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: cast_up
+    clip: {fileID: -8795414966371381554, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: spin
+    clip: {fileID: -8781221051174574376, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: interact
+    clip: {fileID: -8667874980845365635, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: strafe_l
+    clip: {fileID: -8475770272632076356, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: flurry
+    clip: {fileID: -8011060464465665102, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fist_4
+    clip: {fileID: -7970788927095696509, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: shield_h
+    clip: {fileID: -7459606996366146647, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_bow
+    clip: {fileID: -7313520689422189141, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: drink
+    clip: {fileID: -7282788884661248679, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_fist
+    clip: {fileID: -6993980308135799072, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: shield_2
+    clip: {fileID: -6989388512291897524, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_rap
+    clip: {fileID: -6755271799889881874, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: parry
+    clip: {fileID: -6685827256216501309, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_dual
+    clip: {fileID: -6539230464866806319, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: leap
+    clip: {fileID: -6307113215811113420, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fist_3
+    clip: {fileID: -6301972977422233501, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fist_1
+    clip: {fileID: -6188305602648233105, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: sprint_w
+    clip: {fileID: -6165584528380630410, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: shield_1
+    clip: {fileID: -5952747595705295382, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: staff_2
+    clip: {fileID: -5679655956243507754, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_dual
+    clip: {fileID: -5565397315016816406, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: walk_b
+    clip: {fileID: -5324900059862879391, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_staff
+    clip: {fileID: -5255218519405061482, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_shield
+    clip: {fileID: -5137428681426852552, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: rest
+    clip: {fileID: -4982867995692613578, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dual_2
+    clip: {fileID: -4773068299549427348, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dodge
+    clip: {fileID: -4546563416369855828, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_kneel
+    clip: {fileID: -4526683338157507891, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: kat_3
+    clip: {fileID: -4060838090712329305, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_rap
+    clip: {fileID: -3982021877618134406, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_great
+    clip: {fileID: -3656861268684858420, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: rap_1
+    clip: {fileID: -3589994632148212366, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: knock
+    clip: {fileID: -3419752300643703761, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: hover
+    clip: {fileID: -3374575707936475923, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_sit
+    clip: {fileID: -3234779558103255541, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_spear
+    clip: {fileID: -2692090933916987714, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: hover_f
+    clip: {fileID: -2507121929283380569, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: staff_1
+    clip: {fileID: -2460522122757302298, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: walk
+    clip: {fileID: -2261022580837840742, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dual_4
+    clip: {fileID: -2067484537146414337, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: rap_2
+    clip: {fileID: -2033331395203153385, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_dual
+    clip: {fileID: -1696928947059388858, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_bow
+    clip: {fileID: -1232176327585361911, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_cross
+    clip: {fileID: -1030863967736041544, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: buff
+    clip: {fileID: -633397743176567875, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: great_1
+    clip: {fileID: -613163717366832708, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_bow
+    clip: {fileID: -547279334620286890, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: jump
+    clip: {fileID: -150089887294474680, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_staff
+    clip: {fileID: 473885830860527482, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: hit
+    clip: {fileID: 623068554434957156, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_shield
+    clip: {fileID: 691784348542317781, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_calm
+    clip: {fileID: 1180872169569727663, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_spear
+    clip: {fileID: 1257804706010366361, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_fist
+    clip: {fileID: 1274750024995974268, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_kat
+    clip: {fileID: 1391607470888380309, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_staff
+    clip: {fileID: 1473651024794308054, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: rap_h
+    clip: {fileID: 1578114629781362555, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: kat_2
+    clip: {fileID: 1692712257371669637, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_kat
+    clip: {fileID: 1899624491268849150, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: run
+    clip: {fileID: 1919735637201925258, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dual_1
+    clip: {fileID: 2003811030007256483, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_sweep
+    clip: {fileID: 2149646929929267625, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: spear_2
+    clip: {fileID: 2312687570821938298, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: spear_1
+    clip: {fileID: 2534705039783702601, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: iai
+    clip: {fileID: 2744724201898313347, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_rap
+    clip: {fileID: 2892637931879072788, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_hip
+    clip: {fileID: 3167625344587156138, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: kat_1
+    clip: {fileID: 3329991054105335340, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: throw
+    clip: {fileID: 3545979222201128195, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dual_3
+    clip: {fileID: 3628245461216001585, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: shield_3
+    clip: {fileID: 3728000637883518553, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bow_h
+    clip: {fileID: 3758150655103620456, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_shield
+    clip: {fileID: 4018475597485740216, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fist_2
+    clip: {fileID: 4104686388790198076, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: staff_h
+    clip: {fileID: 4201384367086726102, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: block_great
+    clip: {fileID: 4574574844518234839, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: land
+    clip: {fileID: 4664120342698697654, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_fist
+    clip: {fileID: 4814884049959560650, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dual_h
+    clip: {fileID: 4907602801754732760, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bow_1
+    clip: {fileID: 4927718505407498858, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: sprint
+    clip: {fileID: 4963777367948713638, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dead
+    clip: {fileID: 5592012812072493353, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: rap_3
+    clip: {fileID: 5619772308021139911, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fall
+    clip: {fileID: 6260836076783205276, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle
+    clip: {fileID: 6770635348455542655, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: run_w
+    clip: {fileID: 6777915116399781389, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_wave
+    clip: {fileID: 6824879562116121083, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: great_3
+    clip: {fileID: 6925191862177871914, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: dodge_b
+    clip: {fileID: 6943378761329485885, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: fist_h
+    clip: {fileID: 7130262792051212040, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_talk
+    clip: {fileID: 7230647249483828673, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: transform
+    clip: {fileID: 7321392688901092211, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: stagger
+    clip: {fileID: 7422775601952631572, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: great_2
+    clip: {fileID: 7457213782996219409, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: bhit_spear
+    clip: {fileID: 7896537881123259714, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_bow
+    clip: {fileID: 7947893327759472128, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: cast_fwd
+    clip: {fileID: 8204470823290016528, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: cast_ground
+    clip: {fileID: 8356438752688526452, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_great
+    clip: {fileID: 8382084951964956648, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: hit_b
+    clip: {fileID: 8704732531851510207, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: death
+    clip: {fileID: 8822414025150593128, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: great_h
+    clip: {fileID: 9011973094624329246, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: npc_hammer
+    clip: {fileID: 9020481121784927725, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: slam
+    clip: {fileID: 9020846926553331363, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: idle_kat
+    clip: {fileID: 9120822638790325394, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: small
+    name: strafe_r
+    clip: {fileID: 9168790773492685050, guid: 45aecd4e34593614b8f44ee10ec192cb, type: 3}
+  - build: stout
+    name: kat_h
+    clip: {fileID: -9065164022428852497, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: cast_up
+    clip: {fileID: -8795414966371381554, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: spin
+    clip: {fileID: -8781221051174574376, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: interact
+    clip: {fileID: -8667874980845365635, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: strafe_l
+    clip: {fileID: -8475770272632076356, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: flurry
+    clip: {fileID: -8011060464465665102, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fist_4
+    clip: {fileID: -7970788927095696509, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: shield_h
+    clip: {fileID: -7459606996366146647, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_bow
+    clip: {fileID: -7313520689422189141, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: drink
+    clip: {fileID: -7282788884661248679, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_fist
+    clip: {fileID: -6993980308135799072, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: shield_2
+    clip: {fileID: -6989388512291897524, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_rap
+    clip: {fileID: -6755271799889881874, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: parry
+    clip: {fileID: -6685827256216501309, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_dual
+    clip: {fileID: -6539230464866806319, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: leap
+    clip: {fileID: -6307113215811113420, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fist_3
+    clip: {fileID: -6301972977422233501, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fist_1
+    clip: {fileID: -6188305602648233105, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: sprint_w
+    clip: {fileID: -6165584528380630410, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: shield_1
+    clip: {fileID: -5952747595705295382, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: staff_2
+    clip: {fileID: -5679655956243507754, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_dual
+    clip: {fileID: -5565397315016816406, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: walk_b
+    clip: {fileID: -5324900059862879391, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_staff
+    clip: {fileID: -5255218519405061482, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_shield
+    clip: {fileID: -5137428681426852552, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: rest
+    clip: {fileID: -4982867995692613578, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dual_2
+    clip: {fileID: -4773068299549427348, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dodge
+    clip: {fileID: -4546563416369855828, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_kneel
+    clip: {fileID: -4526683338157507891, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: kat_3
+    clip: {fileID: -4060838090712329305, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_rap
+    clip: {fileID: -3982021877618134406, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_great
+    clip: {fileID: -3656861268684858420, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: rap_1
+    clip: {fileID: -3589994632148212366, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: knock
+    clip: {fileID: -3419752300643703761, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: hover
+    clip: {fileID: -3374575707936475923, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_sit
+    clip: {fileID: -3234779558103255541, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_spear
+    clip: {fileID: -2692090933916987714, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: hover_f
+    clip: {fileID: -2507121929283380569, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: staff_1
+    clip: {fileID: -2460522122757302298, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: walk
+    clip: {fileID: -2261022580837840742, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dual_4
+    clip: {fileID: -2067484537146414337, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: rap_2
+    clip: {fileID: -2033331395203153385, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_dual
+    clip: {fileID: -1696928947059388858, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_bow
+    clip: {fileID: -1232176327585361911, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_cross
+    clip: {fileID: -1030863967736041544, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: buff
+    clip: {fileID: -633397743176567875, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: great_1
+    clip: {fileID: -613163717366832708, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_bow
+    clip: {fileID: -547279334620286890, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: jump
+    clip: {fileID: -150089887294474680, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_staff
+    clip: {fileID: 473885830860527482, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: hit
+    clip: {fileID: 623068554434957156, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_shield
+    clip: {fileID: 691784348542317781, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_calm
+    clip: {fileID: 1180872169569727663, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_spear
+    clip: {fileID: 1257804706010366361, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_fist
+    clip: {fileID: 1274750024995974268, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_kat
+    clip: {fileID: 1391607470888380309, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_staff
+    clip: {fileID: 1473651024794308054, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: rap_h
+    clip: {fileID: 1578114629781362555, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: kat_2
+    clip: {fileID: 1692712257371669637, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_kat
+    clip: {fileID: 1899624491268849150, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: run
+    clip: {fileID: 1919735637201925258, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dual_1
+    clip: {fileID: 2003811030007256483, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_sweep
+    clip: {fileID: 2149646929929267625, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: spear_2
+    clip: {fileID: 2312687570821938298, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: spear_1
+    clip: {fileID: 2534705039783702601, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: iai
+    clip: {fileID: 2744724201898313347, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_rap
+    clip: {fileID: 2892637931879072788, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_hip
+    clip: {fileID: 3167625344587156138, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: kat_1
+    clip: {fileID: 3329991054105335340, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: throw
+    clip: {fileID: 3545979222201128195, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dual_3
+    clip: {fileID: 3628245461216001585, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: shield_3
+    clip: {fileID: 3728000637883518553, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bow_h
+    clip: {fileID: 3758150655103620456, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_shield
+    clip: {fileID: 4018475597485740216, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fist_2
+    clip: {fileID: 4104686388790198076, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: staff_h
+    clip: {fileID: 4201384367086726102, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: block_great
+    clip: {fileID: 4574574844518234839, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: land
+    clip: {fileID: 4664120342698697654, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_fist
+    clip: {fileID: 4814884049959560650, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dual_h
+    clip: {fileID: 4907602801754732760, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bow_1
+    clip: {fileID: 4927718505407498858, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: sprint
+    clip: {fileID: 4963777367948713638, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dead
+    clip: {fileID: 5592012812072493353, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: rap_3
+    clip: {fileID: 5619772308021139911, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fall
+    clip: {fileID: 6260836076783205276, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle
+    clip: {fileID: 6770635348455542655, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: run_w
+    clip: {fileID: 6777915116399781389, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_wave
+    clip: {fileID: 6824879562116121083, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: great_3
+    clip: {fileID: 6925191862177871914, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: dodge_b
+    clip: {fileID: 6943378761329485885, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: fist_h
+    clip: {fileID: 7130262792051212040, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_talk
+    clip: {fileID: 7230647249483828673, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: transform
+    clip: {fileID: 7321392688901092211, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: stagger
+    clip: {fileID: 7422775601952631572, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: great_2
+    clip: {fileID: 7457213782996219409, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: bhit_spear
+    clip: {fileID: 7896537881123259714, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_bow
+    clip: {fileID: 7947893327759472128, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: cast_fwd
+    clip: {fileID: 8204470823290016528, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: cast_ground
+    clip: {fileID: 8356438752688526452, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_great
+    clip: {fileID: 8382084951964956648, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: hit_b
+    clip: {fileID: 8704732531851510207, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: death
+    clip: {fileID: 8822414025150593128, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: great_h
+    clip: {fileID: 9011973094624329246, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: npc_hammer
+    clip: {fileID: 9020481121784927725, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: slam
+    clip: {fileID: 9020846926553331363, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: idle_kat
+    clip: {fileID: 9120822638790325394, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: stout
+    name: strafe_r
+    clip: {fileID: 9168790773492685050, guid: e2f29d6bfac1fbe42823377d27dafc5a, type: 3}
+  - build: wolf
+    name: b_hit
+    clip: {fileID: -8096542307160112688, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_howl
+    clip: {fileID: -6369738130806511039, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_run
+    clip: {fileID: -4940338860308036224, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_idle
+    clip: {fileID: -1515122491192362652, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_bite
+    clip: {fileID: 4447943903091338832, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_pounce
+    clip: {fileID: 4487810287904115309, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_death
+    clip: {fileID: 7634355044334647603, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
+  - build: wolf
+    name: b_walk
+    clip: {fileID: 9000169880158332912, guid: 0a8b4b07ef20b66428c31b066c771fe7, type: 3}
