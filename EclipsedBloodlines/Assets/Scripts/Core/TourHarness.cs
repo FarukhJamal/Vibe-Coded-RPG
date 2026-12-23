@@ -1,0 +1,78 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+namespace EB
+{
+    /// Photographs the running game with its interface. EB_ARGS "front" | "pages" | "talk" | "fight foe,foe race class level" | "fuse id,id" | "regions a,b"
+    public class TourHarness : MonoBehaviour
+    {
+        RenderTexture rt; Game G => Game.I; Player P => Game.I.P; int n; string tag = "";
+        Color32[] Grab(Camera c) { c.Render(); RenderTexture.active = rt; var t = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false); t.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0); t.Apply(); RenderTexture.active = null; var p = t.GetPixels32(); Destroy(t); return p; }
+        /// A manual render skips the overlay camera's canvas, so the interface is drawn over black and over white and its true coverage recovered from the difference.
+        void Shot(string name)
+        {
+            var c = G.cam.cam; var u = UI.I.cam; var gf = FindAnyObjectByType<GrassField>(); if (gf) gf.Draw(c); Canvas.ForceUpdateCanvases(); var w = Grab(c); var ad = UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(u); var st = UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(c).cameraStack; st.Clear(); ad.renderType = UnityEngine.Rendering.Universal.CameraRenderType.Base; u.clearFlags = CameraClearFlags.SolidColor; u.backgroundColor = Color.black; var b = Grab(u); u.backgroundColor = Color.white; var h = Grab(u); ad.renderType = UnityEngine.Rendering.Universal.CameraRenderType.Overlay; u.clearFlags = CameraClearFlags.Depth; st.Add(u);
+            var L = Enumerable.Range(0, 256).Select(k => Mathf.GammaToLinearSpace(k / 255f)).ToArray(); byte Mix(byte s, byte k, byte g) => (byte)Mathf.RoundToInt(255 * Mathf.LinearToGammaSpace(Mathf.Clamp01(L[k] + L[s] * Mathf.Clamp01(L[g] - L[k])))); for (int i = 0; i < w.Length; i++) if (h[i].r - b[i].r < 254 || h[i].g - b[i].g < 254) w[i] = new Color32(Mix(w[i].r, b[i].r, h[i].r), Mix(w[i].g, b[i].g, h[i].g), Mix(w[i].b, b[i].b, h[i].b), 255);
+            var t = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false); t.SetPixels32(w); t.Apply(); Directory.CreateDirectory(ShotHarness.Dir); File.WriteAllBytes(Path.Combine(ShotHarness.Dir, $"tour_{tag}_{name}.jpg"), t.EncodeToJPG(92)); Destroy(t); Debug.Log($"[EB] tour {tag}_{name}");
+        }
+        IEnumerator Sec(float t) { for (float k = 0; k < t; k += Time.deltaTime > 0 ? Time.deltaTime : 1 / 30f) yield return null; }
+        IEnumerator Page_(Page p, string name, float t = .9f) { UI.Push(p); yield return new WaitForSecondsRealtime(t + .5f); Shot(name); UI.CloseAll(); yield return Sec(.3f); }
+        SaveData Make(string race, string cls, int lv, string region)
+        {
+            var S = new SaveData { name = "Mitsu", race = race, cls = cls, level = lv, region = region }; S.look = Looks.Make(S.Race, S.Class, true, 1); S.bloods.Add(race); S.lamp = region + "/" + Regions.All[region].lamps[0].id; S.x = Regions.All[region].start.x; S.z = Regions.All[region].start.z; S.yaw = Regions.All[region].startYaw; S.weapon = $"w_{cls}{(lv > 9 ? 2 : lv > 4 ? 1 : 0)}"; foreach (var g in new[] { "w_" + cls + "1", "a_elf", "a_vamp", "m_fox", "c_owl", "tonic" }) S.Give(g); if (S.Count(S.weapon) == 0) S.Give(S.weapon); S.Give("dew", 3); S.Give("ink", 2); S.Give("ore", 5); S.Give("tear", 1); S.coin = 640;
+            foreach (var r in Regions.All.Keys) S.See("region:" + r); foreach (var r in Regions.All.Values.Where(q => q.lamps.Count > 0).Take(5)) S.lamps.Add(r.lamps[0].id); foreach (var b in new[] { "human", "elf", "kitsune", "vampire", "celestial" }) if (!S.bloods.Contains(b)) S.bloods.Add(b); return S;
+        }
+        IEnumerator Enter(SaveData S) { G.Begin(S, false); yield return null; yield return new WaitUntil(() => G.mode == "play" && !G.Loading); yield return Sec(3.2f); }
+        IEnumerator Start()
+        {
+            var a = (System.Environment.GetEnvironmentVariable("EB_ARGS") ?? "front").Split(' '); Trace.On(); Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None); Time.captureDeltaTime = Application.isEditor ? 1 / 30f : 0; Inp.Bot = true; UI.BotShow = true; tag = a[0]; Game.Boot(); rt = new RenderTexture(1600, 900, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 }; yield return null; G.cam.cam.targetTexture = rt; UI.I.cam.targetTexture = rt; StartCoroutine(Dog()); yield return new WaitUntil(() => UI.Top is TitleScreen); yield return Sec(3);
+            if (a[0] == "front")
+            {
+                Shot("title"); UI.Push(new SettingsPage()); yield return Sec(.8f); Shot("settings"); UI.Pop(); UI.Push(new ControlsPage()); yield return Sec(.8f); Shot("controls"); UI.Pop(); UI.Push(new SlotPage(false)); yield return Sec(.8f); Shot("slots"); UI.Pop(); Saves.Slot = 0; G.NewGame(); yield return new WaitUntil(() => UI.Top is CreateScreen); yield return Sec(2.5f); var c = (CreateScreen)UI.Top; Shot("create_0"); int i = 1; foreach (var (r, k, t) in new[] { ("kitsune", "mage", "Path"), ("demon", "berserker", "Features"), ("celestial", "paladin", "Hair"), ("dragonkin", "spellblade", "Body"), ("goblin", "assassin", "Face"), ("vampire", "necromancer", "Clothes") }) { c.Race_(r); c.Class_(k); c.Go(t); yield return Sec(1.6f); Shot("create_" + i++); }
+            }
+            else if (a[0] == "pages")
+            {
+                var S = Make("kitsune", "samurai", 8, "moonveil"); yield return Enter(S); foreach (var q in new[] { "lamp", "daughter", "song", "owls", "lost" }) if (Tale.St(q) == null) Tale.Begin(q); yield return Sec(6); Shot("hud"); yield return Page_(new BagPage(), "bag"); yield return Page_(new SelfScreen(true), "arts"); yield return Page_(new JournalPage(), "journal"); yield return Page_(new MapPage(true), "map"); yield return Page_(new PausePage(), "pause"); yield return Page_(new LampScreen(G.R.lamps[0]), "lamp"); yield return Page_(new ShopScreen("moon"), "shop"); yield return Page_(new ForgeScreen(), "forge"); yield return Page_(new FuseScreen(), "fuse"); yield return Page_(new BookScreen(Story.Lore.First().Value.title, Story.Lore.First().Value.text), "book"); UI.Loading(G.R); yield return Sec(.3f); Shot("loading"); UI.EndLoading(); UI.Death(); yield return Sec(1.5f); Shot("death"); UI.EndDeath();
+            }
+            else if (a[0] == "talk")
+            {
+                foreach (var id in a[1].Split(',')) { var r = Regions.All.Values.First(q => q.npcs.Any(x => x.id == id) || q.arenas.Any(x => x.foe == id)); if (!G.P || G.R != r) { yield return Enter(Make("elf", "ranger", 8, r.id)); } var npc = G.Find(id); if (npc == null) { Debug.Log("[EB] absent " + id); continue; } var f = npc.go.transform; P.Teleport(G.Clean(f.position + f.forward * 2)); Dialog.Auto = o => { StartCoroutine(Later("choice_" + id)); return o.Count - 1; }; StartCoroutine(G.Converse(npc, null)); yield return Sec(2.4f); Shot(id); float t = 0; while (G.talking != "" && (t += Time.deltaTime) < 40) yield return null; UI.CloseAll(); yield return Sec(.5f); }
+            }
+            else if (a[0] == "fight")
+            {
+                foreach (var id in a[1].Split(',')) { var r = Regions.All.Values.First(q => q.arenas.Any(x => x.foe == id)); var S = Make(a[2], a[3], int.Parse(a[4]), r.id); if (a.Length > 5) { S.fusions.Add(a[5]); S.form = a[5]; } yield return Enter(S); G.Do("fight:" + id); yield return Sec(2.2f); Shot(id + "_intro"); yield return new WaitUntil(() => G.bossFoe && !G.bossFoe.asleep); for (int i = 0; i < 4; i++) { for (float t = 0; t < 3.1f && !P.dead; t += Time.deltaTime) { Bot.Drive(P); yield return null; Inp.EndFrame(); } Shot($"{id}_{i}"); if (P.dead) break; } Inp.botMove = Vector2.zero; Inp.botHeld.Clear(); Inp.botDown.Clear(); G.Title(); yield return new WaitUntil(() => UI.Top is TitleScreen); }
+            }
+            else if (a[0] == "fuse")
+            {
+                yield return Enter(Make(a[2], a[3], 10, "moonveil")); foreach (var id in a[1].Split(',')) { var f = Fusion.All.First(x => x.id == id); P.Teleport(G.Clean(new Vector3(0, 0, 38))); P.transform.rotation = Quaternion.Euler(0, 180, 0); StartCoroutine(G.Ritual(f)); yield return Sec(2.1f); Shot(id + "_0"); yield return Sec(2.4f); Shot(id + "_1"); yield return Sec(1.7f); Shot(id + "_2"); yield return Sec(4); }
+            }
+            else if (a[0] == "hits")
+            {
+                // every button on every screen: is it on screen, and does a pointer at its centre pick exactly it?
+                int bad = 0, all = 0; IEnumerator T(Page p, string n, bool pop = true) { if (p != null) UI.Push(p); yield return Sec(.7f); var q = UI.Top; var L = q.Hits(); foreach (var (i, over, inside) in L) { all++; if (over != i || !inside) { bad++; Debug.Log($"[EB] hit problem {n} button {i} -> {over} inside={inside}"); } } Debug.Log($"[EB] hits {n}: {L.Count} buttons"); if (pop) { UI.Pop(); yield return Sec(.2f); } }
+                yield return T(null, "title", false); yield return T(new SettingsPage(), "settings"); yield return T(new ControlsPage(), "controls"); yield return T(new SlotPage(false), "slots"); var S = Make("kitsune", "samurai", 8, "moonveil"); yield return Enter(S); yield return Sec(1); yield return T(new PausePage(), "pause"); yield return T(new BagPage(), "bag"); yield return T(new SelfScreen(true), "arts"); yield return T(new JournalPage(), "journal"); yield return T(new MapPage(true), "map"); yield return T(new LampScreen(G.R.lamps[0]), "lamp"); yield return T(new ShopScreen("moon"), "shop"); yield return T(new ForgeScreen(), "forge"); yield return T(new FuseScreen(), "fuse"); G.Title(); yield return new WaitUntil(() => UI.Top is TitleScreen); yield return Sec(1); Saves.Slot = 0; G.NewGame(); yield return new WaitUntil(() => UI.Top is CreateScreen); var c = (CreateScreen)UI.Top; foreach (var t in c.T) { c.Go(t); yield return T(null, "create " + t, false); } Debug.Log($"[EB] hits total {all} buttons, {bad} problems");
+            }
+            else if (a[0] == "rin")
+            {
+                var S = Make("human", "samurai", 15, "citadel"); foreach (var k in new[] { "g_rin", "g_demon" }) S.Set(k); yield return Enter(S); var npc = G.Find("rin"); P.Teleport(G.Clean(npc.go.transform.position + npc.go.transform.forward * 2)); Dialog.Auto = o => { StartCoroutine(Later("choice")); return 0; }; StartCoroutine(G.Converse(npc, null)); float t = 0; while (G.talking != "" && (t += Time.unscaledDeltaTime) < 40) yield return null; yield return Sec(2); Debug.Log($"[EB] rin talk ended={G.talking == ""} joined={G.S.Flag("rin_ally")} companion={FindObjectsByType<Foe>(FindObjectsSortMode.None).Any(f => f.D.id == "ally_hero")} busy={Game.Busy}"); Shot("joined"); G.Do("fight:g_sovereign"); yield return new WaitUntil(() => G.bossFoe && !G.bossFoe.asleep); for (float k = 0; k < 9 && !P.dead; k += Time.deltaTime) { Bot.Drive(P); yield return null; Inp.EndFrame(); } Shot("fight");
+            }
+            else if (a[0] == "regions")
+            {
+                foreach (var id in a[1].Split(',')) { var r = Regions.All[id]; yield return Enter(Make("human", "samurai", 10, id)); Shot(id + "_play"); UI.Hide(true); int i = 0; foreach (var v in r.vistas) { G.cam.Cine(G.W.On(v.pos.x, v.pos.z, v.pos.y), G.W.On(v.look.x, v.look.z, v.look.y), v.fov); G.cam.CutCine(); yield return Sec(1.4f); Shot($"{id}_{i++}"); } G.cam.EndCine(); UI.Hide(false); }
+            }
+            Quit();
+        }
+        IEnumerator Later(string s) { Shot(s); yield break; }
+        IEnumerator Dog() { float t = Time.realtimeSinceStartup; while (Time.realtimeSinceStartup - t < 480) yield return null; Debug.Log("[EB] tour ran out of time"); Quit(); }
+        static void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.Exit(0);
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}

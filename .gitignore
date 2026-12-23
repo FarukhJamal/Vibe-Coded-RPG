@@ -1,4 +1,13 @@
-node_modules/
+/Build/
+/Logs/
+/Shots/
 __pycache__/
 *.blend1
-/shots/
+/EclipsedBloodlines/Library/
+/EclipsedBloodlines/Temp/
+/EclipsedBloodlines/Obj/
+/EclipsedBloodlines/Logs/
+/EclipsedBloodlines/UserSettings/
+*.csproj
+*.sln
+*.slnx
