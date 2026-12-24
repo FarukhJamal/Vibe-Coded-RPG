@@ -35,6 +35,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Pat:
+        m_Texture: {fileID: 18700000, guid: 097236397af63d54ca9aed60e9312b87, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Dissolve: 0
@@ -42,6 +46,7 @@ Material:
     - _MarkCell: 0
     - _Outline: 1
     m_Colors:
+    - _Crack: {r: 0, g: 0, b: 0, a: 0}
     - _Edge: {r: 2, g: 1, b: 4, a: 1}
     - _EyeCol: {r: 0.4, g: 0.2, b: 0.9, a: 1}
     - _FaceCell: {r: 0, g: 0, b: 0, a: 0}
