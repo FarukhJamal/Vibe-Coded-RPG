@@ -42,6 +42,7 @@ Shader "EB/Toon"
                 if(abs(s-5)<1.6||abs(s-4)<.6){ float w=EBNoise(i.uv*float2(.9,.35)).b; al*=.93+.14*w; }
                 // painted pattern: accent dye, light and dark, gold thread
                 if(i.pat>.5){ float4 t=SAMPLE_TEXTURE2D_ARRAY_BIAS(_Pat,sampler_Pat,i.uv,i.pat,-.5); if(i.pat<8.5&&(i.uv.y>1||i.uv.y<0)) t=float4(0,.502,0,1); bool hard=s==23||s==8; float as=hard||s==10?22:(s==6?4:6); al*=lerp(1,t.g*2,hard?.9:.75); al=lerp(al,Pal(as,.25).rgb*(.8+t.g*.4),t.r*.92); al=lerp(al,Pal(9,.25).rgb,t.b); mt=lerp(mt,Pal(9,.75),t.b); }
+                if(skin&&!face) al*=lerp(float3(.70,.55,.58),1,smoothstep(.30,.82,shade));
                 if(face)
                 {
                     if(i.uv.x>0&&i.uv.x<1&&i.uv.y>0&&i.uv.y<1)
@@ -49,7 +50,7 @@ Shader "EB/Toon"
                         float2 q=clamp(i.uv,.004,.996); float4 f=SAMPLE_TEXTURE2D_BIAS(_Face,sampler_Face,float2((fmod(_FaceCell.x,8)+q.x)/8,(q.y+(_FaceCell.y>.5?0:1)+(_FaceCell.x>7.5?0:2))*.25),-.6); float mk=SAMPLE_TEXTURE2D(_Marks,sampler_Marks,float2((fmod(_MarkCell,4)+q.x)/4,(q.y+1-floor(_MarkCell/4))*.5)).r;
                         al=lerp(al,_MarkCol.rgb,mk*_MarkCol.a); glow+=mk*max(0,_MarkCol.a-1); float bl=saturate(f.a*2)*step(f.a,.5); al=lerp(al,al*float3(1.05,.68,.68),bl*.85); al*=lerp(1,float3(.74,.52,.52),saturate(f.r*2.5));
                         float white=f.b*(1-saturate(f.g*4)); al=lerp(al,lerp(float3(.96,.95,.97),_EyeCol.rgb*.25+.02,_FaceCell.w*.6),white); float ir=saturate(f.g*6); float hl=ir*saturate(f.b*2-1);
-                        float3 e=_EyeCol.rgb*(f.g*f.g*2.7+.1); if(_FaceCell.z>.5){ float2 c=float2(abs(q.x-.5)-.180,q.y-.602); e*=1-.92*smoothstep(1,.5,length(c*float2(95,19))); } al=lerp(al,e,ir*(1-hl)); eye=ir*(1-hl); al=lerp(al,1,hl);
+                        float3 e=_EyeCol.rgb*(f.g*f.g*1.35+.05); if(_FaceCell.z>.5){ float2 c=float2(abs(q.x-.5)-.180,q.y-.602); e*=1-.92*smoothstep(1,.5,length(c*float2(95,19))); } al=lerp(al,e,ir*(1-hl)); eye=ir*(1-hl); al=lerp(al,1,hl);
                         float ink=saturate((f.r-.4)*1.67); if(_FaceCell.z>.5) ink*=1-ir*.75; al=lerp(al,lerp(_InkCol.rgb,Pal(2,.25).rgb*.3,step(.66,q.y)*.7),ink); eye*=1-ink;
                     }
                     N=normalize(lerp(N,_FaceDir.xyz,.32)+float3(0,.10,0));
@@ -57,7 +58,7 @@ Shader "EB/Toon"
                 float4 sc=TransformWorldToShadowCoord(i.ws); Light m=GetMainLight(sc); float nl=dot(N,m.direction); float sha=lerp(1,m.shadowAttenuation,face?.7:1); if(skin) m.color=lerp(m.color,dot(m.color,float3(.3,.5,.2)).xxx*float3(1.04,.99,1.0),.7);
                 float r=smoothstep(-.10,.24,nl+(shade-.8)*.45)*sha; float r2=smoothstep(.35,.62,nl)*sha; float3 st=skin?float3(1.06,.70,.72):float3(.80,.75,.90);
                 float3 c=al*(m.color*(.70*r+.13*r2)+Neut(_EBShadowTint.rgb,skin?.75:.35)*st*(1-r)*.95+Neut(EBAmbient(N),skin?.8:.4)*lerp(st,1,.35)*(skin?.84:.88)+(skin?.035:.03))*ao;
-                float3 H=normalize(V+m.direction+float3(0,.25,0)); float nh=saturate(dot(N,H)); float sp=smoothstep(.45,.62,pow(nh,mt.g*64+1))*mt.r; c+=sp*lerp(al,1,.4)*m.color*(.25+.6*r);
+                if(skin){ float lm=max(c.r,max(c.g,c.b)); c*=lm>.52?(.52+(lm-.52)*.42)/lm:1; } float3 H=normalize(V+m.direction+float3(0,.25,0)); float nh=saturate(dot(N,H)); float sp=smoothstep(.45,.62,pow(nh,mt.g*64+1))*mt.r; c+=sp*lerp(al,1,.4)*m.color*(.25+.6*r);
                 if(mt.a>.01){ float3 R=reflect(-V,N); float b=smoothstep(-.1,.75,R.y)+.35*smoothstep(-.4,-.7,R.y); c=lerp(c,c*(.55+.95*b)+al*b*EBAmbient(R)*.8,mt.a); }
                 if(hair){ float band=i.sh.y; float vh=V.y*.12; float h=smoothstep(.10,.0,abs(band-.30-vh-.03*sin(i.uv.x*40)))*.42; c+=h*(al*.8+.12)*(m.color*.5*r+EBAmbient(N)); }
                 #ifdef _ADDITIONAL_LIGHTS

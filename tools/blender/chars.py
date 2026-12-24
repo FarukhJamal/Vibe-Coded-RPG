@@ -188,10 +188,10 @@ class CB(MB):
     def scalp(s,phi,az,off=.0):
         H=s.B.H; return s.B.J['head']+A([(.0905+off)*math.sin(phi)*math.sin(az),.007-(.1015+off)*math.sin(phi)*math.cos(az),.122+(.129+off)*math.cos(phi)])*H
     def cap(s,front=1.02,side=1.75,back=2.15,off=.007,slot=HA):
-        n=36; P=[]
+        n=108; P=[]; rag=np.random.default_rng(7).uniform(.25,1,n)
         for i in range(10):
             row=[]
-            for j in range(n): a=j/n*math.tau; c=math.cos(a); m=front+(side-front)*(1-max(0,c))**.8 if c>0 else side+(back-side)*(-c)**.7; row.append(s.scalp(m*i/9+.001,a,off))
+            for j in range(n): a=j/n*math.tau; c=math.cos(a); m=front+(side-front)*(1-max(0,c))**.8 if c>0 else side+(back-side)*(-c)**.7; m+=(.085*rag[j]*max(0,c+.35)*(1 if j%3==1 else -.25) if i==9 else 0); row.append(s.scalp(m*i/9+.001,a,off))
             P.append(row)
         s.wf=s.rig('head'); C=A([[K(slot,.85,i/12) for j in range(n)] for i in range(10)]); s.grid(A(P),'c',C,cv=True,flip=False,uvs=A([[(j/n*6,i/12) for j in range(n+1)] for i in range(10)]))
     def strand(s,az,p0,p1,hang,w,out=.0,sweep=0.,off=.016,curl=0.,th=.42,chain=False,n=6,slot=HA):

@@ -126,7 +126,7 @@ class C(H):
             x = abs(w(a)); o = .016 * math.exp(-((x - .48) / .36) ** 2 - ((z - .74) / .10) ** 2) - .006 * math.exp(-(x / .07) ** 2) * (z > .3) - .007 * math.exp(-((x - .45) / .4) ** 2 - ((z - .605) / .025) ** 2)
             for zz in (.52, .42, .32): o += .007 * math.exp(-((x - .17) / .12) ** 2 - ((z - zz) / .036) ** 2)
             return o * q + .004 * math.exp(-((x - math.pi) / .1) ** 2) * -1
-        P = [[B.pt(w(a), s.Z(z), .003 + rel(a, z)) for a in np.arange(80) / 80 * TAU] for z in np.linspace(1.02, .02, 46)]; R = A([[1 + 9 * rel(a, z) for a in np.arange(80) / 80 * TAU] for z in np.linspace(1.02, .02, 46)]); C_ = A([[KP(SK, min(1.12, max(.80, v))) for v in r] for r in R]); s.grid(A(P), 'c', C_, cv=True, flip=False)
+        P = [[B.pt(w(a), s.Z(z), .003 + rel(a, z)) for a in np.arange(80) / 80 * TAU] for z in np.linspace(1.02, .02, 46)]; R = A([[1 + 45 * rel(a, z) for a in np.arange(80) / 80 * TAU] for z in np.linspace(1.02, .02, 46)]); C_ = A([[KP(SK, min(1.14, max(.30, v))) for v in r] for r in R]); s.grid(A(P), 'c', C_, cv=True, flip=False)
 
 # ---- hair ---------------------------------------------------------------------------
 def mane(s, part=.12, n=13, hang=.42, w=.032, face=.26, faz=.95, out=.03, wave=.014, k=1.7, chain=True, lift=.014, front=.85, tie=None, tuck=0.):
@@ -201,11 +201,11 @@ def b_bram(s):
     """great moustache and three braids"""
     HH = s.B.H; s.wf = s.rig('head'); r = np.random.default_rng(5)
     for lay in range(3):
-        for i in range(17): t = -1 + i / 8; b = hd(s, (t * .072, -.070 + .070 * t * t + .006 * lay, .026 + .070 * t * t - .008)); l = (.17 - .05 * lay) * (1 - .55 * abs(t)) * r.uniform(.85, 1.1); s.lock([b, b + A([t * .014, -.026 + .006 * lay, -.028]) * HH, b + A([t * .004, -.028, -.04 - l * .55]) * HH, b + A([-t * .012, -.012, -.04 - l]) * HH], .020 * HH, .6, HA, HA, up=(0, -1, 0), seg=6)
+        for i in range(17): t = -1 + i / 8; b = hd(s, (t * .072, -.070 + .070 * t * t + .006 * lay, .026 + .070 * t * t - .008)); l = (.13 - .04 * lay) * (1 - .55 * abs(t)) * r.uniform(.85, 1.1); s.lock([b, b + A([t * .014, -.026 + .006 * lay, -.028]) * HH, b + A([t * .004, -.044, -.04 - l * .55]) * HH, b + A([-t * .012, -.052, -.04 - l]) * HH], .020 * HH, .6, HA, HA, up=(0, -1, 0), seg=6)
     for sg in (-1, 1):
         for q, w in ((0, .017), (.010, .012)): b = hd(s, (sg * .004, -.106, .068 - q)); s.lock(catmull([b, b + A([sg * .030, -.016, .004]) * HH, b + A([sg * .066, -.004, -.016]) * HH, b + A([sg * .092, .006, -.052 - q * 2]) * HH, b + A([sg * .098, .004, -.094]) * HH], 10), w * HH, .75, HA, HA, up=(0, -1, .3), base=.7)
-        braid(s, hd(s, (sg * .052, -.100, -.075)), .13 * HH, .021 * HH, 5, dx=sg * .01)
-    braid(s, hd(s, (0, -.118, -.10)), .17 * HH, .030 * HH, 5)
+        braid(s, hd(s, (sg * .052, -.120, -.075)), .11 * HH, .021 * HH, 5, dx=sg * .01, dy=-.05)
+    braid(s, hd(s, (0, -.140, -.09)), .14 * HH, .030 * HH, 5, dy=-.06)
 def b_short(s):
     HH = s.B.H; s.wf = s.rig('head'); r = np.random.default_rng(5)
     for i in range(19): t = -1 + i / 9; b = hd(s, (t * .066, -.068 + .070 * t * t, .024 + .070 * t * t)); l = .05 * (1 - .4 * abs(t)) * r.uniform(.8, 1.2); s.lock([b, b + A([t * .010, -.014, -.022]) * HH, b + A([t * .006, -.010, -.02 - l]) * HH], .016 * HH, .5, HA, HA, up=(0, -1, 0))
@@ -276,6 +276,7 @@ def orn(k):
             c = hd(s, (0, .11, .20)); R = .16 * HH; [s.tubew([c + A([math.cos(t) * R, 0, math.sin(t) * R]) for t in np.linspace(a, b, 20)], .006, KP(GO, .8), seg=6) for a, b in ((-.2, 1.2), (1.45, 3.3), (3.6, 4.4))]; [s.tubew([c + A([math.cos(a), 0, math.sin(a)]) * R * .92, c + A([math.cos(a), 0, math.sin(a)]) * R * 1.2], [.007, .001], KP(GO, .8), seg=5) for a in (0, .8, 1.57, 2.3, 3.1)]
         if k == 'earrings': [s.tassel(hd(s, (g * .092, .0, .045)), .055 * HH, CO, .0065 * HH) for g in (-1, 1)]
         if k == 'hood2':
+            s.cap(1.0, 1.35, 1.7, .006); bangs(s, [(.22, -.02, 1.03, .050, .019, -.012), (.18, -.26, 1.05, .075, .022, .008), (.08, -.56, 1.08, .070, .024, .012), (-.05, -.88, 1.13, .12, .024, .006), (.30, .22, 1.04, .070, .022, .022), (.38, .5, 1.07, .064, .024, .02), (.5, .82, 1.13, .11, .024, .010)], .36)
             n, m = 24, 44; P = []
             for i in range(n):
                 ph = .02 + 2.5 * i / (n - 1); row = []
@@ -356,12 +357,12 @@ def kub_a(s): [(s.kimono_sleeve(g, CA, 1.25, .12, .03, .022, 0, .3, None, CO, 4,
 def kub_l(s): s.hakama2(CB_, .16, .05); s.sash(CO, .27, .14, .040, 3); s.cords(.25, CC, .2, .012, .062, (.2, .16), CC); s.pack(-1.2, .06, 1.2)
 outfit('general', kub_t, kub_a, kub_l, lambda s: [(s.boot2(g, LA, 1.2, None, WD, pat=0), s.sole(g, WD, 1.06, .02, LE)) for g in G2])
 # Gorath
-def gor_t(s): s.pecs(); s.furcape(.15, 5, front=False, drop=.06); s.beads(18, .016, .02, .68, CC); s.cloak(FU, .30, 1.35, PELT, .16, DK, None, 7, .03, .13)
+def gor_t(s): s.pecs(); s.furcape(.15, 5, front=False, drop=.06); s.beads(46, .017, .034, .68, CC); s.cloak(FU, .30, 1.35, PELT, .16, DK, None, 7, .03, .13)
 def gor_a(s): [(s.skin_arm(g, -.1, 2), s.hand(g), [s.bangle(g, 'arm', q, WD, .020, .010) for q in (1.68, 1.86)]) for g in G2]
 def gor_l(s): s.puffs(DK, 1.2, .03); s.hang(0, TAU, .2, .40, CB_, 0, .11, 10, .022, .036, ragged=.07); s.hang(-.95, .95, .2, .22, CA, PEAK, .10, 5, .020, .044, inner=DK, tile=.42, ragged=.03); s.hang(-1.6, -.9, .2, .46, CC, 0, .09, 4, .016, .05, ragged=.05); s.sash(CC, .20, .17, .04, 2); s.wf = s.torso(); [s.rope([s.B.pt(a, s.Z(z) + .02 * math.sin(a + z * 9), .062) for a in np.linspace(0, TAU, 40)], .020, WD) for z in (.17, .25)]; s.cords(.2, CO, -.1, .010, .078, (.2, .16)); s.wf = s.rig('hips'); [s.rock(s.B.pt(q, s.Z(.06), .09), (.045, .04, .05), 'c', KP(ME, .9), seed=3, sub=2) for q in (.85, -1.0)]
 def gor_f(s): [(s.barefoot(g), s.sole(g, WD, 1.05, .03, None), s.wf.__class__, setattr(s, 'wf', s.legw(g)), [s.rope([s.B.leg(g, t) + A([math.cos(a), math.sin(a), 0]) * (s.B.leg_r(t) + .012) for a in np.linspace(0, TAU, 22)], .013, CC) for t in (1.55, 1.66, 1.78, 1.9)]) for g in G2]; [s.skin_leg(g, 1.0, 2) for g in G2]
 outfit('berserker', gor_t, gor_a, gor_l, gor_f)
-def gob_t(s): s.pecs(); s.chest(LA, .5, .62, .016, inner=SK, z1=.92); [s.ribbon(P, .06, .012, LA, U, FILI, .06) for g in G2 for P, U in (s.over(g * s.B.b['tx'][5] * .62, .72, .7, .022),)]; s.cloak(CO, .20, 1.3, 0, .08, CO, None, 7, .03, .13); p = s.B.pt(-.55, s.Z(.80), .06); s.crest_disc(p, .05); s.rope([p, s.B.pt(-.2, s.Z(.76), .05), s.B.pt(.2, s.Z(.77), .05), s.B.pt(.55, s.Z(.80), .05)], .009, CO); [s.tassel(s.B.pt(q, s.Z(.74), .06), .13, CO, .013) for q in (-.4, .5)]
+def gob_t(s): s.pecs(); s.breast(LA, .030, z1=.76, gem=CO); [s.ribbon(P, .06, .012, LA, U, FILI, .06) for g in G2 for P, U in (s.over(g * s.B.b['tx'][5] * .62, .72, .7, .022),)]; s.cloak(CO, .20, 1.3, 0, .08, CO, None, 7, .03, .13); p = s.B.pt(-.55, s.Z(.80), .06); s.crest_disc(p, .05); s.rope([p, s.B.pt(-.2, s.Z(.76), .05), s.B.pt(.2, s.Z(.77), .05), s.B.pt(.55, s.Z(.80), .05)], .009, CO); [s.tassel(s.B.pt(q, s.Z(.74), .06), .13, CO, .013) for q in (-.4, .5)]
 def gob_a(s): [(s.skin_arm(g, -.1, 2), s.pauldron2(g, LA, 3, 1.2, pat=FILI), s.limb_plate(g, 'arm', 1.05, 1.92, LA, .020, 2.6, bell=.02), s.hand(g)) for g in G2]
 def gob_l(s): s.puffs(DK, 1.18, .05); s.kusazuri(LA, 6, 3, .2, .34, .08, .42, pat=PLATE, off=.05); s.panel(.12, .34, s.Z(.2), .42, CC, FLAME, .16, .062, .07, CO, 1.5, .006, .04); s.panel(-.15, .36, s.Z(.2), .48, LA, PEAK, None, .056, .06, GO, 1.2, .003, .04); s.sash(CC, .22, .13, .05, 2); s.cords(.22, CO, .1, .012, .075, (.24, .18)); s.cords(.25, CC, -.35, .012, .07, (.2, .15), CC)
 outfit('sentinel', gob_t, gob_a, gob_l, lambda s: ([(s.limb_plate(g, 'leg', 1.08, 1.85, LA, .024, 2.4, bell=.02), s.knee(g, LA), s.skin_leg(g, 1., 2), s.barefoot(g), s.sole(g, WD, 1.05, .03, LE)) for g in G2]))
@@ -409,7 +410,7 @@ def yub_l(s): s.tights(DK, .5, .004); [s.skin_leg(g, .4, 2) for g in G2]; s.hang
 def yub_f(s): [(s.limb_plate(g, 'leg', 1.12, 1.88, DK, .014, 2.8, FILI, GO, .006), s.boot2(g, DK, 1.15, pat=0, bell=.004, off=.006), s.sole(g, DK, 1.05, .032, CO)) for g in G2]
 outfit('hunter', yub_t, yub_a, yub_l, yub_f)
 # Ryujin
-def ryu_t(s): s.pecs(); s.robe(CC, .40, 1.0, .75, .95, .13, 7, .022, WAVE, .4, .030, CA, .04, inner=CA, seed=6, stiff=.3); s.wf = s.torso(); s.beads(26, .007, .016, .66, CO)
+def ryu_t(s): s.pecs(); s.robe(CC, .40, 1.0, .75, .95, .13, 7, .022, WAVE, .4, .030, CA, .04, inner=CA, seed=6, stiff=.3); s.wf = s.torso(); s.beads(64, .010, .024, .66, CO)
 def ryu_a(s): s.kimono_sleeve(1, CC, 1.6, .26, .06, .020, WAVE, .34, None, CA, 5, .014); s.skin_arm(1, .9, 2); s.skin_arm(-1, -.1, 2); s.shell([[s.B.arm(-1, u) + (A([0, -1., 0]) * math.cos(a) + np.cross(ADIR * A([-1, 1, 1]), A([0, -1., 0])) * math.sin(a)) * (s.B.arm_r(u) + .005) for a in np.linspace(.2, TAU - .9, 25)] for u in np.linspace(-.05, 1.0, 12)], SC, SCALE, .10, None, th=.003); [(s.hand(g), s.limb_plate(g, 'arm', 1.5, 1.95, LE, .010, 3., TOOL, GO, 0, .006, ties=None)) for g in G2]
 def ryu_l(s): s.hakama2(CA, .10, .10, WAVE, .44, 8); s.hang(1.4, 3.0, .24, .22, CC, 0, .12, 5, .022, .036, inner=CA); s.sash(CO, .26, .17, .038, 3); s.cords(.26, CC, .1, .014, .060, (.26, .2), CC); s.gourd(-.8, .06, 1.); s.gourd(-1.15, .10, .8, SC)
 def ryu_f(s): [(s.barefoot(g), s.skin_leg(g, 1.2, 2), s.sole(g, DK, 1.04, .024, CA), [s.garter(g, q, CA) for q in (1.7, 1.85)]) for g in G2]
