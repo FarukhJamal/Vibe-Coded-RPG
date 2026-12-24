@@ -134,8 +134,19 @@ node first [!yuki_met]
 node cook [q:s04]
 "Are you getting things for Grub's stew? He lets me stir. Once."
 > "I'll save you a bowl."
+node x_crimsonkitsune [q:x_crimsonkitsune,form:crimsonkitsune]
+"Your tails are RED. Can I have red? How long did it take?"
+"I've counted all the owls. Twice. I've still only got one tail. I think Lady Yuki made it up."
+me: "Shut your eyes. I am going to put nine red doors in the courtyard. Only one of them is real."
+> "Find it without looking." {flag:fx_crimsonkitsune} -> .door
+> "Let me practise first."
+node .door
+"That one. It's the only one that isn't trying."
+"...Did my tail just go FLOOF? It did! It's still one. But it's a much BIGGER one!"
+"You can have my best owl. I know where all the others are."
+> "That is how it starts."
 node hub
-(form:crimsonkitsune) "Your tails are RED. Can I have red? How long did it take?"
+(done:x_crimsonkitsune) "Look! FLOOF! ...It works better when you're here."
 (ally:gorath) "Gorath let me stand on his hand. I could see over the ROOF."
 (ally:nix) "Nix is teaching me locks. I'm not allowed to say locks. I'm supposed to say puzzles."
 (!ally:nix,!ally:gorath) "Lady Yuki says if I count all the owls I'll get a second tail. I think she's fibbing, but I'm on fourteen."
@@ -253,10 +264,28 @@ node wolves [!q:wolves,!done:wolves]
 > "Good luck."
 node wolvesdone [q:wolves=1]
 "Gone? Well. You frightened them, and I expect you frightened the rice too. Here. It's what I would have given the wolves."
+node x_bloodoni [q:x_bloodoni,form:bloodoni]
+"There's a story here about a red ogre who comes at supper and eats the village. I'm the only ogre they've got. So every year I get to hear it."
+"And now look at you. You're even the right red. So I thought, let's have it over with. Sit down. It's rice."
+> "One bowl. And I'll wash it up." {flag:fx_bloodoni} -> .bowl
+> "I'm not sure I should sit near food."
+node .bowl
+"They're watching. All of them, behind the fence. Goro's got a rake."
+"...They've seen you fold the napkin. That's it. That's the end of that story. He came at supper, he ate one bowl, and he said thank you."
+> "It was very good rice."
 node hub
 "Rice is up. Wolves are down. That's a good year."
 
 npc fumi "Fumi" voice:1.15
+node x_dawn [q:x_dawn,form:dawn]
+"Oh! You're very bright. I was just looking west. I do that. It's a habit, like sweeping."
+"There's a lamp at the end of the west road. It went out the night my brother left, and it won't take a flame. Thirty years. I keep underneath it tidy, in case."
+> "Show me which one." {flag:fx_dawn} -> .lamp
+> "I'll come back when I'm steadier."
+node .lamp
+"...It's lit. You only looked at it. You can see it from the ridge. You could see it from anywhere, I should think."
+"He may not come. I do know that. But it isn't out any more, and that was the part I couldn't sweep."
+> "Leave it burning."
 node hub
 (done:s01) "Mina has started a list of roads that are safe to walk. Your name is on it. As a road. She was in a hurry."
 (!done:s01) "I sweep, and I look west. Mostly I sweep the same place."
@@ -291,7 +320,7 @@ node thanks [done:s01,!act1]
 > "Look after them, Ren."
 node .spar
 "At the shrine on Dawn Hill. My father taught me there. Come when you're ready, and don't be polite about it."
-node duel [q:s03=0]
+node duel [q:s03=0,in:blossomwind]
 "This is where he taught me. I still stand on his side of it."
 "Feint, step, draw. If you see the first one, watch for the second."
 > "Ready." {fight:g_ren}
@@ -406,6 +435,15 @@ node hub
 > "It's lovely here."
 
 npc omu "Omu" voice:.7
+node x_dragononi [q:x_dragononi,form:dragononi]
+"Big. Bigger than me. That is new. Hello."
+"There is a rock on the high path. I have pushed it for two winters. The elves say, go round. But the old ones cannot go round, so they stay up there and I carry the soup."
+> "Stand behind me. And cover the soup." {flag:fx_dragononi} -> .rock
+> "I'll come back with more breath."
+node .rock
+"...It is gravel. It is warm gravel. They can put their feet on it."
+"You were gentle. You breathed all that fire, and you only broke the one thing. I would like to learn that."
+> "So would I, Omu."
 node hub
 "Ogre. Yes. In an elf wood. I carry stones for them. They pay me in soup and do not stare."
 (done:m02) "You mended the dam. My mother is under that dam. I mean she lives there. Thank you."
@@ -525,6 +563,16 @@ node .lead2
 "I would have said: the one who is obeyed. Now I think: the one who can be told he is wrong before the granary burns."
 
 npc tetsu "Sergeant Tetsu" voice:.75
+node x_titan [q:x_titan,form:titan]
+"...I'm going to salute. I don't know what you are, but my arm's already gone up."
+"I've twelve lads on the south wall who won't go home. They want an order. I showed them one, and they asked me who forged it. Fair question."
+me: "Then don't show them paper. Point at me."
+> "Tell them the army has retired, and that I am it." {flag:fx_titan} -> .home
+> "Give me a moment to stand up straight."
+node .home
+"HEAR THAT? The army says it's tired! It says go and help with the harvest!"
+"...They're running. They're actually running. One of them's left his spear as a bean-pole."
+> "At ease, sergeant."
 node hub
 (!done:m03) "Goblins burned the granary. It's on paper. I don't make the paper."
 (done:m03) "I've been told to use my own judgement. I had to go and find it. It was under the bunk."
@@ -755,6 +803,16 @@ node hub
 > "That's a good habit."
 
 npc dagna "Dagna" voice:.85
+node x_forge [q:x_forge,form:forge]
+"You're on fire, dear. Is that on purpose? Good. Then you can be useful."
+"There's one hearth that never woke up with the rest. It's in the sickroom, naturally. The old hands say a demon cursed it, back when we owed them for the first furnace and didn't pay."
+me: "I carry both sides of it now. I can owe the debt and forgive it at the same time."
+> "Consider the debt settled." {flag:fx_forge} -> .hearth
+> "I'll need a longer poker."
+node .hearth
+"It's caught! It's caught, and it's PURPLE, and I don't care, it's warm!"
+"I'll write it in the ledger. Paid in full, by both sides, on a Tuesday. Nobody's ever going to believe the handwriting."
+> "Keep it fed, Dagna."
 node hub
 (!done:m02) "Cold hearths, cold beds, cold porridge. I'm rationing the coal and the complaints."
 (done:m02) "Warm! We're warm! I've had three marriage proposals and I'm putting it down to the soup."
@@ -868,6 +926,15 @@ node hub
 > "Not tonight."
 
 npc corvin "Corvin" voice:.8
+node x_phantom [q:x_phantom,form:phantom]
+"I didn't hear you come in. I didn't see you, either. I'm looking straight at you."
+"There's a list in the ninth cask. Everybody the Regent borrowed from and never paid. If I open that door, it's me that opened it. If nobody opens it..."
+> "Count to three with your eyes shut." {flag:fx_phantom} -> .three
+> "Not tonight."
+node .three
+"One. Two. ...It's in my hand. It's in my hand, and the lock's still locked, and there's a rose in it."
+"Forty-one names. I shall pay them out of the good silver. If anyone asks, it was mice."
+> "Very tidy mice."
 node hub
 (!done:m04) "I count the casks in the west cellar. There are more every week, and nobody admits to drinking."
 (done:m04) "Empty casks. Lovely sound. Listen. Bonk."
@@ -932,6 +999,16 @@ node hub
 > "Another time."
 
 npc enma "Enma" voice:.6
+node x_seraph [q:x_seraph,form:seraph]
+"You are hovering. White on one side, and the other thing on the other. I was sworn in front of one of each. I had forgotten that until just now."
+me: "Then I can hear the oath out. Both halves of it."
+"The light half said, guard the road down. The dark half said, until somebody comes back up it. That was all. It was one night's work. Nobody came to say that it was finished."
+> "Somebody has come back up. You're relieved, Enma." {flag:fx_seraph} -> .relieved
+> "Let me find the right words first."
+node .relieved
+"...Oh. That is all it needed. Four hundred years, and it fits in a sentence."
+"Take this. I was keeping it for whoever it turned out to be."
+> "Well done, Enma."
 node hub
 (!done:m05) "I have guarded this ash for four hundred years, because I said I would. I do not remember what I said it for."
 (done:m05) "My brand is up. I could go anywhere. I am going to sit here until I think of somewhere. It is a lovely feeling."
@@ -995,6 +1072,15 @@ node hub
 > "Not now."
 
 npc mikazu "Mikazu" voice:.7
+node x_astral [q:x_astral,form:astral]
+"You have crystal on your wings. You have been up there, then. Up there properly, I mean, round the back."
+"I do the fronts. But that one, the small one, over the stair. It is dull on the far side. I have never had the arms for it. It thinks that nobody has noticed."
+> "Lend me the cloth." {flag:fx_astral} -> .star
+> "I will ask it first."
+node .star
+"There. Oh, look at it. It was never dull. It was facing the other way."
+"I shall tell people it is new. No. I shall tell them it is old, and that we have only just turned round."
+> "They look very well, Mikazu."
 node hub
 "I polish the stars nobody looks at. Somebody has to. They get self-conscious."
 > "They look very well."
@@ -1089,6 +1175,16 @@ node hub
 > "Smells wonderful, Grub."
 
 npc morrow "Morrow" voice:.85
+node x_sylvan [q:x_sylvan,form:sylvan]
+"You have leaves, and I can see through you. Forgive me. I have waited a long time for somebody to be both."
+"One stone is still blank. I have asked the bones. But there is a root through them, an old one, and I do not speak tree."
+me: "It says that they sat under it every evening. It says that they hummed."
+> "It says the name was Hana." {flag:fx_sylvan} -> .hana
+> "Let me listen a little longer."
+node .hana
+"Hana. H, A, N... I shall cut it deep. I shall cut a leaf next to it, so that she knows who told me."
+"Listen. Do you hear that? It is the first time it has been quiet in here because everybody is asleep."
+> "Goodnight, Hana."
 node hub
 (!done:m06) "I keep the bones in order. They used to be quieter. There is a man who sits with them, and they are trying to tell him something."
 (done:m06) "I have been carving names all week. Kael brings them to me. We have run out of blank stones, and I have never been so glad to run out of anything."
@@ -1630,3 +1726,56 @@ stage use on_stone x2 "Lay a hand on the two old stones"
 stage clear on_risen "Protect the girl with the flowers"
 stage talk on_mei "Speak with Mei"
 reward coin:30 xp:40
+
+// ============================================================ THE TEN FUSIONS
+// each begins when the form is first taken, and only that form can finish it
+quest x_seraph fusion "Both Halves of the Verdict" in:ashen
+desc "Enma has guarded the ash for four hundred years on an oath that he cannot remember. It was sworn before the light and the dark together, and the Eclipse Seraph is both."
+stage flag fx_seraph near:enma "As the Eclipse Seraph, hear Enma's oath in the Ashen Underworld"
+reward coin:120 xp:200 give:tear rep:p_akuma+1
+
+quest x_phantom fusion "Nobody Saw Anything" in:crimson
+desc "Corvin knows which cask in the west cellar has a list inside it. The cellar is locked, the lock is old, and somebody will be blamed if it is seen to open."
+stage flag fx_phantom near:corvin "As the Crimson Phantom, speak to Corvin at the Crimson Moon Estate"
+reward coin:200 xp:200 give:tear
+
+quest x_titan fusion "An Army, Retired" in:scarlet
+desc "A dozen conscripts are still standing guard over a war that has been called off. They will not leave without an order, and they no longer trust paper."
+stage flag fx_titan near:tetsu "As the Titan Ronin, speak to Sergeant Tetsu in Scarlet Blade"
+reward coin:140 xp:200 give:ore*3
+
+quest x_bloodoni fusion "The Feast That Walks" in:blossomwind
+desc "In Blossomwind they tell a story about a red ogre who ate a village. Danzo has been hearing it all his life. He has laid a second place at his table."
+stage flag fx_bloodoni near:danzo "As the Blood Oni, sit down to supper with Danzo in Blossomwind"
+reward coin:100 xp:200 give:dew*3
+
+quest x_crimsonkitsune fusion "Nine Red Doors" in:moonveil
+desc "Koto has counted every owl in Moonveil and has only the one tail to show for it. A fox with red ones might know a faster way. Or a kinder one."
+stage flag fx_crimsonkitsune near:koto "As the Crimson Kitsune, show Koto your tails in Moonveil"
+reward coin:60 xp:200 give:c_owl
+
+quest x_dragononi fusion "Weather with a Grudge" in:emerald
+desc "There is a boulder on the high path that the elves walk around and Omu cannot shift. It fell in a storm. It might listen to a worse one."
+stage flag fx_dragononi near:omu "As the Dragon Oni, speak to Omu in Emeraldspirit Forest"
+reward coin:120 xp:200 give:ore*2
+
+quest x_sylvan fusion "The Wood That Remembers" in:hollowroot
+desc "Morrow has one stone left without a name. The bones will not tell him. There is a root growing through them that might."
+stage flag fx_sylvan near:morrow "As the Phantom Sylvan, speak to Morrow in Hollowroot"
+reward coin:120 xp:200 give:tear
+
+quest x_dawn fusion "Someone Lit the Lamp" in:blossomwind
+desc "Past Blossomwind there is a road-lamp that went out thirty years ago and will not take a flame. Fumi sweeps under it anyway. She has never said who she is expecting."
+stage flag fx_dawn near:fumi "As the Dawn Ascendant, speak to Fumi in Blossomwind"
+reward coin:80 xp:200 give:dew*2
+
+quest x_forge fusion "The Debt, Repaid in Iron" in:ironheart
+desc "One hearth in Ironheart never came back when the others did. It is the one in the sickroom. Dagna has tried coal, bellows and language."
+stage flag fx_forge near:dagna "As the Infernal Forgemaster, speak to Dagna in Ironheart"
+reward coin:140 xp:200 give:ore*3
+
+quest x_astral fusion "The Sky, Reconsidered" in:heights
+desc "Mikazu polishes the stars that nobody looks at. There is one that he has never been able to reach, because it is dirty on the other side."
+stage flag fx_astral near:mikazu "As the Astral Dragon, speak to Mikazu in the Celestial Heights"
+reward coin:120 xp:200 give:tear
+
