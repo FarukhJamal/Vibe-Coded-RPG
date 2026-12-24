@@ -16,7 +16,8 @@ Last stable build: 24 December 2026, 0 errors, 799 MB. Its commit is the newest 
 Details are in `docs/FEATURE_MATRIX.md`, results in `docs/TEST_REPORT.md`.
 
 ## Implemented, not verified
-- Physical keyboard and mouse. Only the code behind them is tested.
+- A person playing. Keyboard and mouse were tested with real Windows key presses and mouse movement, but sent by a script (see `docs/TEST_REPORT.md`).
+- The two-companion pair technique (Y) with real input: only its "companions must trust one another" message was seen.
 - How the music and effects sound. Nobody has listened to the mix.
 - Whether it is fun, readable and fair for a person. With companions the test player rarely died, so Balanced may be too easy.
 
@@ -26,13 +27,16 @@ Details are in `docs/FEATURE_MATRIX.md`, results in `docs/TEST_REPORT.md`.
 - Large fallen petals read as stars from close up. The moon is not in view from Moonveil. Ruin arches are dark.
 - The party page is sparse.
 - Hollowroot has one 46 ms frame just after it loads.
-- `docs/gameplay_reel.mp4` was recorded from the first version and has not been re-recorded.
+- `docs/gameplay_reel.mp4` is from the first version. The new ten-minute recording of this version is kept outside the repository because of its size (1.1 GB, `Recordings/v4`).
+- In a list of answers, E does not pick the marked answer; Enter and left click do.
+- G (second weapon) is ignored while a blow is still running.
+- Under low trees at a region's edge the camera can end up inside the leaves.
 - The editor prints one "index was out of range" line when play starts. It comes from the editor and never appears in the built game.
 - No gamepad, no key rebinding, English only, no voices, Windows only, tested on one computer.
 
 ## Planned
 1. A person plays the first hour; fix what they trip on. 2. Listen to and rebalance the sound. 3. Second pass on faces, hands and cloth.
-4. Gamepad and rebinding. 5. A fuller party page. 6. A new gameplay reel.
+4. Gamepad and rebinding. 5. A fuller party page. 6. Fix the three input and camera points listed above.
 
 ## Resume here
 1. `git checkout quality-overhaul`, then open `EclipsedBloodlines` in Unity 6000.3.12f1.

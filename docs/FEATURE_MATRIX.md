@@ -19,5 +19,5 @@
 | Saves, continue, 3 slots, erasing a slot | Played | |
 | Menus | Seen, pointer tested | 336 of 336 buttons |
 | Music, ambience, effects | Output measured | **nobody has listened to the mix** |
-| Physical keyboard and mouse | **Not tested** | |
+| Keyboard and mouse | Tested with real Windows input, sent by a script, in the final Windows build. Not yet played by a person | `docs/TEST_REPORT.md` |
 | Gamepad, key rebinding, voices, other languages, Mac or Linux | Not included | |

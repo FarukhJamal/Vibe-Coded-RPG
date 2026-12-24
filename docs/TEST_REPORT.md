@@ -69,3 +69,49 @@ Ignoring the ritual anchors, in starting armour, he wins on every difficulty. Th
 
 Twelve champions running in one view, 1.09 million triangles: 110 fps average, 107 fps slowest 1 %.
 These runs measure exploration and a crowd. Boss fights with full effects were not measured separately.
+
+## Keyboard and mouse test, final Windows build (24 December 2026)
+
+A script sent real Windows key presses, mouse movement and clicks to the normal game, full screen at 1920x1080. None of the
+game's own test modes were used. The game was muted and used a separate save folder. The player's own save was identical before
+and after (same SHA-256). No exceptions in any run.
+
+This proves that the controls work. It does not show how the game feels to a person.
+
+The first two runs were one new game from the title screen. The others started from prepared test saves (level and equipment set in the save file), all on Balanced.
+
+| Run | Start | Result |
+|---|---|---|
+| Title, character creation, naming, opening, first fight | New game | Passed: 3 enemies beaten, 51 % health left |
+| Finish "The Border Gate", travel to Moonveil | Same new game | Passed: quest completed, level 2 |
+| Moonveil: walking, talking, accepting a quest, clothes, headwear, arts, journal, map, weapon change | Test save, level 12 | Passed: helmet and quest in the save file |
+| Fusion: Sister Ume, shrine, Crimson Kitsune, form off and on, fusion art, "Nine Red Doors" | Test save, level 12 | Passed: quest completed and paid |
+| Four enemies alone, Blossomwind | Test save, level 5 | Won, 4 beaten, 50 % health left |
+| Guarded camp with Yuki and Ren, Ashen Underworld | Test save, level 11 | Camp beaten; a second group was still fighting when the run ended |
+| The Fallen Shogun with Yuki and Ren, three phases | Test save, level 12 | Won in about 2.5 minutes, no deaths |
+| The Fallen Shogun alone, three tries | Test saves, level 10, 10 and 12 | Not won: one defeat, two stopped at the time limit |
+| Four soldiers alone, Scarlet Blade | Test save, level 7 | Lost |
+
+The script fights with a fixed pattern and does not react to attacks, so the lost fights say little about difficulty for a person.
+
+| Control | Evidence |
+|---|---|
+| W A S D, Shift | Position in the save file: 3.8 m in 0.8 s in each direction; 5.2 m sprinting |
+| Mouse look | 300 counts turned the view 36 degrees |
+| Space, Ctrl, C | Jump and both dodges seen in the recording |
+| Left click, F (tap and hold), right click | Strikes, charged blow and guard seen in the recording |
+| 1 2 3 4, V | All four techniques and the fusion art seen |
+| R, T | Dew 12 to 11 and ink 6 to 5; health and focus filled |
+| G | Weapon changed in the save file; ignored while a blow is running |
+| X | Form off and on seen |
+| Tab | Locks on in camp fights |
+| Middle click | The view turned as with Tab; the lock mark itself was not checked |
+| E | Talks and advances lines; does **not** pick an answer from a list (Enter and left click do) |
+| I K O P J M, Q and E in menus, Esc | Every page opened, turned and closed |
+| H B Z | "Hold here", "To me" and "On your target" shown |
+| Y | Only the "companions must trust one another" message; the technique itself was not shown |
+| Wheel | Zoom in and out |
+| Mouse in menus | Title, save slots, creation, bag, dialogue, fusion, pause and settings |
+
+Not covered with real input: the final boss and the endings, 11 of the 12 openings, the other nine fusions, shops, crafting and a gamepad.
+Those that have results elsewhere in this report were tested by the automated player.
