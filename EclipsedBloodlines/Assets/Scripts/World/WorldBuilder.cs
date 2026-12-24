@@ -105,6 +105,17 @@ namespace EB
         }
         public Light Glow(Vector3 p, string hex, float range = 7, float power = 2.2f, bool flicker = true) { var g = new GameObject("Glow"); g.transform.SetParent(root); g.transform.position = p; var l = g.AddComponent<Light>(); l.type = LightType.Point; l.color = Atmosphere.Hex(hex); l.range = range; l.intensity = power; l.shadows = LightShadows.None; if (flicker) g.AddComponent<Flicker>(); lights.Add(g); return l; }
         public void Lantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("lantern_post", x, z, yaw, 1, 0, .5f); Glow(On(x, z) + Quaternion.Euler(0, yaw, 0) * new Vector3(-.62f, 2.1f, 0), hex); }
+        public void BoxLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("box_lantern", x, z, yaw, 1, -.05f, .6f); Glow(On(x, z, 1.1f), hex, 7, 2.4f); }
+        /// walks a laid road (by order of laying) from one share of its length to another, calling back with place, heading and slope every so many metres
+        public void Along(int road, float from, float to, float step, Action<Vector3, float, float> f)
+        {
+            var k = paths[road]; float len = 0, d = 0; for (int i = 1; i < k.p.Length; i++) len += (k.p[i] - k.p[i - 1]).magnitude; float next = from * len;
+            for (int i = 1; i < k.p.Length; i++) { var a = k.p[i - 1]; var b = k.p[i]; float s = (b - a).magnitude; while (s > 0 && next <= d + s && next <= to * len) { var q = Vector2.Lerp(a, b, (next - d) / s); var v = (b - a) / s; float up = (H(q.x + v.x, q.y + v.y) - H(q.x - v.x, q.y - v.y)) * .5f; f(On(q.x, q.y), Mathf.Atan2(v.x, v.y) * Mathf.Rad2Deg, Mathf.Atan(up) * Mathf.Rad2Deg); next += step; } d += s; }
+        }
+        /// broad stone treads up a sloping road
+        public void Steps(int road, float from, float to, float scale = 1) => Along(road, from, to, 1.35f, (p, yaw, up) => { var g = Put("step_slab", p.x, p.z, yaw + R(-7, 7) + (R(0, 1) > .5f ? 180 : 0), scale * R(.92f, 1.08f), .05f, 0); });
+        /// rope-bound rail down one side of a road, following its slope
+        public void Rail(int road, float from, float to, float side) => Along(road, from, to, 3.15f, (p, yaw, up) => { var r = Quaternion.Euler(0, yaw, 0); var o = r * Vector3.right * side; var g = Put("rope_rail", p.x + o.x, p.z + o.z, 0, 1, 0, 0); g.transform.rotation = r * Quaternion.Euler(-up, 0, 0) * Quaternion.Euler(0, 90, 0); });
         public void StoneLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("stone_lantern", x, z, yaw, 1, 0, .5f); Glow(On(x, z, 1.4f), hex, 5, 1.8f); }
         public void Finish() { foreach (Transform t in root) if (t.childCount == 0 || t.GetComponentInChildren<MeshRenderer>()) foreach (var r in t.GetComponentsInChildren<MeshRenderer>()) { var b = r.bounds.size; r.gameObject.layer = Mathf.Max(b.x, b.y, b.z) < 2.6f ? 8 : 9; } root.gameObject.AddComponent<GrassField>(); }
     }
