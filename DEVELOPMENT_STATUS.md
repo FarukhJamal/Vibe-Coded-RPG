@@ -18,7 +18,7 @@ Details are in `docs/FEATURE_MATRIX.md`, results in `docs/TEST_REPORT.md`.
 ## Implemented, not verified
 - Physical keyboard and mouse. Only the code behind them is tested.
 - How the music and effects sound. Nobody has listened to the mix.
-- Whether it is fun, readable and fair for a person.
+- Whether it is fun, readable and fair for a person. With companions the test player rarely died, so Balanced may be too easy.
 
 ## Known defects and limits
 - Characters are far closer to the concept sheets than before, but **they do not match them**: hands, cloth folds and faces are simpler than the paintings.

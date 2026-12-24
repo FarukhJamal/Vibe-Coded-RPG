@@ -2,16 +2,18 @@
 Machine: Ryzen 5 7500F, GTX 1660 SUPER, 32 GB, Windows. **All play was done by an automated player, not a person.**
 It uses the same rules, collisions, dialogue and saves as a player, but its commands enter at the input layer.
 
-## Full playthroughs (Unity editor)
+## Full playthroughs
 | Character | Scope | Result |
 |---|---|---|
-| Goblin assassin | everything | finished, "ascension", level 20, 28 quests, 12 bloodlines, 10 fusions, 41 chests, about 145 game minutes over two sessions, 3 deaths |
-| Human samurai | main story | finished, "harmony" (earlier in this branch, before the last region and boss changes) |
-| Kitsune mage | everything | finished, "severance" (same note) |
+| Dwarf monk, **Windows build** | main story | finished, "harmony", level 18, about 66 game minutes over two launches, 0 deaths, 0 errors |
+| Goblin assassin, editor | everything | finished, "ascension", level 20, 28 quests, 12 bloodlines, 10 fusions, 41 chests, about 145 game minutes over two sessions, 3 deaths |
+| Human samurai, editor | main story | finished, "harmony" (earlier in this branch, before the last region and boss changes) |
+| Kitsune mage, editor | everything | finished, "severance" (same note) |
 
 The goblin run found one real fault: Ren's duel could be started away from its arena and did nothing. It is fixed, and `Check` passes, but that
-exact scene was not played again. All twelve openings were played through to the main story. No full playthrough has been done in the Windows build
-on this branch.
+exact scene was not played again. All twelve openings were played through to the main story.
+
+The dwarf never died and the goblin died three times. With companions, Balanced may be too easy for a practised player; a person should judge that.
 
 ## Guardians, one against one
 Human samurai one level above the arena, no fusion, no companions, Balanced. All won.
