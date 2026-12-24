@@ -169,7 +169,7 @@ def box_lantern():
     """squat timber lantern on a mossy plinth"""
     m=MB(329); m.box((0,0,.2),(.85,.85,.5),'stone',MOON*.85,bev=.09); m.box((0,0,.52),(.66,.66,.12),'wood',DARK*1.3,bev=.02); m.box((0,0,.9),(.46,.46,.66),'paper',PAPER,bev=.01); [m.beam((x,y,.55),(x,y,1.28),.07,.07,'wood',WOOD,up=(0,1,0)) for x in (-.26,.26) for y in (-.26,.26)]
     for z in (.75,1.05): [m.beam((-.26,s*.255,z),(.26,s*.255,z),.03,.03,'wood',WOOD) for s in (-1,1)]; [m.beam((s*.255,-.26,z),(s*.255,.26,z),.03,.03,'wood',WOOD) for s in (-1,1)]
-    t=MB(6); roof4(t,.72,1.26,.36,.2,rows=3); m.merge(t); m.lathe([(0,1.6),(.09,1.62),(.05,1.74),(0,1.8)],'wood',DARK,seg=8); return m
+    t=MB(6); roof4(t,.72,1.26,.36,.2,rows=3,k_=.32); m.merge(t); m.lathe([(0,1.6),(.09,1.62),(.05,1.74),(0,1.8)],'wood',DARK,seg=8); return m
 def lotus():
     m=lilypads(); q=np.random.default_rng(4)
     for x,y,s in ((.2,.1,.34),(-.8,.5,.26),(.9,-.6,.3)):

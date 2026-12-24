@@ -145,21 +145,21 @@ def pagoda():
     z+=h+1.1; m.lathe([(.3,0),(.35,.15),(.12,.3),(.1,2.4),(0,2.5)],'gold',GOLD,(0,0,z),seg=10)
     for k in range(5): m.lathe([(.12,.5+k*.33),(.34-.04*k,.53+k*.33),(.34-.04*k,.6+k*.33),(.12,.62+k*.33)],'gold',GOLD,(0,0,z),seg=12)
     crescent(m,(0,0,z+2.8),.4); return m
-def roof4(m,w,ze,h,ov,rows=5,col=ROOF,finial_=False):
+def roof4(m,w,ze,h,ov,rows=5,col=ROOF,finial_=False,k_=1.):
     """hipped skirt/pyramid roof on a square body"""
     W=w/2+ov; I=w/2-.55
     for k in range(4):
         q=MB(m.r.randint(0,999)); cols=max(6,int(W*3.4))
-        def S(u,t): r=I+(W-I)*t; return A([u*r,-r,ze+h*max(0,1-t)**1.6+.45*abs(u)**5*t*t])
+        def S(u,t): r=I+(W-I)*t; return A([u*r,-r,ze+h*max(0,1-t)**1.6+.45*k_*abs(u)**5*t*t])
         def NM(u,t): e=.01;u=min(max(u,-1+e),1-e);t=min(max(t,e),1-e); return nrm(np.cross(S(u,t+e)-S(u,t-e),S(u+e,t)-S(u-e,t)))
         us=np.linspace(-1,1,13); q.grid(A([[S(u,t)-(0,0,.05) for u in us] for t in np.linspace(0,1,5)]),'wood',DARK,two=True)
         for r in range(rows):
             for c in range(cols):
                 cc=q.vary(col,.13);t0=r/rows;t1=min(1.,(r+1.2)/rows);u0=-1+2*c/cols;u1=-1+2*(c+.96)/cols;P=[];C=[]
-                for kk,(g,l) in enumerate(((0,0),(.5,.03),(.97,.06),(1,-.03))): t=t0+(t1-t0)*g; P.append([S(u0+(u1-u0)*s,t)+NM(u0+(u1-u0)*s,t)*(.02+l+.05*(1-(2*s-1)**4)) for s in (0,.2,.5,.8,1)]); C.append([cc*(1.2 if kk==2 else .8 if kk==3 else .95)]*5)
+                for kk,(g,l) in enumerate(((0,0),(.5,.03),(.97,.06),(1,-.03))): t=t0+(t1-t0)*g; P.append([S(u0+(u1-u0)*s,t)+NM(u0+(u1-u0)*s,t)*(.02+l+.05*(1-(2*s-1)**4))*k_ for s in (0,.2,.5,.8,1)]); C.append([cc*(1.2 if kk==2 else .8 if kk==3 else .95)]*5)
                 q.grid(A(P),'roof',A(C),uv=.7)
-        q.grid(A([[S(u,1)-(0,-.02,.02+j*.14) for u in us] for j in (0,1)]),'wood',WOOD,two=True)
-        P=A([S(1,t)+(0,0,.09) for t in np.linspace(0,1.03,8)]); q.tube(P,.1,'roof',col*1.05,seg=7); q.lathe([(0,-.02),(.1,0),(.12,.1),(0,.24)],'gold',GOLD,P[-1],seg=8,sharp=False); tassel(q,S(.97,.97)-(0,0,.12),.9)
+        q.grid(A([[S(u,1)-(0,-.02*k_,(.02+j*.14)*k_) for u in us] for j in (0,1)]),'wood',WOOD,two=True)
+        P=A([S(1,t)+(0,0,.09*k_) for t in np.linspace(0,1.03,8)]); q.tube(P,.1*k_,'roof',col*1.05,seg=7); q.lathe([(0,-.02*k_),(.1*k_,0),(.12*k_,.1*k_),(0,.24*k_)],'gold',GOLD,P[-1],seg=8,sharp=False); tassel(q,S(.97,.97)-(0,0,.12*k_),.9*k_)
         m.merge(q,R=rotz(k*math.pi/2))
 def torii():
     m=MB(16); C=hexc('d2382f')

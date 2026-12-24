@@ -13,7 +13,7 @@ namespace EB
         }
         IEnumerator Start()
         {
-            var a = (System.Environment.GetEnvironmentVariable("EB_ARGS") ?? "vista moonveil").Split(' '); new GameObject("Atmosphere").AddComponent<Atmosphere>(); var cam = new GameObject("Cam") { tag = "MainCamera" }.AddComponent<Camera>(); cam.allowHDR = true; cam.farClipPlane = 420; UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(cam).renderPostProcessing = true; var ad = UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(cam); ad.requiresDepthOption = UnityEngine.Rendering.Universal.CameraOverrideOption.On; ad.requiresColorOption = UnityEngine.Rendering.Universal.CameraOverrideOption.On;
+            Trace.Mute(); var a = (System.Environment.GetEnvironmentVariable("EB_ARGS") ?? "vista moonveil").Split(' '); new GameObject("Atmosphere").AddComponent<Atmosphere>(); var cam = new GameObject("Cam") { tag = "MainCamera" }.AddComponent<Camera>(); cam.allowHDR = true; cam.farClipPlane = 420; UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(cam).renderPostProcessing = true; var ad = UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(cam); ad.requiresDepthOption = UnityEngine.Rendering.Universal.CameraOverrideOption.On; ad.requiresColorOption = UnityEngine.Rendering.Universal.CameraOverrideOption.On;
             foreach (var id in a[1].Split(','))
             {
                 var t = Time.realtimeSinceStartup; var r = Regions.All[id]; var w = r.Build(); Debug.Log($"[EB] built {id} in {Time.realtimeSinceStartup - t:0.00}s, {w.root.childCount} objects"); int i = 0;
