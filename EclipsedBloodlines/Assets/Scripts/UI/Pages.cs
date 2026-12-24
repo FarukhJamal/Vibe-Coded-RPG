@@ -91,7 +91,7 @@ namespace EB
     public class MapPage : MenuPage
     {
         readonly bool travel; bool world; string at; public MapPage(bool t = false) { travel = t; world = t; at = Game.I.R.id; } public override string key => "map"; public override void Tab(int d) { if (!travel) base.Tab(d); }
-        static readonly Dictionary<string, Vector2> Where = new() { ["moonveil"] = new(.46f, .5f), ["blossomwind"] = new(.24f, .62f), ["emerald"] = new(.22f, .34f), ["hollowroot"] = new(.08f, .52f), ["scarlet"] = new(.7f, .56f), ["ironheart"] = new(.68f, .28f), ["crimson"] = new(.64f, .8f), ["ashen"] = new(.4f, .84f), ["heights"] = new(.46f, .13f), ["citadel"] = new(.9f, .42f) };
+        static readonly Dictionary<string, Vector2> Where = new() { ["moonveil"] = new(.46f, .5f), ["blossomwind"] = new(.24f, .62f), ["emerald"] = new(.22f, .34f), ["hollowroot"] = new(.08f, .52f), ["scarlet"] = new(.7f, .56f), ["maplecourt"] = new(.58f, .4f), ["ironheart"] = new(.68f, .28f), ["crimson"] = new(.64f, .8f), ["ashen"] = new(.4f, .84f), ["heights"] = new(.46f, .13f), ["citadel"] = new(.9f, .42f) };
         protected override void Build()
         {
             var g = Game.I; var S = g.S; if (travel) Header("Where the light carries you", "Any lamp you have kindled will answer another"); else { Tabs(); Row(frame, world ? "Region map" : "World map", 90, 130, 260, () => { world = !world; sel = 0; Rebuild(); }, 27); } var p = Panel(60, 200, 1180, 790); var q = Panel(1270, 200, 590, 790);

@@ -17,6 +17,7 @@ namespace EB
         public virtual void EndAct(float fade = .15f) { if (action == "") return; action = ""; hold = false; if (baseClip != "") anim.CrossFade(baseClip, fade); }
         protected void TickActions() { if (action != "" && !hold && Time.time >= actionEnd - .1f && !Info[action].loop) EndAct(); if (flash > 0) { flash -= Time.unscaledDeltaTime * 9; var f = flashCol; f.a = Mathf.Clamp01(flash) * flashCol.a; mat.SetColor("_Hit", f); } }
         public void Flash(Color c, float t = 1) { flashCol = c; flash = t; if (mat) mat.SetColor("_Hit", c); }
+        public void Crack(Color c, float k) { if (!mat) return; c.a = k; mat.SetColor("_Crack", c); }
         public void Dissolve(float k, Color edge) { mat.SetFloat("_Dissolve", k); mat.SetColor("_Edge", edge); }
     }
     /// Wolves, foxes and other four-legged spirits.

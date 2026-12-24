@@ -6,7 +6,7 @@ Shader "EB/Toon"
         _Pal("Palette", 2D) = "white" {} _Face("Face atlas", 2D) = "black" {} _Marks("Marks", 2D) = "black" {} _Pat("Patterns", 2DArray) = "grey" {}
         [HDR]_EyeCol("Eye", Color) = (.4,.2,.9,1) _InkCol("Ink", Color) = (.12,.07,.14,1) [HDR]_MarkCol("Mark", Color) = (1,0,0,0)
         _FaceCell("Face cell x, blink, slit, eye glow", Vector) = (0,0,0,0) _MarkCell("Mark cell", Float) = 0 _FaceDir("Face forward", Vector) = (0,0,1,0)
-        _Outline("Outline width", Float) = 1 [HDR]_Rim("Rim", Color) = (.6,.8,1,1) [HDR]_Hit("Hit flash", Color) = (0,0,0,0) _Dissolve("Dissolve", Range(0,1)) = 0 [HDR]_Edge("Dissolve edge", Color) = (2,1,4,1) _Fade("Ghost", Range(0,1)) = 0
+        _Outline("Outline width", Float) = 1 [HDR]_Rim("Rim", Color) = (.6,.8,1,1) [HDR]_Hit("Hit flash", Color) = (0,0,0,0) _Dissolve("Dissolve", Range(0,1)) = 0 [HDR]_Edge("Dissolve edge", Color) = (2,1,4,1) _Fade("Ghost", Range(0,1)) = 0 [HDR]_Crack("Cracks", Color) = (0,0,0,0)
     }
     SubShader
     {
@@ -15,7 +15,7 @@ Shader "EB/Toon"
         #include "EB.hlsl"
         CBUFFER_START(UnityPerMaterial)
         float3 Neut(float3 c,float k){ return lerp(c,dot(c,float3(.35,.45,.2)).xxx,k); }
-        float4 _EyeCol,_InkCol,_MarkCol,_FaceCell,_FaceDir,_Rim,_Hit,_Edge,_Pal_TexelSize; float _MarkCell,_Outline,_Dissolve,_Fade;
+        float4 _EyeCol,_InkCol,_MarkCol,_FaceCell,_FaceDir,_Rim,_Hit,_Edge,_Crack,_Pal_TexelSize; float _MarkCell,_Outline,_Dissolve,_Fade;
         CBUFFER_END
         TEXTURE2D(_Pal); SAMPLER(sampler_Pal); TEXTURE2D(_Face); SAMPLER(sampler_Face); TEXTURE2D(_Marks); SAMPLER(sampler_Marks); TEXTURE2D_ARRAY(_Pat); SAMPLER(sampler_Pat);
         struct A { float4 v:POSITION; float3 n:NORMAL; float4 c:COLOR; float2 uv:TEXCOORD0; };
@@ -64,7 +64,7 @@ Shader "EB/Toon"
                 uint n=GetAdditionalLightsCount(); for(uint k=0;k<n;k++){ Light l=GetAdditionalLight(k,i.ws); c+=al*l.color*l.distanceAttenuation*smoothstep(-.1,.45,dot(N,l.direction))*.7; }
                 #endif
                 float fr=1-saturate(dot(normalize(i.n),V)); float rim=smoothstep(.62,.86,fr)*(.35+.65*saturate(nl*.7+.5)); c+=rim*_Rim.rgb*(.16+.35*al)*(face?.4:1);
-                c+=al*glow*(1+.18*sin(_Time.y*3+i.ws.y*4)); c+=_EyeCol.rgb*eye*_FaceCell.w; c=lerp(c,_Hit.rgb*(.55+.6*fr),_Hit.a);
+                c+=al*glow*(1+.18*sin(_Time.y*3+i.ws.y*4)); c+=_EyeCol.rgb*eye*_FaceCell.w; if(_Crack.a>.01&&!skin&&!hair){ float2 k=i.uv*float2(.42,.3); float a=EBNoise(k).r+.16*(EBNoise(k*3.1).g-.5), v=abs(a-.5); float w=.008+.016*_Crack.a; c=lerp(c,c*.35,smoothstep(w*3,w,v)*_Crack.a); c+=_Crack.rgb*smoothstep(w,w*.25,v)*smoothstep(.62-.5*_Crack.a,.72-.5*_Crack.a,EBNoise(k*.37+3).b)*(.8+.25*sin(_Time.y*2.4+i.ws.y*5)); } c=lerp(c,_Hit.rgb*(.55+.6*fr),_Hit.a);
                 if(_Dissolve>0){ float d=EBNoise(i.ws.xz*.9+i.ws.y*.7).r*.7+EBNoise(i.ws.xy*2.3).g*.3-_Dissolve*1.02+.01; c+=_Edge.rgb*smoothstep(.07,0,d); }
                 return half4(EBFog(c,i.ws),1);
             }

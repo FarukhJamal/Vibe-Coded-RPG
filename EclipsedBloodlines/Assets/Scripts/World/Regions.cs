@@ -13,7 +13,7 @@ namespace EB
     {
         public static readonly Dictionary<string, Region> All = new(); const float N = float.NaN;
         static Region Add(Region r) => All[r.id] = r;
-        static Regions() { Moonveil(); Mirror(); Blossomwind(); Emerald(); Hollowroot(); Scarlet(); Ironheart(); Crimson(); Ashen(); Heights(); Citadel(); }
+        static Regions() { Moonveil(); Mirror(); Blossomwind(); Emerald(); Hollowroot(); Scarlet(); MapleCourt(); Ironheart(); Crimson(); Ashen(); Heights(); Citadel(); }
         static readonly string[] Trees = { "tree_a", "tree_b", "tree_c", "tree_a" }, Undergrowth = { "bush", "bush", "fern", "bush_flower" };
 
         static Look Folk(string race, string cls, bool fem, int v, string outfit, Action<Look> f = null) { var l = Looks.Make(Race.Get(race), ClassDef.Get(cls), fem, v); l.outfit = outfit; l.weapon = l.offhand = ""; f?.Invoke(l); return l; }

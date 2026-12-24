@@ -289,6 +289,12 @@ def orn(k):
             s.shell([[s.scalp(1.02 + .20 * t, a, .034 + .055 * t) for a in np.linspace(-1.1, 1.1, 21)] for t in np.linspace(0, 1, 4)], LA, 0, trim=GO, rt=.006, th=.006)
             for g in (-1, 1): b = s.scalp(.92, g * .12, .038); P = catmull([b, b + A([g * .055, -.028, .045]) * HH, b + A([g * .12, -.030, .12]) * HH, b + A([g * .125, -.018, .21]) * HH], 14); s.ribbon(P, np.interp(np.linspace(0, 1, 14), [0, .4, 1], [.018, .034, .004]) * HH, .008, GO, (0, -1, .15), 0)
             s.crest_disc(s.scalp(.94, 0, .048), .024 * HH, s.scalp(.94, 0, .1) - s.scalp(.94, 0, 0))
+        if k == 'kabuto3':
+            orn('kabuto2')(s); c = s.scalp(.86, 0, .062)
+            for g in (-1, 1):
+                P = catmull([c, c + A([g * .07, -.030, .03]) * HH, c + A([g * .165, -.030, .11]) * HH, c + A([g * .205, -.012, .23]) * HH, c + A([g * .165, .010, .36]) * HH], 20); s.ribbon(P, np.interp(np.linspace(0, 1, 20), [0, .35, .7, 1], [.030, .062, .046, .004]) * HH, .012, GO, (0, -1, .15), 0)
+                s.lock([s.scalp(1.0, g * 1.75, .05), s.scalp(1.0, g * 1.75, .05) + A([g * .07, .03, .05]) * HH, s.scalp(1.0, g * 1.75, .05) + A([g * .13, .07, .14]) * HH], .022 * HH, .3, LA, LA, up=(0, -1, 0), base=.9)
+            s.crest_disc(s.scalp(.90, 0, .070), .038 * HH, s.scalp(.94, 0, .1) - s.scalp(.94, 0, 0))
         if k == 'horncrest': s.crest_disc(s.scalp(.94, 0, .04), .02 * HH, (0, -1, .3)); [horn(s, s.scalp(.8, g * .3, .02), [(0, 0, 0), (g * .05, -.03, .07), (g * .09, -.02, .16), (g * .06, .0, .24)], .018, ridges=0, slot=GO) for g in (-1, 1)]
     return f
 
@@ -431,11 +437,16 @@ def sov_t(s): s.chest(DK, .3, .7, .014, inner=DK); s.breast(LA, .026, trim=GO, g
 def sov_a(s): [(s.fit_sleeve(g, DK, 1.2, .016, .02), s.pauldron2(g, LA, 4, 1.5, GO, 3, gem=GL), s.limb_plate(g, 'arm', 1.0, 1.95, LA, .022, 2.8), s.spines(g, 'arm', 1.1, 1.7, 3, GO), s.skin_arm(g, 1., 2), s.hand(g, DK)) for g in G2]
 def sov_l(s): s.puffs(DK, 1.1, .03); s.hang(0, TAU, .22, .04, CB_, CLOUD, .22, 12, .032, .034, GO, inner=DK, tile=.46); s.hang(.7, TAU - .7, .24, .02, CA, FLAME, .27, 9, .034, .044, GO, inner=CB_, tile=.46); s.kusazuri(LA, 7, 5, .2, .42, .08, .30, off=.052); s.panel(0, .5, s.Z(.2), .62, CB_, CREST, None, .066, .10, GO, 1.2, .003, .08); s.belt2(GO, .22, .05, .07); s.crest_disc(s.B.pt(0, s.Z(.22), .098), .05)
 outfit('sovereign', sov_t, sov_a, sov_l, akb_f)
+# the Fallen Shogun: lamellar lord under a torn mantle
+def sho_t(s): s.chest(DK, .3, .8, .014, inner=DK); s.cuirass2(LA, pat=PLATE, cords=CO); s.furcape(.17, 5, front=False, drop=.07); s.cloak(CA, .04, 1.55, SWIRL, .22, CB_, None, 10, .036, .22, tile=.5); s.cords(.42, CC, .5, .012, .06, (.2, .14), CC)
+def sho_a(s): [(s.fit_sleeve(g, DK, 1.2, .016, .02), s.sode2(g, sc=1.2), s.pauldron2(g, LA, 4, 1.55, GO, 3), s.limb_plate(g, 'arm', 1.0, 1.95, LA, .022, 2.8, PLATE), s.spines(g, 'arm', 1.1, 1.7, 3, LA), s.skin_arm(g, 1., 2), s.hand(g, DK)) for g in G2]
+def sho_l(s): s.puffs(DK, 1.14, .04); s.hang(0, TAU, .22, .10, CB_, SWIRL, .20, 13, .030, .034, inner=DK, ragged=.20, tile=.46); s.hang(.9, TAU - .9, .24, .04, CA, 0, .26, 10, .034, .044, inner=CB_, ragged=.24, seed=5); s.kusazuri(LA, 7, 5, .2, .40, .10, .52, pat=PLATE, off=.052); s.sash(CO, .23, .13, .050, 3); s.cords(.235, CC, .15, .013, .074, (.24, .19), CC); s.crest_disc(s.B.pt(0, s.Z(.22), .098), .045)
+outfit('shogun', sho_t, sho_a, sho_l, fb)
 outfit('fort', lambda s: (s.chest(DK, .0, .6, .012), s.breast(ME, .028), s.cloak(CO, .14, 1.4, CLOUD, .12, DK, None, 8, .032, .16)), lambda s: [(s.fit_sleeve(g, DK, 1.1, .014, .014), s.pauldron2(g, ME, 4, 1.45, gem=CO, pat=FILI), s.limb_plate(g, 'arm', 1.0, 1.95, ME, .020, 2.8), s.skin_arm(g, 1., 2), s.hand(g, ME)) for g in G2], lambda s: (s.puffs(DK, 1.1, .02), s.kusazuri(ME, 6, 4, .2, .36, .06, .30, pat=SCALE, off=.05), s.panel(0, .42, s.Z(.2), .54, CO, BLOOM, .26, .06, .08, GO, 1.4, .006, .04), s.belt2(LE, .21, .05, .062), s.cords(.21, CO, 0, .012, .08, (.2, .16))), aub_f)
 del SETS['ren_a']['t']; SETS['ren_a']['t'] = ta
-ONLY = dict(sovereign=['masc'], trapper=['small'], prince=['masc'], infernal=['masc'], knight=['masc'], hollow=None)
+ONLY = dict(sovereign=['masc'], trapper=['small'], prince=['masc'], infernal=['masc'], knight=['masc'], hollow=None, shogun=['masc', 'brute'])
 HAIRS = dict(ren=h_ren, ponytail=h_tailed, sylvara=h_sylvara, long=h_sylvara, seraphine=h_seraphine, aurelia=h_aurelia, hime=h_yuki, swept=h_swept, ryujin=h_ryujin, short=h_short, kael=h_kael, topknot=h_topknot, spiky=h_nix, wild=h_gorath, bob=h_bob, twin=h_twin, buns=h_buns, braids=h_braids)
-HATS = ['leaves', 'rose', 'plume', 'flower', 'moon', 'goggles', 'foxmask', 'mouthwrap', 'ribbon', 'rays', 'brokenhalo', 'earrings', 'hood2', 'kabuto2', 'horncrest']
+HATS = ['leaves', 'rose', 'plume', 'flower', 'moon', 'goggles', 'foxmask', 'mouthwrap', 'ribbon', 'rays', 'brokenhalo', 'earrings', 'hood2', 'kabuto2', 'kabuto3', 'horncrest']
 def allparts(b):
     P = heads(); P['head'] = lambda s: s.head()
     for k in ('human', 'elf', 'short', 'goblin'): P['ears_' + k] = lambda s, k=k: s.ears(k)

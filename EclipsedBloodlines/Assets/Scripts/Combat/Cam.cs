@@ -10,7 +10,7 @@ namespace EB
         public static void Shake(float a) { if (I) I.trauma = Mathf.Min(1, I.trauma + a * Settings.S.shake); } public static void Kick(float f) { if (I) I.fovKick = f; }
         public void Snap(float y) { yaw = y; pitch = 12; if (follow) pivot = follow.Pos + Vector3.up * follow.Tall * .82f; dist = want; Place(1); }
         public Quaternion Flat => Quaternion.Euler(0, yaw, 0);
-        public void Cine(Vector3 pos, Vector3 at, float fov = 38) { cinePos = pos; cineAt = at; cineFov = fov; cining = true; } public void EndCine() => cining = false; public void CutCine() => cine = cining ? 1 : 0;
+        public void Cine(Vector3 pos, Vector3 at, float fov = 38) { cinePos = pos; cineAt = at; cineFov = fov; cining = true; } public void EndCine() => cining = false; public void CutCine() { cine = cining ? 1 : 0; if (cining) { cp = cinePos; var q = cineAt - cinePos; cr = Quaternion.LookRotation(q.sqrMagnitude > .01f ? q : Vector3.forward); } }
         void LateUpdate() => Place(Time.unscaledDeltaTime);
         void Place(float dt)
         {

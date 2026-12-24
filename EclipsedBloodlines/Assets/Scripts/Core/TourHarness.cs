@@ -44,6 +44,17 @@ namespace EB
             {
                 foreach (var id in a[1].Split(',')) { var r = Regions.All.Values.First(q => q.arenas.Any(x => x.foe == id)); var S = Make(a[2], a[3], int.Parse(a[4]), r.id); if (a.Length > 5) { S.fusions.Add(a[5]); S.form = a[5]; } yield return Enter(S); G.Do("fight:" + id); yield return Sec(2.2f); Shot(id + "_intro"); yield return new WaitUntil(() => G.bossFoe && !G.bossFoe.asleep); for (int i = 0; i < 4; i++) { for (float t = 0; t < 3.1f && !P.dead; t += Time.deltaTime) { Bot.Drive(P); yield return null; Inp.EndFrame(); } Shot($"{id}_{i}"); if (P.dead) break; } Inp.botMove = Vector2.zero; Inp.botHeld.Clear(); Inp.botDown.Clear(); G.Title(); yield return new WaitUntil(() => UI.Top is TitleScreen); }
             }
+            else if (a[0] == "intro")
+            {
+                var r = Regions.All.Values.First(q => q.arenas.Any(x => x.foe == a[1])); yield return Enter(Make("human", "samurai", 7, r.id)); G.Do("fight:" + a[1]); for (int i = 0; i < 6; i++) { yield return Sec(.6f); Shot($"{a[1]}_{i}"); Debug.Log($"[EB] cam {G.cam.transform.position} cine {G.cam.cine:0.00} {G.cam.cinePos} player {P.Pos} boss {(G.bossFoe ? G.bossFoe.Pos : Vector3.zero)}"); }
+            }
+            // duel <foe> <race:cls,race:cls> <level> [shots]: full bouts played to the end, with what happened written to the log
+            else if (a[0] == "duel")
+            {
+                int k = 0; foreach (var who in a[2].Split(',')) { var q = who.Split(':'); var r = Regions.All.Values.First(z => z.arenas.Any(x => x.foe == a[1])); yield return Enter(Make(q[0], q[1], int.Parse(a[3]), r.id)); G.Do("fight:" + a[1]); yield return new WaitUntil(() => G.bossFoe && !G.bossFoe.asleep); var b = G.bossFoe; float t = 0, lost = 0, hp = P.hp, snap = 6; int hits = 0; string marks = ""; b.onPhase += (f, ph) => { marks += $" phase{ph}@{t:0}s"; snap = t + 2.4f; };
+                    while (t < 170 && !P.dead && b && !b.dead && G.bossFoe == b) { Bot.Drive(P); yield return null; Inp.EndFrame(); t += Time.deltaTime; if (P.hp < hp - .5f) { hits++; lost += hp - P.hp; } hp = P.hp; if (a.Length > 4 && t > snap) { snap = t + 7; Shot($"{q[1]}_{k++}"); if (a[4] == "close") { var cp = G.cam.cam.transform; var p0 = cp.position; var r0 = cp.rotation; float f0 = G.cam.cam.fieldOfView; cp.position = b.Pos + b.transform.forward * 3.4f + Vector3.up * 1.7f + b.transform.right * .6f; cp.LookAt(b.Pos + Vector3.up * 1.45f); G.cam.cam.fieldOfView = 40; Shot($"close_{k}"); cp.position = p0; cp.rotation = r0; G.cam.cam.fieldOfView = f0; } } }
+                    Debug.Log($"[EB] duel {who} {(P.dead ? "LOST" : t >= 170 ? "TIME" : "won")} in {t:0}s, hits taken {hits}, health lost {lost / P.st.hp:P0} of one bar, boss left {(b ? b.hp / b.st.hp : 0):P0}{marks}"); Inp.botMove = Vector2.zero; Inp.botHeld.Clear(); Inp.botDown.Clear(); yield return Sec(6); G.Title(); yield return new WaitUntil(() => UI.Top is TitleScreen); }
+            }
             else if (a[0] == "fuse")
             {
                 yield return Enter(Make(a[2], a[3], 10, "moonveil")); foreach (var id in a[1].Split(',')) { var f = Fusion.All.First(x => x.id == id); P.Teleport(G.Clean(new Vector3(0, 0, 38))); P.transform.rotation = Quaternion.Euler(0, 180, 0); StartCoroutine(G.Ritual(f)); yield return Sec(2.1f); Shot(id + "_0"); yield return Sec(2.4f); Shot(id + "_1"); yield return Sec(1.7f); Shot(id + "_2"); yield return Sec(4); }

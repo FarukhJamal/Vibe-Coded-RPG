@@ -59,8 +59,8 @@ namespace EclipsedBloodlines.EditorTools
             AssetDatabase.SaveAssets();
         }
 
-        static readonly HashSet<string> NoCollide = new() { "bush", "bush_flower", "flowers", "fern", "lilypads", "mushrooms", "slabs", "rice", "lantern_hang", "banner" };
-        static readonly Dictionary<string, float> Trunk = new() { ["tree_a"] = .45f, ["tree_b"] = .5f, ["tree_c"] = .35f, ["tree_far"] = .5f, ["cherry_a"] = .45f, ["cherry_b"] = .4f, ["maple"] = .4f, ["pine"] = .45f, ["dead_tree"] = .5f, ["bamboo"] = .9f, ["giant_tree"] = 2.4f };
+        static readonly HashSet<string> NoCollide = new() { "bush", "bush_flower", "flowers", "fern", "lilypads", "mushrooms", "slabs", "rice", "lantern_hang", "banner", "leaf_litter", "petal_litter", "lotus", "banner_moon", "arena_floor", "court_floor", "step_slab" };
+        static readonly Dictionary<string, float> Trunk = new() { ["tree_a"] = .45f, ["tree_b"] = .5f, ["tree_c"] = .35f, ["tree_far"] = .5f, ["cherry_a"] = .45f, ["cherry_b"] = .4f, ["maple"] = .4f, ["pine"] = .45f, ["dead_tree"] = .5f, ["bamboo"] = .9f, ["giant_tree"] = 2.4f, ["maple_great"] = .8f, ["cherry_great"] = .8f, ["oak_great"] = .85f };
 
         public static void PrefabsFromModels()
         {
