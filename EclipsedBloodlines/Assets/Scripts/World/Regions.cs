@@ -13,14 +13,14 @@ namespace EB
     {
         public static readonly Dictionary<string, Region> All = new(); const float N = float.NaN;
         static Region Add(Region r) => All[r.id] = r;
-        static Regions() { Moonveil(); Mirror(); Blossomwind(); Emerald(); Hollowroot(); Scarlet(); MapleCourt(); Ironheart(); Crimson(); Ashen(); Heights(); Citadel(); }
+        static Regions() { Moonveil(); Mirror(); Blossomwind(); Emerald(); Hollowroot(); Scarlet(); MapleCourt(); Ironheart(); Crimson(); Ashen(); Heights(); Citadel(); Twinbridge(); Origins(); }
         static readonly string[] Trees = { "tree_a", "tree_b", "tree_c", "tree_a" }, Undergrowth = { "bush", "bush", "fern", "bush_flower" };
 
         static Look Folk(string race, string cls, bool fem, int v, string outfit, Action<Look> f = null) { var l = Looks.Make(Race.Get(race), ClassDef.Get(cls), fem, v); l.outfit = outfit; l.weapon = l.offhand = ""; f?.Invoke(l); return l; }
 
         static void Moonveil() => Add(new Region
         {
-            id = "moonveil", name = "Moonveil Sanctuary", sub = "Where the twelve moons once met", size = 190, start = new(0, 0, -52), startYaw = 0,
+            id = "moonveil", name = "Moonveil Sanctuary", sub = "Neutral ground, and always a kettle on", size = 190, start = new(0, 0, -52), startYaw = 0,
             palette = new Palette(),
             vistas = new[] { (new Vector3(-1, 2.1f, -23), new Vector3(1.5f, 4.2f, 10), 52f), (new Vector3(0, 3.2f, -60), new Vector3(0, 4.5f, 0), 48f), (new Vector3(-14, 5, 20), new Vector3(3, 4, 46), 58f), (new Vector3(34, 14, -30), new Vector3(-6, 2, 14), 55f), (new Vector3(-22, 2, -26), new Vector3(-34, 2.5f, -4), 55f) },
             layout = w =>
@@ -47,13 +47,25 @@ namespace EB
             .Npc("hagga", 34, -8.5f, 200, "npc_hammer", "forge", () => Folk("dwarf", "berserker", true, 0, "smith", l => { l.beard = ""; l.hair = "braids"; }))
             .Npc("genji", 28.5f, -12.5f, 330, "npc_cross", "train", () => Folk("human", "monk", false, 4, "kimono", l => { l.hair = "topknot"; l.hairCol = "e8e4e8"; l.beard = "full"; l.cloth = "3a4a5a,e8e0d0,8a7a50,2a323c,a83a3a"; }))
             .Npc("koto", -3, -11, 160, "npc_wave", "", () => Folk("kitsune", "mage", true, 1, "villager", l => { l.tail = "fox1"; l.height = .88f; l.hair = "buns"; l.cloth = "d8603a,f8ecd8,e8c050,8a3a2a,f0e0c0"; }))
-            .Npc("rin", 12, -22, 300, "npc_cross", "rival", () => Folk("human", "samurai", true, 2, "samurai", l => { l.hair = "ponytail"; l.hairCol = "3a1c24"; l.cloth = "2a5a7a,e8e4dc,c8a050,24303c,d08a30"; l.weapon = "katana"; }), "!g_kitsune")
-            .Arena("g_kitsune", -46, 22, 130, 15, 5)
+            .Npc("yuki", 2.2f, 8.5f, 185, "npc_calm", "", () => Champion.Look("yuki_a"), "!party:yuki,!q:f01=0")
+            .Npc("ren", -9.5f, -24f, 120, "npc_calm", "", () => Champion.Look("ren_a"), "ally:ren,!party:ren")
+            .Npc("sylvara", -24f, -14f, 60, "npc_calm", "", () => Champion.Look("sylvara_a"), "ally:sylvara,!party:sylvara")
+            .Npc("bram", 31.5f, -5.5f, 200, "npc_hip", "", () => Champion.Look("bram_a"), "ally:bram,!party:bram")
+            .Npc("nix", 46f, -20.5f, 200, "npc_wave", "", () => Champion.Look("nix_a"), "ally:nix,!party:nix")
+            .Npc("kurogane", 3.4f, -41f, 160, "npc_cross", "", () => Champion.Look("kurogane_a"), "ally:kurogane,!party:kurogane")
+            .Npc("gorath", 23f, -6f, 220, "npc_sit", "", () => Champion.Look("gorath_a"), "ally:gorath,!party:gorath")
+            .Npc("seraphine", 8.5f, 25f, 200, "npc_calm", "", () => Champion.Look("seraphine_a"), "ally:seraphine,!party:seraphine")
+            .Npc("akuma", -14f, 8f, 150, "npc_cross", "", () => Champion.Look("akuma_a"), "ally:akuma,!party:akuma")
+            .Npc("aurelia", -7.5f, 28f, 160, "npc_calm", "", () => Champion.Look("aurelia_a"), "ally:aurelia,!party:aurelia")
+            .Npc("ryujin", -41f, 19f, 120, "npc_cross", "", () => Champion.Look("ryujin_a"), "ally:ryujin,!party:ryujin")
+            .Npc("kael", 9f, 36f, 220, "npc_sit", "", () => Champion.Look("kael_a"), "ally:kael,!party:kael")
+            .Arena("g_yuki", -46, 22, 130, 15, 4, "npc_calm", "q:f01=0")
             .Camp("m_first", -14, -27, 1, "hollow", "", true).Camp("m_bridge", -45, 1, 1, "hollow hollow hollow_archer").Camp("m_east", 60, -14, 2, "hollow hollow_spear").Camp("m_south", 16, -58, 1, "wolf wolf")
             .Chest("m1", -10, 38, 160, "dew*2 coin:35").Chest("m2", 60, -31, 300, "ore coin:30").Chest("m3", -60, 6, 90, "c_owl coin:20", true).Chest("m4", 14, 52, 200, "ink*2 ore", true)
-            .Stele("concord", -14, -18, 160).Stele("twelve", 15, 28, 210).Spot("owl1", -10, -9.5f, "", "Meet its stare", "q:owls=0", "", "It is staring at a second owl. Naturally.").Spot("owl2", 4.5f, 24, "", "Meet its stare", "q:owls=1", "", "This one looks past you, east, to the storehouse.").Spot("owl3", 50, -32, "owl", "Meet its stare", "q:owls=2", "", "Between its feet, a hollow. In the hollow, something warm.", 1, 330)
-            .Spot("redcup", -34, -10, "sake", "Take the second cup", "q:fx_crimson", "give:redcup", "It has been filled every red moon for three hundred years. It has never been empty in the morning.")
-            .Exit("emerald", -78, 16, 270, "Emeraldspirit Forest", "done:lamp", "The forest road is shut. Lady Tamayori keeps the key, and she likes to be asked.").Exit("blossomwind", 0, -74, 180, "Blossomwind Village", "done:lamp", "The pilgrim road is shut. Lady Tamayori keeps the key, and she likes to be asked.").Exit("scarlet", 74, -22, 90, "Scarlet Blade Province", "g_kitsune", "A door stands in the road with no wall around it. It is locked. It is also, somehow, smirking.").Exit("citadel", -13, 54, 330, "The Eclipse Citadel", "g_demon,g_celestial", "The arch is only an arch. Two seals still hold what is behind it.")
+            .Stele("flame", -14, -18, 160).Stele("severance", 15, 28, 210).Spot("voice", -4.5f, 38, "stele", "Lay your hand on the shrine stone", "q:m00=2", "", "Twelve voices, all at once, each of them asking a different question. Then one of them asks for you.", .8f, 170)
+            .Spot("owl1", -10, -9.5f, "", "Lift the spirit lantern", "q:s02=0", "", "It is cold, and it weighs nothing, and it leans towards the stair.").Spot("owl2", 4.5f, 24, "", "Lift the spirit lantern", "q:s02=1", "", "This one leans west, over the water. Someone small is humming.")
+            .Spot("redcup", -34, -10, "sake", "Look under the willow", "q:s02=2", "", "Two cups, set out for tea. One has been filled every month for a very long time. The other has been emptied.")
+            .Exit("emerald", -78, 16, 270, "Emeraldspirit Forest", "yuki_met", "Yuki asked you to speak with her before you take a road.").Exit("blossomwind", 0, -74, 180, "Blossomwind Village", "yuki_met", "Yuki asked you to speak with her before you take a road.").Exit("scarlet", 74, -22, 90, "Scarlet Blade Province", "yuki_met", "Yuki asked you to speak with her before you take a road.").Exit("citadel", -13, 54, 330, "The Eclipse Citadel", "act3", "The arch is only an arch. Something on the other side is waiting for you to know enough.")
             .With(r => { r.music = "moonveil"; r.ambience = "forest"; r.ambience2 = "water"; r.lv = 1; r.people = "kitsune"; r.tip = "Owl statues always face something worth finding."; });
     }
 }

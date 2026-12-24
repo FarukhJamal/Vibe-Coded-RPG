@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 namespace EB
@@ -54,6 +55,9 @@ namespace EB
         {
             Burst(p, Color.Lerp(c, Color.white, .4f), heavy ? 16 : 9, heavy ? 9 : 6.5f, heavy ? .13f : .1f, Star, .32f, dir, .9f); Burst(p, Color.Lerp(c, new Color(1, .75f, .45f), .4f), heavy ? 12 : 6, 5, .07f, Dot, .5f, dir, 1, 1.5f); var (t, m) = Spawn(Billboard(), Star, Color.white * 3, true, 0); t.position = p; t.gameObject.AddComponent<FaceCamera>().spin = UnityEngine.Random.Range(0, 90); float s = crit ? 1.5f : heavy ? 1.15f : .75f; Life(t, m, .13f, k => { t.localScale = Vector3.one * s * (1.1f - k * .8f); var q = Color.Lerp(Color.white, c, k) * 3; q.a = 1 - k; m.SetColor("_Tint", q); }); if (crit) Ring(p - Vector3.up * .8f, c, 1.8f, .3f);
         }
+        static Mesh cone; /// a root that breaks the ground, stands a moment, and sinks
+        public static void Thorn(Vector3 p, Color c, float h) { if (!I) return; if (!cone) { const int n = 7; var v = new List<Vector3>(); var t = new List<int>(); for (int k = 0; k < n; k++) { float a = k * 6.283f / n, b = (k + 1) * 6.283f / n; int o = v.Count; v.Add(new(Mathf.Cos(a) * .28f, 0, Mathf.Sin(a) * .28f)); v.Add(new(.22f, 1, .1f)); v.Add(new(Mathf.Cos(b) * .28f, 0, Mathf.Sin(b) * .28f)); t.AddRange(new[] { o, o + 1, o + 2 }); } cone = new Mesh { name = "thorn", vertices = v.ToArray(), triangles = t.ToArray(), colors = Enumerable.Repeat(Color.white, v.Count).ToArray() }; cone.RecalculateNormals(); } for (int q = 0; q < 2; q++) I.StartCoroutine(I.Root(p + Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0) * Vector3.forward * .4f * q, c, h * UnityEngine.Random.Range(.8f, 1.25f))); Dust(p, 3, .6f); }
+        System.Collections.IEnumerator Root(Vector3 p, Color c, float h) { var g = new GameObject("root"); g.transform.SetParent(transform); g.transform.rotation = Quaternion.Euler(UnityEngine.Random.Range(-16, 16), UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(-16, 16)); g.AddComponent<MeshFilter>().sharedMesh = cone; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = Catalog.Mat("stone"); var b = new MaterialPropertyBlock(); b.SetColor("_Tint", c); r.SetPropertyBlock(b); for (float t = 0; t < 1.1f; t += Time.deltaTime) { float k = t < .1f ? t / .1f : t > .75f ? 1 - (t - .75f) / .35f : 1; g.transform.position = p + Vector3.down * (1 - k) * h; g.transform.localScale = new Vector3(1, h, 1); yield return null; } Destroy(g); }
         public static void Dust(Vector3 p, int n = 5, float s = .5f) => Burst(p, new Color(.75f, .72f, .62f, .4f), n, 1.4f, s, Smoke, .6f, Vector3.up * .3f, 1, .3f, false, .2f);
         public static void Clear() { if (!I) return; I.StopAllCoroutines(); foreach (Transform t in I.transform) if (!t.GetComponent<ParticleSystem>()) Destroy(t.gameObject); }
     }
