@@ -71,7 +71,7 @@ namespace EB
         
         .Exit("moonveil", 78, 15, 90, "Moonveil Sanctuary").Exit("hollowroot", -78, -21, 270, "Hollowroot Caverns").Exit("blossomwind", 30, -78, 180, "Blossomwind Village").Npc("sylvara", -8f, 7f, 90, "npc_calm", "", () => Champion.Look("sylvara_a"), "!ally:sylvara|q:m01").Arena("g_warden", -2, -54, 0, 14.5f, 5, "npc_calm", "q:m01=3")
         .Spot("stone1", -46, 41, "stele", "Lay a hand on the stone", "q:m01=1", "", "Not a grave. Warm, and humming downwards. There is a channel under it, and the channel was built.").Spot("stone2", 33, -45, "stele", "Lay a hand on the stone", "q:m01=1", "", "Three marks at the base: a leaf, a tail, and a brand. They were cut on the same day.").Spot("stone3", -28, -26, "stele", "Lay a hand on the stone", "q:m01=1", "", "This one has been broken open, recently, with a tool. Grey dust. It tastes of coins.")
-        .Spot("leek", 6, -30, "fern", "Pull a river leek", "q:s04=2", "", "It comes up with a noise like an opinion.").Stele("conduit", 8, 18, 200).Stele("dam", 50, 62, 200)
+        .Spot("leek", 6, -30, "fern", "Pull a river leek", "q:s04=1", "", "It comes up with a noise like an opinion.").Stele("conduit", 8, 18, 200).Stele("dam", 50, 62, 200)
         .With(r => { r.music = "emerald"; r.ambience = "forest"; r.ambience2 = "water"; r.lv = 3; r.people = "elf"; r.tip = "The deer drink from the west bank now. Follow the deer."; }));
 
         // ------------------------------------------------------------------------------------------------------------------

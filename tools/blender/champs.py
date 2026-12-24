@@ -462,6 +462,7 @@ def allparts(b):
         if o and b not in o: continue
         for sl, f in d.items(): P[f'out_{k}_{sl}'] = f
     for k in ('beast', 'golem', 'f_molten', 'f_titan', 'f_runes', 'f_blood'): P['out_' + k] = OUT[k]
+    if b == 'brute': import bosses; P['out_rootbound'] = bosses.o_warden; P['out_behemoth'] = bosses.o_behemoth
     P['out_pack'] = x_pack; return P
 if __name__ == '__main__':
     import time
