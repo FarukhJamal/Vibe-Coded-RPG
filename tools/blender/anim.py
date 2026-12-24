@@ -206,6 +206,7 @@ clip('npc_sit',4,fn=lambda p:dict(H=(0,-.05,-.52),HR=(-4,0,0),C=(6+1.2*sn(2*p),0
 clip('npc_kneel',4,fn=lambda p:dict(H=(0,-.1,-.76),HR=(2,0,0),C=(8+1.2*sn(2*p),0,0),RF=(-.12,-.28,-.05),RT=(0,82,0),LF=(.12,-.28,-.05),LT=(0,82,0),RH=(-.05,.4,-.28),LH=(.06,.4,-.28),RB=(.1,-.3,1),LB=(-.1,-.3,1),RE=(.05,.6,.8),LE=(-.05,.6,.8),L=(18,0,0)),loop=True)
 clip('npc_hammer',1.3,[(0,None),(.45,dict(C=(-8,-24,0),RH=(-.6,.1,.5),RB=(-.1,-.3,1),RE=(0,.8,.4))),(.62,dict(C=(20,6,0),HR=(10,0,0),RH=(-.12,.78,-.45),RB=(.05,1,-.15),RE=(0,-.1,-1),H=(0,.02,-.08))),(.72,dict(RH=(-.14,.74,-.38),RB=(.05,1,.05))),(1.3,END_)],base=mix(FTL,dict(HR=(8,-10,0),C=(14,0,0),RH=(-.25,.7,-.35),RB=(0,.9,.3),RE=(0,.2,-1),LH=(.25,.7,-.6),LE=(-.2,.8,-.5),L=(20,0,0))),loop=True,hit=(.6,.64))
 clip('npc_sweep',2.2,fn=lambda p:mix(FTL,dict(HR=(8,10*sn(p),0),C=(14,16*sn(p),0),RH=(-.2,.42,-.38),RB=(.35*sn(p),.55,-1),RE=(0,.8,.4),LG=(1,),LO=(.3,),L=(24,10*sn(p),0))),loop=True)
+import moves; moves.install(globals())
 def bake(B,name):
     reset(); arm=armature(B); arm.animation_data_create(); s=Solver(B); bpy.context.scene.render.fps=FPS
     for pb in arm.pose.bones: pb.rotation_mode='QUATERNION'

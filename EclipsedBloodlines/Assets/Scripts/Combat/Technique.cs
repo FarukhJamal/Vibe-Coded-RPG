@@ -12,22 +12,38 @@ namespace EB
         public Func<Vector3> aim; Vector3 Aim(float range) { if (target && !target.dead) return target.Pos; return aim != null ? aim() : Pos + transform.forward * range; }
         public Blow Make(float pow, bool magic, float stag, Vector3 dir, string color, string status = "", bool heavy = false, float crit = 0, bool unblock = false) => new() { raw = Out(magic) * pow, magic = magic, stagger = stag, dir = dir, color = color, status = status, heavy = heavy, crit = crit, unblock = unblock };
         int Sweep(float range, float deg, HashSet<Combatant> done, Func<Combatant, Blow> b, float tall = 2.6f) { int n = 0; foreach (var t in Foes) { if (done.Contains(t)) continue; var d = To(t); if (Dist(t) > range || Mathf.Abs(t.Pos.y - Pos.y) > tall || (deg < 359 && d.magnitude > .5f && Vector3.Angle(transform.forward, d) > deg * .5f + Mathf.Atan2(t.radius, d.magnitude) * Mathf.Rad2Deg)) continue; done.Add(t); var r = t.Take(this, b(t)); if (r == Res.Parry) return -99; if (r is Res.Hit or Res.Block) n++; } return n; }
-        /// a weapon clip with its authored hit window; windup > 0 stretches the anticipation for readability
-        public IEnumerator Swing(string clip, float pow, float range, float deg, float stag, bool heavy, float speed = 1, float windup = 0, string status = "", bool unblock = false, bool magic = false, Action onHit = null)
+        /// Attack states. Only the first part of the wind-up and the recovery may be abandoned for a dodge or a guard.
+        public enum Beat { None, Wind, Commit, Active, Recover } [HideInInspector] public Beat beat; public bool CanCancel => beat is Beat.None or Beat.Wind or Beat.Recover; protected virtual bool Queued => false; protected virtual float Charging(float t) => 0;
+        public struct Trace3 { public Vector3 a, b, o, f; public float r, deg; public bool live; } public Trace3 view; public float reachNow;
+        static float Flat2(Vector3 p, Vector3 a, Vector3 b) { a.y = b.y = p.y = 0; var d = b - a; float k = d.sqrMagnitude < .0001f ? 0 : Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude); return (p - a - d * k).magnitude; }
+        /// A weapon clip with its authored hit window. Contact is made when the blade itself reaches a body, never beyond its length, and once per target for each blow. windup > 0 stretches the anticipation for readability.
+        public IEnumerator Swing(string clip, float pow, float range, float deg, float stag, bool heavy, float speed = 1, float windup = 0, string status = "", bool unblock = false, bool magic = false, Action onHit = null, int hits = 1, bool charge = false, float crit = 0, Action open = null, bool free = false)
         {
-            var i = body.Clip(clip); if (Has("haste")) speed *= 1.18f; float h0 = i.h0 > 0 ? i.h0 : i.len * .4f, h1 = i.h1 > h0 ? i.h1 : h0 + .12f; strikeAt = Time.time + (windup > 0 ? windup : h0 / speed); strikeR = range * 1.25f; body.Act(clip, windup > 0 ? h0 / windup : speed); var done = new HashSet<Combatant>(); bool on = false, stop = false; float last = 0; Sound.Any(heavy ? "heavy" : "swing", 3, Pos, .7f); float spr = Mathf.Clamp(Tall / 1.72f, .8f, 1.6f);
+            var i = body.Clip(clip); if (Has("haste")) speed *= 1.18f; float h0 = i.h0 > 0 ? i.h0 : i.len * .4f, h1 = i.h1 > h0 ? i.h1 : h0 + .12f; strikeAt = Time.time + (windup > 0 ? windup : h0 / speed); strikeR = range * 1.25f; body.Act(clip, windup > 0 ? h0 / windup : speed); var done = new HashSet<Combatant>(); bool on = false, stop = false, held = false; float last = 0, chg = 0, blade = 0; int seg = -1; Sound.Any(heavy ? "heavy" : "swing", 3, Pos, .7f); float spr = Mathf.Clamp(Tall / 1.72f, .8f, 1.6f); beat = Beat.Wind; Transform ta = Rig ? Rig.hilt : null, tb = Rig ? Rig.tip : null; bool all = deg >= 359 || free || !tb || stance == "fist";
             while (body.Acting && body.ActTime < i.len - .1f)
             {
-                float t = body.ActTime; if (target && t < h0) Face(To(target), windup > 0 ? 260 : 900); float mv = i.move * spr; if (mv != 0 && t < h1) { float k0 = Mathf.Clamp01((last - h0 * .35f) / (h1 - h0 * .35f)), k1 = Mathf.Clamp01((t - h0 * .35f) / (h1 - h0 * .35f)); bool close = target && Dist(target) < range * .35f; if (!close) Shift(transform.forward * mv * (k1 - k0)); } last = t;
-                if (!on && t >= h0 - .04f) { on = true; Trails(true); if (windup > 0) { body.ActSpeed(speed); if (heavy) Sound.Any("heavy", 3, Pos, .8f); } }
-                if (t >= h0 && t <= h1 + .03f && !stop) { int n = Sweep(range * spr, deg, done, q => Make(pow, magic, stag, To(q).sqrMagnitude > .01f ? To(q) : transform.forward, glow, status, heavy, 0, unblock)); if (n < 0) yield break; if (n > 0) { Clock.Stop(heavy ? .085f : .045f); if (team == 0) Cam.Shake(heavy ? .32f : .16f); onHit?.Invoke(); } }
-                if (t > h1 && !stop) { stop = true; Trails(false); if (heavy) Fx.Dust(Pos + transform.forward * range * .5f, 6); } yield return null;
+                float t = body.ActTime; if (target && t < h0) Face(To(target), windup > 0 ? 260 : 900); if (t > h0 * .55f && beat == Beat.Wind) beat = Beat.Commit;
+                if (charge && t >= h0 * .7f && !on) { float c = Charging(chg); if (c > 0 && chg < 1) { if (!held) { held = true; body.ActSpeed(.03f); } float was = chg; chg = Mathf.Min(1, chg + Time.deltaTime * c); strikeAt = Time.time + .1f; if (UnityEngine.Random.value < .5f) Fx.Burst(tb ? tb.position : Mid, Fx.C(glow), 1, .6f, .12f + chg * .1f, Fx.Star, .35f, null, 1, .3f, true, .5f); if (was < 1 && chg >= 1) { body.Flash(new Color(1.6f, 1.5f, 1.1f, .6f), 1.2f); Sound.At("crit", Pos, .5f, 1.4f); } } else if (held) { held = false; body.ActSpeed(speed * 1.15f); pow *= 1 + .6f * chg; stag *= 1 + .5f * chg; } }
+                float mv = i.move * spr; if (mv != 0 && t < h1) { float k0 = Mathf.Clamp01((last - h0 * .35f) / (h1 - h0 * .35f)), k1 = Mathf.Clamp01((t - h0 * .35f) / (h1 - h0 * .35f)); bool close = target && Dist(target) < range * .35f; if (!close) Shift(transform.forward * mv * (k1 - k0)); } last = t;
+                if (!on && t >= h0 - .04f) { on = true; beat = Beat.Active; Trails(true); if (windup > 0) { body.ActSpeed(speed); if (heavy) Sound.Any("heavy", 3, Pos, .8f); } open?.Invoke(); }
+                if (t >= h0 && t <= h1 + .05f && !stop)
+                {
+                    int s = hits < 2 ? 0 : Mathf.Min(hits - 1, (int)((t - h0) / (h1 - h0) * hits)); if (s != seg) { seg = s; done.Clear(); } if (tb) { var q = tb.position - Pos; q.y = 0; blade = Mathf.Max(blade, q.magnitude - radius + .4f); } float reach = all ? range * spr : Mathf.Min(range * spr, Mathf.Max(blade, .8f)); reachNow = reach; bool late = t >= h1 - .02f || hits > 1 || all;
+                    view = new Trace3 { a = ta ? ta.position : Mid, b = tb ? tb.position : Mid, o = Pos, f = transform.forward, r = reach + radius, deg = deg, live = true }; int n = 0; foreach (var x in Foes)
+                    {
+                        if (done.Contains(x)) continue; var d = To(x); if (Dist(x) > reach || Mathf.Abs(x.Pos.y - Pos.y) > 2.6f || (deg < 359 && d.magnitude > .5f && Vector3.Angle(transform.forward, d) > deg * .5f + Mathf.Atan2(x.radius, d.magnitude) * Mathf.Rad2Deg)) continue; if (!late && Flat2(x.Pos, ta.position, tb.position) > x.radius + .25f) continue;
+                        done.Add(x); var r = x.Take(this, Make(pow, magic, stag, d.sqrMagnitude > .01f ? d : transform.forward, glow, status, heavy, crit, unblock)); if (r == Res.Parry) { beat = Beat.None; view.live = false; yield break; } if (r is Res.Hit or Res.Block) n++;
+                    }
+                    if (n > 0) { Clock.Stop(hits > 1 ? .03f : heavy ? .085f : .05f); if (team == 0) Cam.Shake(heavy ? .3f : .13f); onHit?.Invoke(); }
+                }
+                if (t > h1 + .05f && !stop) { stop = true; view.live = false; beat = Beat.Recover; Trails(false); if (heavy) Fx.Dust(Pos + transform.forward * range * .5f, 6); }
+                if (stop && (Queued && t > h1 + .08f || Eager && t > h1 + (heavy ? .30f : .2f))) break; yield return null;
             }
-            Trails(false);
+            beat = Beat.None; view.live = false; Trails(false);
         }
-        public void Run(IEnumerator e) { Interrupt(); act = StartCoroutine(Wrap(e)); } IEnumerator Wrap(IEnumerator e) { yield return e; act = null; if (body.Acting && !dead && body.Clip(body.action).len - body.ActTime > .3f) body.EndAct(.22f); Trails(false); armored = false; invul = false; ghost = 0; }
+        public void Run(IEnumerator e) { Interrupt(); act = StartCoroutine(Wrap(e)); } IEnumerator Wrap(IEnumerator e) { yield return e; act = null; beat = Beat.None; if (body.Acting && !dead && body.Clip(body.action).len - body.ActTime > .3f) body.EndAct(.22f); Trails(false); armored = false; invul = false; ghost = 0; }
         public void Cast(Ability a) => Run(Technique(a));
-        void Burst(string fx, Vector3 p, Vector3 f, float r, string c1, string c2)
+        protected void Burst(string fx, Vector3 p, Vector3 f, float r, string c1, string c2)
         {
             Color a = Fx.C(c1), b = Fx.C(c2); switch (fx)
             {
