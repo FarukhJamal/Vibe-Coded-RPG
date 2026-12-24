@@ -49,12 +49,31 @@ def ringslabs(m,r0,r1,n,z,col,seed,gap=.05,h=.16,miss=.0):
         a0=k/n*math.tau+gap/r1; a1=(k+1)/n*math.tau-gap/r1; dz=q.uniform(-.015,.02); c=np.clip(col*q.uniform(.8,1.1),0,1); P=[]
         for r,zz in ((r0+gap*.5,-h),(r0+gap*.5,-.03),(r0+gap*.5+.05,0),(r1-gap*.5-.05,0),(r1-gap*.5,-.03),(r1-gap*.5,-h)): P.append([(math.cos(a)*r,math.sin(a)*r,z+zz+dz) for a in np.linspace(a0,a1,5)])
         m.grid(A(P),'marble',c,uv=.35)
-def arena_floor():
-    """radius 13 circular court: laid slabs, a dark inlay ring and a maple crest at the heart"""
-    m=MB(304); C=hexc('a89cab'); z=.07; m.lathe([(13.2,-.35),(13.2,.0),(0,.0)],'marble',C*.42,seg=72)
-    for i,(a,b,n,k) in enumerate(((2.75,4.1,14,.95),(4.5,6.6,20,1.),(6.6,8.8,26,.93),(9.2,11.2,30,1.02),(11.2,13.1,36,.9))): ringslabs(m,a,b,n,z,C*k,i+3,miss=.0 if i<4 else .06)
-    for r in (4.3,9.0): m.lathe([(r+.17,-.02),(r+.17,.085),(r-.17,.085),(r-.17,-.02)],'marble',C*.5,seg=72)
-    m.lathe([(2.65,-.02),(2.65,.08),(0,.08)],'marble',C*.78,seg=48); m.lathe([(2.55,.08),(2.5,.11),(2.3,.11),(2.25,.08)],'marble',RUST*.7,seg=48); crest(m,2.2,.1,RUST*.95); m.lathe([(.26,.08),(.24,.13),(0,.13)],'gold',GOLD,seg=16); return m
+def arena_floor(C=hexc('a89cab'),ring=.5,ink=RUST*.95,rim=RUST*.7,mark='maple',miss=0.,seed=304):
+    """radius 13 circular court: laid slabs, dark inlay rings and the house's crest at the heart"""
+    m=MB(seed); z=.07; m.lathe([(13.2,-.35),(13.2,.0),(0,.0)],'marble',C*.42,seg=72)
+    for i,(a,b,n,k) in enumerate(((2.75,4.1,14,.95),(4.5,6.6,20,1.),(6.6,8.8,26,.93),(9.2,11.2,30,1.02),(11.2,13.1,36,.9))): ringslabs(m,a,b,n,z,C*k,i+3+seed%7,miss=miss*(.5+i*.3) if i<4 else max(.06,miss*1.8))
+    for r in (4.3,9.0): m.lathe([(r+.17,-.02),(r+.17,.085),(r-.17,.085),(r-.17,-.02)],'marble',C*ring,seg=72)
+    m.lathe([(2.65,-.02),(2.65,.08),(1.6,.08),(.7,.08),(.2,.08)],'marble',C*.78,seg=48); m.lathe([(.24,.08),(.22,.12),(.05,.13)],'gold',GOLD,seg=16); m.lathe([(2.55,.08),(2.5,.11),(2.3,.11),(2.25,.08)],'gold' if mark in('sun','moon') else 'marble',rim,seg=48)
+    def flat(P,mat='stone'): m.add([(x,y,.125) for x,y in P],[(0,0,1)]*len(P),ink,[(x*.3,y*.3) for x,y in P],[tuple(range(len(P)))],mat)
+    if mark=='maple': crest(m,2.2,.1,ink); m.lathe([(.26,.08),(.24,.13),(0,.13)],'gold',GOLD,seg=16)
+    if mark=='moon':
+        T=np.linspace(.62,math.tau-.62,30); O=[(1.7*math.cos(t),1.7*math.sin(t)) for t in T]; I=[(.62+1.32*math.cos(t),1.32*math.sin(t)) for t in np.linspace(.78,math.tau-.78,30)]
+        for i in range(29): flat([O[i],O[i+1],I[i+1],I[i]])
+        for k in range(8): a=k/8*math.tau; m.lathe([(.16,.08),(.14,.115),(0,.115)],'gold',GOLD,(math.cos(a)*3.45,math.sin(a)*3.45,0),seg=12)
+    if mark=='sun':
+        for k in range(16): a=k/16*math.tau; r=2.1 if k%2==0 else 1.5; w=.17; flat([(math.cos(a-w)*.8,math.sin(a-w)*.8),(math.cos(a)*r,math.sin(a)*r),(math.cos(a+w)*.8,math.sin(a+w)*.8)])
+        m.lathe([(.72,.08),(.7,.12),(0,.12)],'gold',GOLD,seg=32)
+    if mark=='gear':
+        for k in range(10):
+            a=k/10*math.tau; c,s=math.cos(a),math.sin(a); flat([(c*r-s*w,s*r+c*w) for r,w in ((1.4,-.3),(2.1,-.22),(2.1,.22),(1.4,.3))])
+        for k in range(24): a=k/24*math.tau; b=(k+1)/24*math.tau; flat([(math.cos(a)*.8,math.sin(a)*.8),(math.cos(a)*1.5,math.sin(a)*1.5),(math.cos(b)*1.5,math.sin(b)*1.5),(math.cos(b)*.8,math.sin(b)*.8)])
+        for k in range(30): a=k/30*math.tau; m.lathe([(.13,.08),(.1,.15),(0,.17)],'gold',GOLD*.7,(math.cos(a)*9.0,math.sin(a)*9.0,0),seg=8)
+    return m
+def arena_moon(): return arena_floor(hexc('a09cc0'),.45,hexc('4a2a96'),GOLD,'moon',seed=341)
+def arena_sun(): return arena_floor(hexc('d8d4e0'),.62,hexc('f0c860'),GOLD,'sun',seed=342)
+def arena_iron(): return arena_floor(hexc('78808e'),.45,hexc('d88a3a'),hexc('4a4e5a'),'gear',seed=343)
+def arena_ruin(): return arena_floor(hexc('8c9490'),.5,mark='none',rim=hexc('5a6460'),miss=.26,seed=344)
 def court_floor():
     """irregular flagstones for the ground outside the ring, 8 x 8 m"""
     m=MB(305);q=np.random.default_rng(12); C=hexc('9c92a2')
@@ -174,7 +193,7 @@ def _shell():
     q=np.random.default_rng(1)
     for i in range(9): m.lathe([(0,0),(.09,.0),(.11,.12),(.07,.2),(0,.2)],'lacquer',hexc(('8a2430','3a2a6a','d8a040')[i%3]),(-2.3+i*.56,-2.2,1.12),seg=8)
     m.box((0,.2,1.7),(5.2,.12,2.),'paper',PAPER*.8,bev=.01); return m
-SETS=dict(arcade=arcade,ring_gate=ring_gate,brazier=brazier,arena_floor=arena_floor,court_floor=court_floor,leaf_litter=leaf_litter,petal_litter=lambda:leaf_litter(120,3.,9,('ffb3dc','e88ac8','ffd0ea')),maple_great=maple_great,cherry_great=cherry_great,oak_great=oak_great,banner_tall=banner_tall,banner_moon=banner_moon,grandstair=grandstair,retaining=retaining,gate_roofed=gate_roofed,pavilion=pavilion,step_slab=step_slab,rope_rail=rope_rail,boulder_moss=boulder_moss,box_lantern=box_lantern,lotus=lotus,court_stubs=court_stubs,court_column=court_column,noren_shop=noren_shop)
+SETS=dict(arena_moon=arena_moon,arena_sun=arena_sun,arena_iron=arena_iron,arena_ruin=arena_ruin,arcade=arcade,ring_gate=ring_gate,brazier=brazier,arena_floor=arena_floor,court_floor=court_floor,leaf_litter=leaf_litter,petal_litter=lambda:leaf_litter(120,3.,9,('ffb3dc','e88ac8','ffd0ea')),maple_great=maple_great,cherry_great=cherry_great,oak_great=oak_great,banner_tall=banner_tall,banner_moon=banner_moon,grandstair=grandstair,retaining=retaining,gate_roofed=gate_roofed,pavilion=pavilion,step_slab=step_slab,rope_rail=rope_rail,boulder_moss=boulder_moss,box_lantern=box_lantern,lotus=lotus,court_stubs=court_stubs,court_column=court_column,noren_shop=noren_shop)
 if __name__=='__main__':
     names=sys.argv[sys.argv.index('--')+1:] or list(SETS); reset()
     for i,n in enumerate(names): m=SETS[n](); o=m.bake(dist=1.,rays=18,skip=LEAF).obj(n); export([o],'Env/'+n); print('EB',n,len(o.data.polygons)); o.location=((i%8)*18,(i//8)*22,0)

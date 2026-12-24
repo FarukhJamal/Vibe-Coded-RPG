@@ -49,6 +49,7 @@ namespace EB
                 h = Mathf.Max(h, Mathf.Lerp(h, lv + .2f, SS(edge + 10, edge + 5, e))); float bank = SS(edge + 5, edge + .4f, e); h = Mathf.Lerp(h, Mathf.Clamp(h, lv + .1f, lv + .45f), bank); float inn = SS(edge + .5f, edge * .45f, e); if (inn > carve) { carve = inn; carveTo = lv - w.depth; } c.a = Mathf.Max(c.a, SS(edge + 1.3f, edge - .2f, e)); if (inn > .05f) { c.r *= 1 - inn; c.g = Mathf.Max(c.g, inn); }
             }
             if (carve > 0) h = Mathf.Lerp(h, carveTo, carve);
+            if (region != null) foreach (var a in region.arenas) { if (!Floors.TryGetValue(a.foe, out var fl)) continue; bool laid = fl != "earth"; float e = (q - new Vector2(a.x, a.z)).magnitude, r = a.r * .93f + (laid ? 0 : (n2 - .5f) * 5 - 1.5f); float k = SS(r + 1.2f, r - 1.2f, e); if (laid) c.r = Mathf.Max(c.r, k); else c.g = Mathf.Max(c.g, k); }
             if (dirt != null) c.g = Mathf.Max(c.g, dirt(x, z)); c.g = Mathf.Max(c.g, bare * .0f); c.b = 0; if (bare > c.r) c.r = bare; return h;
         }
 
@@ -69,7 +70,10 @@ namespace EB
             for (int k = 0; k < px.Length; k++) { var c = paint[k]; float den = (1 - SS(.15f, .5f, c.r)) * (1 - SS(.2f, .55f, c.g)) * (1 - SS(.3f, .8f, c.a)) * SS(.72f, .86f, nr[k].y); px[k] = new Color(hs[k] + 64, den, c.a, 0); }
             map.SetPixels(px); map.Apply(false); Shader.SetGlobalTexture("_EBHeightMap", map); float ts = size / (n - 1) * n; Shader.SetGlobalVector("_EBWorld", new Vector4(-size / 2 - ts / n * .5f, -size / 2 - ts / n * .5f, 1 / ts, 1));
             foreach (var w in waters) WaterMesh(w);
+            if (region != null) foreach (var a in region.arenas) if (Floors.TryGetValue(a.foe, out var fl) && fl != "earth") Catalog.Spawn(fl, On(a.x, a.z, -.05f), a.yaw, a.r * .93f / 13.2f, root);
         }
+        /// what each guardian's ground is laid with; the shogun's court is laid by hand in its own region
+        static readonly Dictionary<string, string> Floors = new() { ["g_yuki"] = "earth", ["g_ren"] = "arena_moon", ["g_warden"] = "arena_ruin", ["g_shadow"] = "arena_ruin", ["g_kurogane"] = "arena_floor", ["g_commander"] = "earth", ["g_behemoth"] = "arena_iron", ["g_ancestor"] = "arena_ruin", ["g_regent"] = "arena_moon", ["g_arbiter"] = "arena_sun", ["g_sovereign"] = "arena_moon" };
         void WaterMesh(Water w)
         {
             var g = new GameObject("Water"); g.transform.SetParent(root); var m = new Mesh(); var v = new List<Vector3>(); var t = new List<int>(); var u = new List<Vector2>();
@@ -104,8 +108,10 @@ namespace EB
             int made = 0; for (int k = 0; k < count * 10 && made < count; k++) { float a = R(0, Mathf.PI * 2), r = R(from, to) * size / 2 * 1.06f, x = Mathf.Cos(a) * r, z = Mathf.Sin(a) * r; float m = Mathf.Pow(Mathf.Pow(Mathf.Abs(Mathf.Cos(a)), 2.6f) + Mathf.Pow(Mathf.Abs(Mathf.Sin(a)), 2.6f), -1 / 2.6f); x *= m; z *= m; if (Mathf.Abs(x) > size / 2 - 1 || Mathf.Abs(z) > size / 2 - 1 || (ok != null && !ok(x, z)) || !Free(x, z, gap)) continue; var c = Paint(x, z); if (c.r > .1f || c.g > .3f || c.a > .1f) continue; Catalog.Spawn(ids[rng.Next(ids.Length)], On(x, z, -.4f), R(0, 360), R(s0, s1), root); Keep(x, z, gap); made++; }
         }
         public Light Glow(Vector3 p, string hex, float range = 7, float power = 2.2f, bool flicker = true) { var g = new GameObject("Glow"); g.transform.SetParent(root); g.transform.position = p; var l = g.AddComponent<Light>(); l.type = LightType.Point; l.color = Atmosphere.Hex(hex); l.range = range; l.intensity = power; l.shadows = LightShadows.None; if (flicker) g.AddComponent<Flicker>(); lights.Add(g); return l; }
-        public void Lantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("lantern_post", x, z, yaw, 1, 0, .5f); Glow(On(x, z) + Quaternion.Euler(0, yaw, 0) * new Vector3(-.62f, 2.1f, 0), hex); }
-        public void BoxLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("box_lantern", x, z, yaw, 1, -.05f, .6f); Glow(On(x, z, 1.1f), hex, 7, 2.4f); }
+        /// lamps belong at the edge of a fighting ground, never inside it
+        void Clear(ref float x, ref float z) { if (region != null) foreach (var a in region.arenas) { var o = new Vector2(x - a.x, z - a.z); if (o.magnitude < a.r * 1.04f) { o = (o.magnitude < .1f ? Vector2.right : o.normalized) * a.r * 1.04f; x = a.x + o.x; z = a.z + o.y; } } }
+        public void Lantern(float x, float z, float yaw = 0, string hex = "ffb050") { Clear(ref x, ref z); Put("lantern_post", x, z, yaw, 1, 0, .5f); Glow(On(x, z) + Quaternion.Euler(0, yaw, 0) * new Vector3(-.62f, 2.1f, 0), hex); }
+        public void BoxLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Clear(ref x, ref z); Put("box_lantern", x, z, yaw, 1, -.05f, .6f); Glow(On(x, z, 1.1f), hex, 7, 2.4f); }
         /// walks a laid road (by order of laying) from one share of its length to another, calling back with place, heading and slope every so many metres
         public void Along(int road, float from, float to, float step, Action<Vector3, float, float> f)
         {
@@ -116,7 +122,7 @@ namespace EB
         public void Steps(int road, float from, float to, float scale = 1) => Along(road, from, to, 1.35f, (p, yaw, up) => { var g = Put("step_slab", p.x, p.z, yaw + R(-7, 7) + (R(0, 1) > .5f ? 180 : 0), scale * R(.92f, 1.08f), .05f, 0); });
         /// rope-bound rail down one side of a road, following its slope
         public void Rail(int road, float from, float to, float side) => Along(road, from, to, 3.15f, (p, yaw, up) => { var r = Quaternion.Euler(0, yaw, 0); var o = r * Vector3.right * side; var g = Put("rope_rail", p.x + o.x, p.z + o.z, 0, 1, 0, 0); g.transform.rotation = r * Quaternion.Euler(-up, 0, 0) * Quaternion.Euler(0, 90, 0); });
-        public void StoneLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Put("stone_lantern", x, z, yaw, 1, 0, .5f); Glow(On(x, z, 1.4f), hex, 5, 1.8f); }
+        public void StoneLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Clear(ref x, ref z); Put("stone_lantern", x, z, yaw, 1, 0, .5f); Glow(On(x, z, 1.4f), hex, 5, 1.8f); }
         public void Finish() { foreach (Transform t in root) if (t.childCount == 0 || t.GetComponentInChildren<MeshRenderer>()) foreach (var r in t.GetComponentsInChildren<MeshRenderer>()) { var b = r.bounds.size; r.gameObject.layer = Mathf.Max(b.x, b.y, b.z) < 2.6f ? 8 : 9; } root.gameObject.AddComponent<GrassField>(); }
     }
     public class Flicker : MonoBehaviour { Light l; float b, s; void Start() { l = GetComponent<Light>(); b = l.intensity; s = UnityEngine.Random.value * 99; } void Update() => l.intensity = b * (.82f + .28f * Mathf.PerlinNoise(s, Time.time * 2.6f)); }

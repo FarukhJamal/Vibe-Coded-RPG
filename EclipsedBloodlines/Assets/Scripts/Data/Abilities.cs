@@ -52,9 +52,9 @@ namespace EB
             A("r_vampire", "Crimson Tithe", Kind.Drain, "cast_fwd", "ff2a4a", 1.8f, 16, 16, "Draw blood from every foe before you.", a => { a.magic = true; a.range = 7; a.heal = .8f; });
             A("r_demon", "Cinder Vow", Kind.Cone, "cast_fwd", "ff6020", 2.3f, 20, 16, "Breathe the fire you were promised to.", a => { a.magic = true; a.range = 6.5f; a.status = "burn"; a.fx = "fire"; });
             A("r_celestial", "Starfall Grace", Kind.Rain, "cast_up", "fff0c0", 2f, 22, 24, "Light descends, mending you as it strikes.", a => { a.magic = true; a.count = 7; a.radius = 6; a.heal = .1f; a.fx = "pillar"; });
-            A("r_kitsune", "Foxfire Dance", Kind.Volley, "cast_fwd", "60c0ff", .75f, 18, 14, "Six ghostly flames chase whatever you chase.", a => { a.magic = true; a.count = 6; a.range = 20; a.speed = 11; a.fx = "foxfire"; });
+            A("r_kitsune", "Foxfire Dance", Kind.Volley, "cast_fwd", "60c0ff", .75f, 18, 14, "Six ghostly flames hunt your foes while a false self holds their eyes.", a => { a.magic = true; a.count = 6; a.range = 20; a.speed = 11; a.fx = "foxfire"; });
             A("r_dragonkin", "Dragon's Breath", Kind.Cone, "cast_fwd", "50e0d0", 2.6f, 24, 18, "A gout of storm-blue flame.", a => { a.magic = true; a.range = 8; a.count = 3; a.fx = "fire"; });
-            A("r_revenant", "Refuse the Grave", Kind.Buff, "buff", "90b0ff", 0, 20, 45, "For 8s you cannot fall below one breath of life.", a => { a.buff = "undying"; a.time = 8; });
+            A("r_revenant", "Refuse the Grave", Kind.Buff, "buff", "90b0ff", 0, 20, 45, "Wash away every ailment. For 8s you cannot fall below one breath of life.", a => { a.buff = "undying"; a.time = 8; });
             // ---- fusion techniques --------------------------------------------------------------------
             A("f_seraph1", "Twilight Judgement", Kind.Rain, "cast_up", "ffb0ff", 4f, 30, 16, "Light and shadow fall together.", a => { a.magic = true; a.count = 12; a.radius = 8; a.fx = "pillar"; a.color2 = "8030ff"; });
             A("f_phantom1", "Red Mist Waltz", Kind.Blink, "dual_4", "ff3060", 3f, 22, 6, "Dissolve into mist and reform mid-cut, thrice.", a => { a.count = 3; a.range = 13; a.status = "bleed"; });
