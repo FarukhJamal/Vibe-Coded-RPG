@@ -122,6 +122,12 @@ namespace EB
         public void Steps(int road, float from, float to, float scale = 1) => Along(road, from, to, 1.35f, (p, yaw, up) => { var g = Put("step_slab", p.x, p.z, yaw + R(-7, 7) + (R(0, 1) > .5f ? 180 : 0), scale * R(.92f, 1.08f), .05f, 0); });
         /// rope-bound rail down one side of a road, following its slope
         public void Rail(int road, float from, float to, float side) => Along(road, from, to, 3.15f, (p, yaw, up) => { var r = Quaternion.Euler(0, yaw, 0); var o = r * Vector3.right * side; var g = Put("rope_rail", p.x + o.x, p.z + o.z, 0, 1, 0, 0); g.transform.rotation = r * Quaternion.Euler(-up, 0, 0) * Quaternion.Euler(0, 90, 0); });
+        /// a roofed gate across a laid road
+        public void GateOn(int road, float at, float scale = 1.2f) => Along(road, at, at + .03f, 9999, (p, yaw, up) => Put("gate_roofed", p.x, p.z, yaw, scale, 0, 0));
+        /// box lanterns down a road, on alternating sides
+        public void Lamps(int road, float from, float to, float step, float side, string hex = "ffb050") { int i = 0; Along(road, from, to, step, (p, yaw, up) => { var o = Quaternion.Euler(0, yaw, 0) * Vector3.right * side * (i++ % 2 == 0 ? 1 : -1); BoxLantern(p.x + o.x, p.z + o.z, yaw, hex); }); }
+        /// the same prop on both sides of a road, facing it; braziers are lit
+        public void Pairs(string id, int road, float from, float to, float step, float side, float scale = 1, string fire = null) => Along(road, from, to, step, (p, yaw, up) => { foreach (var s in new[] { -1f, 1 }) { var o = Quaternion.Euler(0, yaw, 0) * Vector3.right * side * s; float x = p.x + o.x, z = p.z + o.z; Clear(ref x, ref z); Put(id, x, z, id.StartsWith("banner") ? yaw + 180 : yaw - 90 * s, scale, 0, .8f); if (fire != null) Glow(On(x, z, 1.9f), fire, 11, 3); } });
         public void StoneLantern(float x, float z, float yaw = 0, string hex = "ffb050") { Clear(ref x, ref z); Put("stone_lantern", x, z, yaw, 1, 0, .5f); Glow(On(x, z, 1.4f), hex, 5, 1.8f); }
         public void Finish() { foreach (Transform t in root) if (t.childCount == 0 || t.GetComponentInChildren<MeshRenderer>()) foreach (var r in t.GetComponentsInChildren<MeshRenderer>()) { var b = r.bounds.size; r.gameObject.layer = Mathf.Max(b.x, b.y, b.z) < 2.6f ? 8 : 9; } root.gameObject.AddComponent<GrassField>(); }
     }
