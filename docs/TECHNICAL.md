@@ -17,11 +17,13 @@ Unity 6000.3.12f1, URP 17.3, C#, hand-written HLSL. One scene (`Assets/Scenes/Ma
 - **Input** goes through `Inp`, which is also how the test player drives the game.
 
 ## Test tools (also work in the finished build)
-Set `EB_ARGS`, and set `EB_SAVES` to a scratch folder so real saves are never touched.
+Set `EB_ARGS`, and set `EB_SAVES` to a scratch folder so real saves are never touched. Tests are silent unless `EB_SOUND=1`.
 
-| Switch | `EB_ARGS` example | Does |
-|---|---|---|
-| `-ebcampaign` | `new elf ranger main 540 mend` | plays the story to an ending |
-| `-ebtour` | `front`, `pages`, `hits`, `rin`, `fight g_vampire human samurai 14` | screenshots; checks every menu button |
-| `-ebbench` | `5 Shots` / `film` | frame rates per region / records a reel |
-| editor `play Arena` | see `ArenaHarness.cs` | class against guardian sweeps |
+| Switch in the build | In the editor | `EB_ARGS` example | Does |
+|---|---|---|---|
+| `-ebcampaign` | `play Campaign` | `new elf ranger all 540 harmony` | plays the story to an ending |
+| `-ebtour` | `play Tour` | `front`, `pages`, `hits`, `slots`, `regions heights`, `trials g_warden human:samurai 6` | screenshots, menu checks, boss trials |
+| `-ebbench` | | `4 Shots` | frame rate in every region and with a crowd |
+| | `play Check` | | proves that every goal can be reached, and checks the story file |
+| | `play Arena` | see `ArenaHarness.cs` | fights without the story |
+| | `play Lineup` | `concept ren_a,ren_b` | portraits of champions and foes |

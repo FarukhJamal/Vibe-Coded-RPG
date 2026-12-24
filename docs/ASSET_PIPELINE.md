@@ -8,8 +8,10 @@ Run from the repository root in Git Bash. Edit the two paths at the top of `tool
 |---|---|---|
 | Textures | `bash tools/run.sh textures` | tiles, bark, leaves, faces, markings, banner, icon |
 | Buildings, nature | `bash tools/run.sh blender env_buildings.py` · `env_nature.py` | FBX + `.blend` |
-| Bodies, hair, features, clothes, weapons | `bash tools/run.sh blender outfits.py` | five skinned body types with modular parts (uses `chars.py`) |
+| Bodies, hair, features, clothes, weapons | `bash tools/run.sh blender outfits.py` | five skinned body types with modular parts (uses `chars.py`, `champs.py`, `hero.py`, `bosses.py`) |
 | Animation | `bash tools/run.sh blender anim.py` | keyframed clips per body type |
+| Weapons | `bash tools/run.sh blender arms.py` | weapon families |
+| Arenas, gates, stairs, lanterns | `bash tools/run.sh blender env_sets.py` | FBX + `.blend` |
 | Beasts, wisps | `bash tools/run.sh blender beasts.py` | wolf family, wisp |
 | Interface art | `python tools/ui/gen_ui.py` | panels, icons, crests, logo |
 | Music and effects | `python tools/audio/gen_audio.py` then `python tools/audio/finish.py` | synthesised score and SFX |

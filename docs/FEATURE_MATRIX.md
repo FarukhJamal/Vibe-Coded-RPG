@@ -1,23 +1,23 @@
 # Feature completion matrix
-**Played** = exercised by the automated player. **Seen** = checked in screenshots. **Built** = present, not separately tested.
+**Played** = done by the automated player. **Seen** = checked in screenshots. **Built** = present, not separately tested.
 
 | Area | State | Notes |
 |---|---|---|
-| 12 races with passive, racial art, lore, guardian | Played (part) | human, kitsune, dwarf, elf played through; others in fights and creation |
-| 10 classes, any race | Played | all ten fought Reika; samurai, mage, monk, ranger finished the story |
-| Character creation, 8 tabs, live preview | Seen, menus tested | five body types |
-| Changing looks in the world | Played | |
-| 10 fusions: ritual, look, art, price, quest | Played | all ten unlocked in play |
-| 10 regions, map, lamps, travel | Played | |
-| 12 guardians, rival, final boss with phases | Played | several guardians share body types |
-| Main story, 3 endings, credits | Played | |
-| 36 quests | Played | all completed in one save |
-| Dialogue with race and history reactions | Played | text only, no voices |
-| Combat: combos, dodge, guard, parry, lock-on | Played | parry and jump rarely used by the test player |
-| Inventory, equipment, forge, shops, arts | Played / seen | buying was seen, not played through |
-| Journal, map, settings, pause, death, loading | Seen, menus tested | |
-| Saves, continue, 3 slots | Played | slot deletion not tested |
-| Difficulty: Story, Balanced, Fierce | Balanced played | other two are built only |
-| Music, ambience, effects | Output measured | nobody has listened to the mix |
-| Physical keyboard and mouse | **Not tested** | code reviewed, menu hit areas tested |
-| Gamepad, key rebinding, other languages, Mac/Linux | Not included | |
+| 12 races: passive, gift, opening chapter | Played | all 12 openings reach the main story |
+| 10 orders: techniques, ranks, weapon training | Played (part) | six race and order pairs won arena fights; rank trials not all finished |
+| 10 fusions: ritual, body, great art, own quest | Played | all ten unlocked, fought with and their quests finished in one save |
+| Combat: chains, charge, plunge, posture, perfect guard, riposte | Played | plunges and jumps are rarely used by the test player |
+| 16 weapon families | Played (part) | |
+| 7 armour slots, sets, weight, forge, shops | Played / seen | buying was seen, not played through |
+| 12 guardians with one mechanic each | Played | |
+| Fallen Shogun: intro, phases, arena | Played | beating him was tested; losing and trying again was not tested on him |
+| Main story, 3 endings | Played | |
+| 39 quests | Played | 28 are possible in one save; the other 11 are the openings of other races |
+| 12 companions, orders, pair techniques | Played (part) | |
+| 12 regions, map, lamps, travel | Played | every goal, chest, lamp and person can be reached |
+| Difficulty: Story, Balanced, Fierce | Played (part) | two late guardians fought on Story and Fierce |
+| Saves, continue, 3 slots, erasing a slot | Played | |
+| Menus | Seen, pointer tested | 336 of 336 buttons |
+| Music, ambience, effects | Output measured | **nobody has listened to the mix** |
+| Physical keyboard and mouse | **Not tested** | |
+| Gamepad, key rebinding, voices, other languages, Mac or Linux | Not included | |

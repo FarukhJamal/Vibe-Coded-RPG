@@ -1,20 +1,42 @@
 # Eclipsed Bloodlines: development status
-**State: complete and playable from new game to credits, as a Windows build.** Not yet played by a person.
+**State:** playable from new game to credits as a Windows build. Branch `quality-overhaul`. **No person has played it yet; every test below was done by an automated player.**
 
-## Done
-World, story, 36 quests, 12 races, 10 classes, 10 fusions, guardians, three endings, interface, saves, sound, build, documentation.
-See `docs/FEATURE_MATRIX.md` for how each was checked and `docs/TEST_REPORT.md` for results.
+Last stable build: 24 December 2026, 0 errors, 799 MB. Its commit is the newest one on this branch that changes `EclipsedBloodlines/`.
 
-## Known limitations
-- **Physical keyboard and mouse have not been tested**, only the code behind them. This is the first thing to try.
-- Balance was tuned against a test player. Main-story runs took 15 to 23 deaths without fusions on Balanced; Story difficulty is gentler.
-- Without fusion, upgrades or oaths the final guardian is very hard.
-- Main story length is roughly 85 to 150 minutes by test-player clock, longer than that with everything.
-- Music and effects are synthesised, and nobody has judged the mix by ear.
-- Kitsune tails look faceted up close, large bodies have smooth round shoulders, and long hair can swing after travel.
-- Fused characters keep their body type; the change is in horns, wings, tails, colour and aura.
-- No gamepad, no key rebinding, English only, no voices, Windows only.
-- Tested on one computer.
+## Implemented and verified by the test player
+| Area | What is there |
+|---|---|
+| Combat | 16 weapon families with their own chains and branches, heavy and charged blows, plunges, posture, perfect guard and riposte, dodge, input buffer, lock-on |
+| Equipment | 7 armour slots, 2 weapons, accessories, sets, weight, weapon training, forging, shops |
+| Bosses | 12 guardians, including the Fallen Shogun with intro, phases and own arena; each has one special mechanic |
+| People | 12 races with a passive and a gift, 10 orders with ranks, 10 fusions, 12 companions with orders and pair techniques |
+| Story | 39 quests: 12 openings (one per race), 9 main chapters, 7 side and companion quests, 11 fusion quests; 3 endings |
+| World | 12 regions and 12 opening scenes |
 
-## Next, if work continues
-1. A person plays the first hour; fix what they trip on. 2. Gamepad and rebinding. 3. Listen to and rebalance the sound. 4. Smoother tails and shoulders.
+Details are in `docs/FEATURE_MATRIX.md`, results in `docs/TEST_REPORT.md`.
+
+## Implemented, not verified
+- Physical keyboard and mouse. Only the code behind them is tested.
+- How the music and effects sound. Nobody has listened to the mix.
+- Whether it is fun, readable and fair for a person.
+
+## Known defects and limits
+- Characters are far closer to the concept sheets than before, but **they do not match them**: hands, cloth folds and faces are simpler than the paintings.
+- Small model faults: gap at the shoulder on the largest build, Gorath's chest is smooth, Bram's shirt puffs, flicker on Aurelia's apron, a hard tip on fox tails.
+- Large fallen petals read as stars from close up. The moon is not in view from Moonveil. Ruin arches are dark.
+- The party page is sparse.
+- Hollowroot has one 46 ms frame just after it loads.
+- `docs/gameplay_reel.mp4` was recorded from the first version and has not been re-recorded.
+- The editor prints one "index was out of range" line when play starts. It comes from the editor and never appears in the built game.
+- No gamepad, no key rebinding, English only, no voices, Windows only, tested on one computer.
+
+## Planned
+1. A person plays the first hour; fix what they trip on. 2. Listen to and rebalance the sound. 3. Second pass on faces, hands and cloth.
+4. Gamepad and rebinding. 5. A fuller party page. 6. A new gameplay reel.
+
+## Resume here
+1. `git checkout quality-overhaul`, then open `EclipsedBloodlines` in Unity 6000.3.12f1.
+2. Before changing anything: `bash tools/run.sh play Check` must end with "0 problems".
+3. Set `EB_SAVES` to a scratch folder before any test, so real saves are never touched. Tests are silent unless `EB_SOUND=1`.
+4. After changing a model: run its script, then `bash tools/run.sh unity AssetPipeline.BuildAll`.
+5. Before calling it done: `Check`, a full `Campaign` run, `Builder.Windows`, then `-ebbench` in the build. Commands are in `docs/TECHNICAL.md`.

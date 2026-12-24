@@ -3,47 +3,48 @@
 Run `Build/Windows/EclipsedBloodlines.exe`. Nothing to install, no internet needed. Saves live in
 `%USERPROFILE%\AppData\LocalLow\Eclipsed Bloodlines\Eclipsed Bloodlines\Saves`.
 
-## Controls (keyboard and mouse; no gamepad support, keys cannot be rebound)
+## Controls (keyboard and mouse; no gamepad, keys cannot be rebound)
 | Action | Key | Action | Key |
 |---|---|---|---|
-| Move | WASD / arrows | Class arts | 1, 2, 3 |
-| Camera | Mouse, wheel to zoom | Racial art | 4 or Q |
-| Sprint | Shift | Fusion's greatest art | 5 or V |
-| Jump | Space | Take / leave fused form | X |
-| Light attack | Left click | Drink dew (health) | R |
-| Heavy attack | F | Drink ink (mana) | T |
-| Guard; tap just before a blow to parry | Right click | Bag, Arts, Journal, Map | I, K, J, M |
-| Dodge | Ctrl or C | Lock on | Tab or middle click |
-| Talk / use | E | Pause, back | Esc |
+| Move | WASD / arrows | Techniques | 1, 2, 3 |
+| Look, zoom | Mouse, wheel | Your people's gift | 4 or Q |
+| Run | Shift | Great art of a fused form | 5 or V |
+| Jump; strike in the air to plunge | Space | Take / leave a fused form | X |
+| Strike | Left click | Drink Moon Dew (health) | R |
+| Heavy strike, hold to charge | F | Drink Spirit Ink (focus) | T |
+| Guard, or aim; at impact, a perfect guard | Right click | Bag, Arts, Journal, Map | I, K, J, M |
+| Dodge | Ctrl or C | Order, Companions | O, P |
+| Lock on | Tab or middle click | Second weapon | G |
+| Talk, open, travel | E | Companions: focus, hold, regroup, pair technique | Z, H, B, Y |
+| Pause, back | Esc | | |
 
 ## How to fight
-- Red shapes on the ground show where a blow will land and fill up as it comes. Leave, dodge through, or parry.
-- A dodge at the last instant is a **perfect dodge**; a guard at the last instant is a **parry** and stuns.
-- Heavy blows break guards and Bragna's hearthstone stance. When Reika *waits for your strike*, do not strike.
-- Lamps heal you, refill dew, save, and carry you to any other lamp you have lit. Enemies return when you rest.
-- Stuck on a guardian? Fuse, upgrade at a forge, spend art points (K), or set Difficulty to Story (Settings).
+- Two strikes and then F opens your weapon's own branch. Every weapon family has a different one.
+- Blows wear down **posture**. When it breaks, the foe is open and takes far more harm.
+- Guard at the instant of impact for a **perfect guard**, then strike at once to riposte.
+- Red shapes on the ground show where a blow will land. Leave, dodge through, or guard.
+- Read what the screen calls out. "Break the ritual anchors" means exactly that: until they fall, the guardian takes a fifth of the harm.
+- Lamps heal you, refill dew, save, and carry you to other lamps you have lit. Enemies return when you rest.
+- Stuck? Bring companions, wear better armour, temper it at a forge, spend points (K), fuse, or set Difficulty to Story in Settings.
 
-## The road (main story)
-Moonveil Sanctuary → Blossomwind Village → Emeraldspirit Forest → back to Moonveil → Scarlet Blade Province, then its
-neighbours in the order you like → Ashen Underworld and Celestial Heights → The Eclipse Citadel. The gold journal entry always
-says what is next; M shows where. Beating a guardian earns a bloodline only after you **go back and ask them to swear**.
-How many have sworn decides which endings you are offered.
+## The road
+Your people's opening chapter, then Moonveil Sanctuary, Emeraldspirit Forest, Scarlet Blade Province, the hold at Twinbridge, Ironheart, the Crimson
+Moon Estate, the Celestial Heights, the Ashen Underworld and the Eclipse Citadel. The Journal (J) always says what is next, and M shows where.
 
-## Fusion (spoilers: how to unlock each)
-Each needs both bloodlines (your own counts), its keepsake quest, and the **Shrine of Two Bloods** behind Moonveil's main hall.
+## Fusion
+The **Shrine of Two Bloods** stands behind Moonveil's main hall. A fusion needs both bloodlines, and your own counts. Four are deeper: Eclipse Seraph,
+Astral Dragon, Dragon Oni and Infernal Forgemaster wait until the Heights and the Underworld have been heard, unless you were born to one of the two.
+Taking a form starts a short quest that only that form can finish (spoilers: who to see).
 
-| Fusion | Bloods | Ask | Find |
-|---|---|---|---|
-| Crimson Kitsune | Kitsune + Vampire | Lady Tamayori, Moonveil | Second cup above the old pond, Moonveil |
-| Dawn Ascendant | Human + Celestial | Reika, Blossomwind | The old lamp behind Dawn Hill's shrine |
-| Phantom Sylvan | Elf + Revenant | Mourn-Abbess Shiori, Hollowroot | The ossuary stone, Hollowroot |
-| Titan Ronin | Hobgoblin + Ogre | Kordo, Scarlet Blade | Blank standard by the pagoda |
-| Dragon Oni | Dragonkin + Ogre | Skarn, Ironheart | Great sling at the Skyreach bones |
-| Infernal Forgemaster | Dwarf + Demon | Torvin, Ironheart | Underside of the seal, Ashen Underworld |
-| Crimson Phantom | Goblin + Vampire | Grub | Marked cask, Crimson Estate west ward |
-| Blood Oni | Ogre + Vampire | Isolde, Crimson Estate | Giant's cup behind the rose court |
-| Astral Dragon | Dragonkin + Celestial | Mikazu, Celestial Heights | Spare star by Mikazu's porch |
-| Eclipse Seraph | Celestial + Demon | Seren, Celestial Heights | Verdict stone by the choir stair |
-
-Every fused form has a price as well as a gift; the shrine shows both before you commit. Forms are kept for good and can be
-switched on the Arts page (K). Your looks can be changed again by talking to Sister Ume in Moonveil.
+| Fusion | Bloods | Speak to |
+|---|---|---|
+| Eclipse Seraph | Celestial + Demon | Enma, Ashen Underworld |
+| Crimson Phantom | Goblin + Vampire | Corvin, Crimson Moon Estate |
+| Titan Ronin | Hobgoblin + Ogre | Tetsu, Scarlet Blade |
+| Blood Oni | Ogre + Vampire | Danzo, Blossomwind |
+| Crimson Kitsune | Kitsune + Vampire | Koto, Moonveil |
+| Dragon Oni | Dragonkin + Ogre | Omu, Emeraldspirit |
+| Phantom Sylvan | Elf + Revenant | Morrow, Hollowroot |
+| Dawn Ascendant | Human + Celestial | Fumi, Blossomwind |
+| Infernal Forgemaster | Dwarf + Demon | Dagna, Ironheart |
+| Astral Dragon | Dragonkin + Celestial | Mikazu, Celestial Heights |
