@@ -1,0 +1,161 @@
+{
+ "Ren_Body": {
+  "name": "Ren_Body",
+  "verts": 21801,
+  "faces": 34423,
+  "tris": 43812,
+  "quads": 9339,
+  "boundary_edges": 54,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 2,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 7,
+  "parts": 1,
+  "open_loops": 2,
+  "crossing_pairs": 8,
+  "crossing_faces": 15,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 1,
+  "size": [
+   0.9835,
+   0.4866,
+   1.7798
+  ],
+  "materials": [
+   "Ren_Body",
+   "Ren_Face",
+   "Ren_Hair"
+  ]
+ },
+ "Ren_Eye_L": {
+  "name": "Ren_Eye_L",
+  "verts": 611,
+  "faces": 640,
+  "tris": 1184,
+  "quads": 544,
+  "boundary_edges": 32,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 0,
+  "parts": 2,
+  "open_loops": 1,
+  "crossing_pairs": 0,
+  "crossing_faces": 0,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 96,
+  "size": [
+   0.0466,
+   0.0473,
+   0.0462
+  ],
+  "materials": [
+   "Ren_Eye",
+   "Ren_Cornea"
+  ]
+ },
+ "Ren_Eye_R": {
+  "name": "Ren_Eye_R",
+  "verts": 611,
+  "faces": 640,
+  "tris": 1184,
+  "quads": 544,
+  "boundary_edges": 32,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 0,
+  "parts": 2,
+  "open_loops": 1,
+  "crossing_pairs": 0,
+  "crossing_faces": 0,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 96,
+  "size": [
+   0.0466,
+   0.0473,
+   0.0462
+  ],
+  "materials": [
+   "Ren_Eye",
+   "Ren_Cornea"
+  ]
+ },
+ "Ren_Lash_L": {
+  "name": "Ren_Lash_L",
+  "verts": 78,
+  "faces": 77,
+  "tris": 152,
+  "quads": 75,
+  "boundary_edges": 0,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 1,
+  "parts": 1,
+  "open_loops": 0,
+  "crossing_pairs": 0,
+  "crossing_faces": 0,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 1,
+  "size": [
+   0.0351,
+   0.0198,
+   0.0074
+  ],
+  "materials": [
+   "Ren_Lash"
+  ]
+ },
+ "Ren_Lash_R": {
+  "name": "Ren_Lash_R",
+  "verts": 78,
+  "faces": 77,
+  "tris": 152,
+  "quads": 75,
+  "boundary_edges": 0,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 0,
+  "parts": 1,
+  "open_loops": 0,
+  "crossing_pairs": 0,
+  "crossing_faces": 0,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 1,
+  "size": [
+   0.0348,
+   0.0198,
+   0.0074
+  ],
+  "materials": [
+   "Ren_Lash"
+  ]
+ }
+}
