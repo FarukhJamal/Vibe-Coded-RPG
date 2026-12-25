@@ -1,0 +1,109 @@
+{
+ "before": {
+  "name": "before",
+  "verts": 12789,
+  "faces": 13597,
+  "tris": 23127,
+  "quads": 9530,
+  "boundary_edges": 2799,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 26,
+  "parts": 53,
+  "open_loops": 260,
+  "crossing_pairs": 485,
+  "crossing_faces": 570,
+  "near_dupes_1e-06": 528,
+  "near_dupes_1e-05": 528,
+  "near_dupes_0.0001": 528,
+  "to_high_mean": 0.00091,
+  "to_high_p99": 0.00465,
+  "to_high_max": 0.01005,
+  "high_missed_of_60000": 3479,
+  "high_missed_visible": 1717,
+  "from_high_mean": 0.00077,
+  "from_high_p99": 0.00459,
+  "faces_against_surface": 229,
+  "box": [
+   [
+    -0.2763,
+    -0.1377,
+    0.0
+   ],
+   [
+    0.2763,
+    0.1374,
+    1.0
+   ]
+  ],
+  "uv_layers": [
+   "UVMap"
+  ],
+  "materials": [
+   "tripo_mat_9b87c1b2"
+  ]
+ },
+ "after": {
+  "name": "after",
+  "verts": 15622,
+  "faces": 22897,
+  "tris": 31504,
+  "quads": 8556,
+  "boundary_edges": 0,
+  "edges_3plus_faces": 0,
+  "wire_edges": 0,
+  "loose_verts": 0,
+  "flipped_neighbours": 0,
+  "pinched_verts": 0,
+  "zero_area_faces": 0,
+  "duplicate_faces": 0,
+  "folded_quads": 0,
+  "parts": 1,
+  "open_loops": 0,
+  "crossing_pairs": 2,
+  "crossing_faces": 4,
+  "near_dupes_1e-06": 0,
+  "near_dupes_1e-05": 0,
+  "near_dupes_0.0001": 1,
+  "to_high_mean": 9e-05,
+  "to_high_p99": 0.00145,
+  "to_high_max": 0.00599,
+  "high_missed_of_60000": 1036,
+  "high_missed_visible": 625,
+  "from_high_mean": 0.00055,
+  "from_high_p99": 0.00246,
+  "faces_against_surface": 85,
+  "box": [
+   [
+    -0.2763,
+    -0.1364,
+    0.0001
+   ],
+   [
+    0.2763,
+    0.1363,
+    0.9999
+   ]
+  ],
+  "uv_layers": [
+   "UVMap"
+  ],
+  "materials": [
+   "tripo_mat_9b87c1b2.001",
+   "Ren_Rebuilt.001"
+  ]
+ },
+ "faces": {
+  "kept": 8394,
+  "rebuilt": 14474,
+  "split": 29,
+  "kept_points_settled": 8406,
+  "uncoloured": 69,
+  "uncoloured_visible": 30
+ }
+}
