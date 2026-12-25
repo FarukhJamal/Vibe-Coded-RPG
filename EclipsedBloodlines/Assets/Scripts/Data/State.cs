@@ -20,7 +20,7 @@ namespace EB
         public void Equip(string s, string id) { switch (s) { case "weapon": weapon = id; break; case "weapon2": weapon2 = id; break; case "head": head = id; break; case "torso": torso = id; break; case "arms": arms = id; break; case "legs": legs = id; break; case "feet": feet = id; break; case "acc1": acc1 = id; break; case "acc2": acc2 = id; break; } }
         /// where a thing goes when it is simply put on
         public string Place(Item i) => i.slot != "acc" ? i.slot : acc1 == "" || acc1 == i.id ? "acc1" : acc2 == "" || acc2 == i.id ? "acc2" : "acc1"; public string Wearing(string id) => id == "" ? "" : Slots.FirstOrDefault(s => Slot(s) == id) ?? ""; public void Swap() => (weapon, weapon2) = (weapon2, weapon);
-        public Family Arm => Item.Get(weapon)?.Fam ?? Family.Get(Family.Start(cls)); public bool Trained => Arm.Trained(cls); public int Order => 1 + Mathf.Clamp(flags.Count(f => f.StartsWith("order:")), 0, 2); public EB.Order Oath => EB.Order.Of(cls); public string Perk => Item.Get(weapon)?.perk ?? "";
+        public Family Arm => Item.Get(weapon)?.Fam ?? Family.Get(Family.Start(cls)); public int Bond => Heritage.Bond(this, Item.Get(weapon)); public string Gift => Bond == 2 ? Item.Get(weapon).people : ""; public Item Held => Item.Get(weapon); public bool Knows(Item i) => i.Fam != null && (i.Fam.Trained(cls) || Heritage.Bond(this, i) == 2); public bool Trained => Arm.Trained(cls) || Bond == 2; public int Order => 1 + Mathf.Clamp(flags.Count(f => f.StartsWith("order:")), 0, 2); public EB.Order Oath => EB.Order.Of(cls); public string Perk => Item.Get(weapon)?.perk ?? "";
         /// 0 light, 1 medium, 2 heavy, averaged over what covers the body
         public float Load => Item.Pieces.Sum(p => Item.Get(Slot(p))?.weight ?? 0) / 4f; public string Heft => Load < .6f ? "Light" : Load < 1.45f ? "Medium" : "Heavy";
         public void Kit() { weapon = $"w_{cls}0"; Give(weapon); foreach (var p in Item.Pieces) { var id = $"s_{cls}_{p[0]}"; if (Count(id) == 0) Give(id); Equip(p, id); } }
@@ -30,8 +30,8 @@ namespace EB
         public Stats Stats()
         {
             var r = Race; var c = Class; var f = Form; float g = 1 + .085f * (level - 1); var s = new Stats { hp = c.hp * g * r.hp, sta = c.sta * (1 + .012f * (level - 1)) * r.sta, mana = c.mana * (1 + .04f * (level - 1)) * r.mana, power = c.power * g * r.power, spirit = c.spirit * g * r.spirit, guard = (c.guard + level * .55f) * r.guard, speed = r.speed, crit = c.crit + r.crit };
-            foreach (var (_, i) in Worn()) { float u = 1 + .22f * Plus(i.id); s.power += i.power * u; s.spirit += i.spirit * u; s.guard += i.guard * u; s.hp += i.hp * u; s.sta += i.sta; s.mana += i.mana * u; s.crit += i.crit; s.leech += i.leech; }
-            s.hp += 6 * bloods.Count; if (race == "vampire") s.leech += .05f; if (f != null) { s.hp *= f.hp; s.power *= f.power; s.spirit *= f.spirit; s.speed *= f.speed; s.guard *= f.guard; s.crit += f.crit; s.leech += f.leech; } return s;
+            foreach (var (_, i) in Worn()) { float u = 1 + .22f * Plus(i.id), h = Heritage.Stat(Heritage.Bond(this, i)); s.power += i.power * u * h; s.spirit += i.spirit * u * h; s.guard += i.guard * u; s.hp += i.hp * u; s.sta += i.sta; s.mana += i.mana * u; s.crit += i.crit; s.leech += i.leech; }
+            s.hp += 6 * bloods.Count; if (race == "vampire") s.leech += .05f; if (Gift == "vampire") s.leech += .04f; if (f != null) { s.hp *= f.hp; s.power *= f.power; s.spirit *= f.spirit; s.speed *= f.speed; s.guard *= f.guard; s.crit += f.crit; s.leech += f.leech; } return s;
         }
         public Look Dressed(bool withForm = true)
         {

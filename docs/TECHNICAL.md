@@ -25,5 +25,6 @@ Set `EB_ARGS`, and set `EB_SAVES` to a scratch folder so real saves are never to
 | `-ebtour` | `play Tour` | `front`, `pages`, `hits`, `slots`, `regions heights`, `trials g_warden human:samurai 6` | screenshots, menu checks, boss trials |
 | `-ebbench` | | `4 Shots` | frame rate in every region and with a crowd |
 | | `play Check` | | proves that every goal can be reached, and checks the story file |
+| | `play Heritage` | | race weapons: list, bonds, saves, and measured hits in own and strange hands |
 | | `play Arena` | see `ArenaHarness.cs` | fights without the story |
 | | `play Lineup` | `concept ren_a,ren_b` | portraits of champions and foes |

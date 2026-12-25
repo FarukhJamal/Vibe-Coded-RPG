@@ -110,7 +110,7 @@ namespace EB
             foreach (var t in Foes) if (new Vector2(t.Pos.x - p.x, t.Pos.z - p.z).magnitude < r + t.radius * .7f && Mathf.Abs(t.Pos.y - p.y) < 3) t.Take(this, Make(a.pow * 2.4f / Mathf.Sqrt(a.count * 2), a.magic, a.stagger * .5f, t.Pos - p, a.color, a.status));
         }
         public void Shoot(Ability a, Vector3 dir, float share, int k = 0) => Projectile.Fire(this, a, dir, share, k);
-        public Vector3 Muzzle => Rig && Rig.weapon2 && Rig.look.weapon == "bow" ? Rig.weapon2.position + transform.forward * .3f : Pos + Vector3.up * Tall * .66f + transform.forward * (radius + .35f);
+        public Vector3 Muzzle => Rig && Rig.weapon2 && Heritage.Kind(Rig.look.weapon) == "bow" ? Rig.weapon2.position + transform.forward * .3f : Pos + Vector3.up * Tall * .66f + transform.forward * (radius + .35f);
     }
     public class Grow : MonoBehaviour { public void Go(float s, float t) => StartCoroutine(G(s, t)); IEnumerator G(float s, float t) { for (float k = 0; k < 1; k += Time.deltaTime / t) { transform.localScale = Vector3.one * s * Mathf.Min(1, k * 9) * Mathf.Min(1, (1 - k) * 5); yield return null; } Destroy(gameObject); } }
     public class Projectile : MonoBehaviour

@@ -5,7 +5,7 @@ namespace EB
     /// Everything that can sit in a bag. Equipment changes both numbers and what the character visibly wears.
     public class Item
     {
-        public string id, name, desc, slot = "misc", cls = "", icon = "◆", fam = "", set = "", setName = "", outfit = "", alt = "", perk = "", perkText = ""; public int price, tier, weight; public float power, spirit, guard, hp, sta, mana, crit, leech; public System.Action<Look> style; public string rarity = "d8d4e8";
+        public string id, name, desc, slot = "misc", cls = "", icon = "◆", fam = "", set = "", setName = "", outfit = "", alt = "", perk = "", perkText = "", people = "", art = ""; public float pace = 1, reach = 1, impact = 1; public int price, tier, weight; public float power, spirit, guard, hp, sta, mana, crit, leech; public System.Action<Look> style; public string rarity = "d8d4e8";
         public static readonly Dictionary<string, Item> All = new(); public static Item Get(string id) => id != null && All.TryGetValue(id, out var i) ? i : null;
         static void A(Item i) => All[i.id] = i; public bool Equip => slot is "weapon" or "torso" or "arms" or "legs" or "feet" or "head" or "acc"; public bool Body => slot is "torso" or "arms" or "legs" or "feet"; public Family Fam => fam == "" ? null : Family.Get(fam); public string Rank => new[] { "Common", "Fine", "Relic", "Mythic" }[tier]; public string Heft => new[] { "Light", "Medium", "Heavy" }[weight]; public static readonly string[] Pieces = { "torso", "arms", "legs", "feet" };
         /// a set name stands for its four pieces, in shops, chests and rewards
@@ -47,6 +47,11 @@ namespace EB
             V("x_sickle0", "sickles", 0, "Reed Sickles", "Good for reeds. Good for ropes."); V("x_sickle1", "sickles", 1, "Twin Crescents", "The moon had a spare.", perk: "bleed", perkText: "Heavy attacks cause bleeding.");
             V("x_scythe1", "scythe", 2, "Matron's Hook", "Velvet grip. Nothing else about it is soft.", perk: "leech", perkText: "Ripostes and executions restore 8% health."); V("x_gauntlet1", "gauntlets", 1, "Tide-Worn Cestus", "The sea gave them back.", perk: "break", perkText: "Attacks deal 15% more posture damage.");
             V("x_oath", "katana", 3, "Oathkeeper", "Kaito carried it into the last war and could not put it down. He has put it down.", perk: "oath", perkText: "Perfect guards restore 6% health and hold your next strike's edge: +25% riposte damage.");
+            // ---- the twelve peoples' own weapons, two each: see Heritage
+            foreach (var h in Heritage.Forge)
+            {
+                string mo = $"h_{h.people}_{h.kind}"; var i = V(mo, h.fam, h.t, h.n, h.d, mo); i.people = h.people; i.art = mo; i.pace = h.pace; i.reach = h.reach; i.impact = h.impact; i.power *= h.power; i.price = h.t == 1 ? 250 : 520; string of = i.Fam.off == "" ? "" : i.Fam.off == "shield" ? $"h_{h.people}_shield" : mo, gl = Heritage.Glow(h.people); i.style = l => { l.weapon = mo; l.offhand = of; l.glow = gl; };
+            }
             // ---- armour: sets of four pieces, each piece worn and seen on its own
             void G(string id, string n, string d, int t, int weight, string outfit, string alt, float g, float hp, string dye, string metal, string pieces, float spirit = 0, float mana = 0, float sta = 0, string gold = "")
             {

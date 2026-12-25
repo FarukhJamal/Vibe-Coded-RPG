@@ -56,29 +56,32 @@ namespace EB
         // ---- weapons ----------------------------------------------------------------------
         Vector3 L(float x, float y, float z) => new(sk.flip ? -x : x, y, z);
         const float DX = .6691f, DZ = -.7431f;
-        void Weapons() { weapon = weapon2 = tip = tip2 = null; string w = look.weapon; if (w is "bow" or "tome") weapon2 = Attach(w, "L"); else if (!string.IsNullOrEmpty(w)) weapon = Attach(w, "R"); if (look.offhand != "") weapon2 = Attach(look.offhand, "L"); Marks(weapon, w, out hilt, out tip); Marks(weapon2, look.offhand == "" ? w : look.offhand, out hilt2, out tip2); }
-        void Marks(Transform w, string n, out Transform a, out Transform b) { a = b = null; if (!w) return; float l = n switch { "katana" or "kissaki" => 1.12f, "odachi" => 1.5f, "greatsword" => 1.3f, "dagger" => .39f, "sickle" => .42f, "greataxe" => .9f, "maul" => .74f, "sword" => .94f, "staff" or "druidstaff" => 1.1f, "scythe" => 1.0f, "rapier" => 1.02f, "spear" => 1.36f, "glaive" => 1.42f, "club" => .92f, "hammer" => .48f, "fists" => .16f, "fan" or "tome" => .33f, _ => .5f }; a = new GameObject("hilt").transform; a.SetParent(w, false); a.localPosition = new(0, 0, n == "fists" ? 0 : l * .28f); b = new GameObject("tip").transform; b.SetParent(w, false); b.localPosition = new(0, n == "scythe" ? -.5f : 0, l); }
+        void Weapons() { weapon = weapon2 = tip = tip2 = null; string w = look.weapon; if (Heritage.Kind(w ?? "") is "bow" or "tome") weapon2 = Attach(w, "L"); else if (!string.IsNullOrEmpty(w)) weapon = Attach(w, "R"); if (look.offhand != "") weapon2 = Attach(look.offhand, "L"); Marks(weapon, w, out hilt, out tip); Marks(weapon2, look.offhand == "" ? w : look.offhand, out hilt2, out tip2); }
+        void Marks(Transform w, string n, out Transform a, out Transform b) { a = b = null; if (!w) return; bool own = n.StartsWith("h_"); n = Heritage.Kind(n); float l = n switch { "katana" or "kissaki" => 1.12f, "odachi" => 1.5f, "greatsword" => 1.3f, "dagger" => .39f, "sickle" => .42f, "greataxe" => .9f, "maul" => .74f, "sword" => .94f, "staff" or "druidstaff" => 1.1f, "scythe" => 1.0f, "rapier" => 1.02f, "spear" => 1.36f, "glaive" => 1.42f, "club" => .92f, "hammer" => .48f, "fists" => .16f, "fan" or "tome" => .33f, _ => .5f }; if (own && n is not ("scythe" or "fists" or "bow" or "shield")) { var mf = w.GetComponentInChildren<MeshFilter>(); var bo = mf.sharedMesh.bounds; l = 0; for (int i = 0; i < 8; i++) l = Mathf.Max(l, w.InverseTransformPoint(mf.transform.TransformPoint(bo.center + Vector3.Scale(bo.extents, new Vector3(i % 2 * 2 - 1, i / 2 % 2 * 2 - 1, i / 4 * 2 - 1)))).z); l *= .97f; } a = new GameObject("hilt").transform; a.SetParent(w, false); a.localPosition = new(0, 0, n == "fists" ? 0 : l * .28f); b = new GameObject("tip").transform; b.SetParent(w, false); b.localPosition = new(0, n == "scythe" ? -.5f : 0, l); }
         Transform Attach(string n, string sd)
         {
-            var src = Catalog.Prefab("weapons").GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(m => m.name == "w_" + n); if (!src) { Debug.LogError("[EB] no weapon " + n); return null; }
-            var hold = new GameObject("weapon_" + n).transform; hold.SetParent(B["hand." + sd], false); var g = new GameObject(n); g.transform.SetParent(hold, false); g.transform.localRotation = src.transform.localRotation; g.transform.localScale = src.transform.lossyScale; g.AddComponent<MeshFilter>().sharedMesh = src.sharedMesh; g.AddComponent<MeshRenderer>().sharedMaterial = mat; g.layer = 9; Grip(hold, n, sd); return hold;
+            string pe = Heritage.People(n); var src = Catalog.Prefab(pe != "" ? "heritage" : "weapons").GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(m => m.name == (pe != "" ? n : "w_" + n)); if (!src) { Debug.LogError("[EB] no weapon " + n); return null; }
+            var hold = new GameObject("weapon_" + n).transform; hold.SetParent(B["hand." + sd], false); var g = new GameObject(n); g.transform.SetParent(hold, false); g.transform.localRotation = src.transform.localRotation; g.transform.localScale = src.transform.lossyScale; g.AddComponent<MeshFilter>().sharedMesh = src.sharedMesh; g.AddComponent<MeshRenderer>().sharedMaterial = pe == "" ? mat : Dyed(pe); g.layer = 9; Grip(hold, n, sd); return hold;
         }
+        /// people's weapons are painted from their own palette, not from the carrier's clothes
+        Material dyed; Material Dyed(string pe) { if (!dyed) dyed = new Material(Catalog.Mat("toon")); dyed.SetTexture("_Pal", Heritage.Palette(pe)); return dyed; }
         void Grip(Transform h, string n, string sd)
         {
+            n = Heritage.Kind(n);
             float sg = sd == "L" ? 1 : -1, q = look.build switch { "fem" => .87f, "brute" => 1.44f, "stout" => 1.21f, "small" => .85f, _ => 1 }; var bone = B["hand." + sd]; Vector3 d = bone.TransformDirection(L(sg * DX, 0, DZ)), f = bone.TransformDirection(L(0, -1, 0)); var m = Vector3.Cross(d, f).normalized; var cen = bone.root == bone ? Vector3.zero : Vector3.zero; if (Vector3.Dot(m, bone.TransformDirection(L(-sg, 0, 0))) < 0) m = -m;
             float s = transform.lossyScale.y; h.position = bone.position + (d * .074f + m * .024f) * q * s; h.localScale = Vector3.one * Mathf.Lerp(1, q, .6f);
-            h.rotation = n switch { "bow" => Quaternion.LookRotation(d, f), "shield" => Quaternion.LookRotation(Vector3.Cross(m, f), -f), "fists" => Quaternion.LookRotation(d, -m), "tome" => Quaternion.LookRotation(d, f), _ => Quaternion.LookRotation(f, -d) };
+            h.rotation = n switch { "bow" => Quaternion.LookRotation(d, f), "shield" => Quaternion.LookRotation(Vector3.Cross(f, m), -f), "fists" => Quaternion.LookRotation(d, -m), "tome" => Quaternion.LookRotation(d, f), _ => Quaternion.LookRotation(f, -d) };
             if (n == "fists") h.position = bone.position + d * .03f * q * s; if (n == "shield") h.position = bone.position - m * .05f * q * s - d * .04f * q * s;
         }
         /// Carry the weapon on hip or back outside combat.
         public void Sheathe(bool on)
         {
-            if (sheathed == on) return; sheathed = on; void Do(Transform w, string n, string sd, bool second)
+            if (sheathed == on) return; sheathed = on; if (anim) anim.Sample(); /* a body that has never been posed still lies in its bind pose: pose it before hanging things on it */ void Do(Transform w, string n, string sd, bool second)
             {
-                if (!w || n is "fists") return; if (!on) { w.SetParent(B["hand." + sd], true); var hb = B["hand." + sd]; var keep = hb.localRotation; Grip(w, n, sd); return; }
+                n = Heritage.Kind(n ?? ""); if (!w || n is "fists") return; if (!on) { w.SetParent(B["hand." + sd], true); var hb = B["hand." + sd]; var keep = hb.localRotation; Grip(w, n, sd); return; }
                 float s = transform.lossyScale.y, wd = look.build switch { "brute" => 1.75f, "stout" => 1.35f, "small" => .75f, "fem" => .85f, _ => 1 }; bool hip = n is "katana" or "sword" or "rapier" or "dagger"; var b = B[hip ? "hips" : "chest"]; w.SetParent(b, true); var tr = transform; float sx = second ? 1 : (n == "dagger" ? -1 : -1); if (n is "katana" or "sword" or "rapier") sx = -1;
                 if (hip) { w.position = b.position + (tr.right * sx * .2f * wd + tr.up * .05f + tr.forward * .1f * wd) * s; w.rotation = Quaternion.LookRotation(-tr.forward - tr.up * .55f + tr.right * sx * .12f, tr.up); }
-                else if (n == "shield") { w.position = b.position + (-tr.forward * .24f * wd + tr.up * .02f) * s; w.rotation = Quaternion.LookRotation(-tr.up, tr.forward); }
+                else if (n == "shield") { w.position = b.position + (-tr.forward * .24f * wd + tr.up * .02f) * s; w.rotation = Quaternion.LookRotation(-tr.right, tr.up); }
                 else { bool up = n is "bow"; w.position = b.position + (-tr.forward * .23f * wd + tr.up * (up ? .05f : -.1f)) * s; var dir = (tr.up + tr.right * .55f).normalized; w.rotation = up ? Quaternion.LookRotation(-tr.forward, dir) : Quaternion.LookRotation(dir, tr.forward); }
             }
             Do(weapon, look.weapon, "R", false); Do(weapon2, look.offhand == "" ? look.weapon : look.offhand, "L", true);
@@ -109,6 +112,6 @@ namespace EB
             if (look.wings != "") { wingT += dt * wingSpeed; foreach (var sd in new[] { "L", "R" }) { float sg = sd == "L" ? 1 : -1; if (!sk.flip) sg = -sg; float a = Mathf.Sin(wingT * 2.2f) * 9 * wingAmp, b2 = Mathf.Sin(wingT * 2.2f - .8f) * 12 * wingAmp; var w1 = B["wing1." + sd]; var w2 = B["wing2." + sd]; w1.localRotation = Quaternion.identity; w2.localRotation = Quaternion.identity; w1.rotation = Quaternion.AngleAxis(sg * a, transform.forward) * Quaternion.AngleAxis(sg * (12 - a * .6f), up) * w1.rotation; w2.rotation = Quaternion.AngleAxis(sg * b2, transform.forward) * w2.rotation; } }
             blink -= Time.deltaTime; bool shut = blink < .11f || blinkHold > 0; if (blink < 0) blink = Random.Range(1.6f, 5.5f); blinkHold -= Time.deltaTime; mat.SetVector("_FaceCell", new Vector4(look.face, shut ? 1 : 0, look.slit ? 1 : 0, look.eyeGlow)); mat.SetVector("_FaceDir", hd.TransformDirection(L(0, -1, 0)));
         }
-        void OnDestroy() { if (mesh) Destroy(mesh); if (mat) Destroy(mat); if (pal) Destroy(pal); }
+        void OnDestroy() { if (mesh) Destroy(mesh); if (mat) Destroy(mat); if (pal) Destroy(pal); if (dyed) Destroy(dyed); }
     }
 }

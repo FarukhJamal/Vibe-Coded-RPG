@@ -11,6 +11,7 @@ Run from the repository root in Git Bash. Edit the two paths at the top of `tool
 | Bodies, hair, features, clothes, weapons | `bash tools/run.sh blender outfits.py` | five skinned body types with modular parts (uses `chars.py`, `champs.py`, `hero.py`, `bosses.py`) |
 | Animation | `bash tools/run.sh blender anim.py` | keyframed clips per body type |
 | Weapons | `bash tools/run.sh blender arms.py` | weapon families |
+| Weapons of the twelve peoples | `bash tools/run.sh blender arms_heritage.py` (`icons` for the pictures only) | `heritage.fbx`, 24 painted icons, review renders |
 | Arenas, gates, stairs, lanterns | `bash tools/run.sh blender env_sets.py` | FBX + `.blend` |
 | Beasts, wisps | `bash tools/run.sh blender beasts.py` | wolf family, wisp |
 | Interface art | `python tools/ui/gen_ui.py` | panels, icons, crests, logo |

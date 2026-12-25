@@ -27,6 +27,8 @@ Run `Build/Windows/EclipsedBloodlines.exe`. Nothing to install, no internet need
 - Lamps heal you, refill dew, save, and carry you to other lamps you have lit. Enemies return when you rest.
 - Stuck? Bring companions, wear better armour, temper it at a forge, spend points (K), fuse, or set Difficulty to Story in Settings.
 
+- Every people makes two weapons for its own hands. In your own blood they are strongest and their gift wakes up. See the Arms page (I, then E) and [WEAPONS.md](WEAPONS.md).
+
 ## The road
 Your people's opening chapter, then Moonveil Sanctuary, Emeraldspirit Forest, Scarlet Blade Province, the hold at Twinbridge, Ironheart, the Crimson
 Moon Estate, the Celestial Heights, the Ashen Underworld and the Eclipse Citadel. The Journal (J) always says what is next, and M shows where.

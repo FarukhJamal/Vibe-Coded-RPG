@@ -8,6 +8,7 @@
 | 10 fusions: ritual, body, great art, own quest | Played | all ten unlocked, fought with and their quests finished in one save |
 | Combat: chains, charge, plunge, posture, perfect guard, riposte | Played | plunges and jumps are rarely used by the test player |
 | 16 weapon families | Played (part) | |
+| 24 weapons linked to races, 12 gifts | Tested | light hits of all 24 measured in own and strange hands; burn gift tested; see WEAPONS.md |
 | 7 armour slots, sets, weight, forge, shops | Played / seen | buying was seen, not played through |
 | 12 guardians with one mechanic each | Played | |
 | Fallen Shogun: intro, phases, arena | Played | beating him was tested; losing and trying again was not tested on him |
