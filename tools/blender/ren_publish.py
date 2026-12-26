@@ -7,6 +7,7 @@ for i in list(bpy.data.images):
 bpy.data.orphans_purge(do_recursive=True)
 for i in bpy.data.images:
     if i.source=='FILE': i.filepath='//'+os.path.basename(i.filepath.replace('\\','/'))
+for o in bpy.data.objects: o.hide_render=o.hide_viewport=False; o.hide_set(False)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=D+'Ren_Final.blend',relative_remap=False)
 bpy.ops.object.select_all(action='DESELECT')
