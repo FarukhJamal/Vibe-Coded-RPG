@@ -1,6 +1,6 @@
 # Ren: phases 2 and 3
 
-Finished files: `Work/Ren/final/` (not in git): `Ren_Final.fbx`, `Ren_Final.blend`, 17 texture sheets. The files in `Incoming/Ren` are unchanged (checksums compared).
+Finished files: `BlenderSource/Ren/`: `Ren_Final.fbx`, `Ren_Final.blend`, 17 texture sheets. The files in `Incoming/Ren` are unchanged (checksums compared).
 
 ## Phase 2: visual fidelity
 - The retopologised hair, ears and neck were damaged beyond local repair, so they were taken again from the high-poly model and simplified. No missing lock was found when comparing the two by eye from ten angles.
