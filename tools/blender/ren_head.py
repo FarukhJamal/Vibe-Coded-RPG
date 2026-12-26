@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ren_view as V, ren_face as Fc, ren_audit as A
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ren_view as V, ren_face as Fc, ren_audit as A, ren_locks
 T0 = time.time(); log = lambda *a: print('EB %4.0fs' % (time.time() - T0), *a, flush=True); W = V.W; H, HP, HF, O = Fc.H, Fc.HP, Fc.HF, Fc.O; HAIR = int(os.environ.get('HAIR', 24000))
 face = Fc.bm; face.verts.index_update(); FT = BVHTree.FromBMesh(face)
 # ---- which part of the high surface the face replaces: seen from inside the head and close to the face
@@ -43,6 +43,7 @@ def fill(take):
         left &= ~q
     return ~rest & ~locks, locks
 take, L1 = fill(biggest(take)); take = grown(take, 9, vis | take) & ~L1; take = ~grown(~take & ~L1, 7) & ~L1; take, L2 = fill(biggest(take)); take &= ~L1; facing = np.einsum('ij,ij->i', fn, c - np.array(O)) > 0; take = grown(take, 3, facing & ~(L1 | L2)); take = ~biggest(~grown(take, 2, facing)) if False else take
+lk = ren_locks.mask(HP, ren_locks.FLAT, .8, 4.); lk = lk[HF].all(1); log('locks lying on the cheeks', int(lk.sum()), 'of them already hair', int((lk & ~take).sum())); take &= ~lk; take = biggest(take)
 pieces = ~take; rest = biggest(pieces); left = pieces & ~rest
 while left.any():       # a lock that only hangs on the replaced skin stays as a piece of its own
     q = biggest(left); m_ = c[q].mean(0); face_part = abs(m_[0]) < .0285 and .84 < m_[2] < .8975 and first(Vector(c[np.nonzero(q)[0][0]]), None); log('loose piece', int(q.sum()), m_.round(3), 'part of the old face' if face_part else 'kept')

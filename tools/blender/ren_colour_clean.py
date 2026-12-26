@@ -1,5 +1,6 @@
 # Phase 2, step 5 (plain Python): which part of the head is hair and which is skin, decided along the creases of the surface,
 # and the colour of the high model with skin-coloured hair tips and hair-coloured smears on the skin filled in from clean neighbours.
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ren_locks
 import numpy as np, scipy.sparse as S; from scipy.spatial import cKDTree; from scipy.sparse.linalg import cg
 W = 'Work/Ren/'; z = np.load(W + 'head_clean.npz'); P, F = z['P'].astype('f8'), z['F']; q = np.load(W + 'head_colour.npz'); C, N, D = q['C'].astype('f8'), q['N'].astype('f8'), q['D']; l = np.load(W + 'low_tris.npz'); n = len(P)
 sk = (C[:, 0] > .40) & (C[:, 0] - C[:, 2] > .10); lum = C @ [.3, .59, .11]
@@ -19,6 +20,8 @@ skin0 = centre | side | sk & ear | sk & (D > .03) & (P[:, 2] < .842) & (np.hypot
 lock = (P[:, 0] < -.029) & (P[:, 1] > -.0062) & (P[:, 1] < .004) & (P[:, 2] < .857) & (P[:, 2] > .838) & (D < .012); skin0 &= ~lock
 top_ = around & (P[:, 2] > .8828); skin0 &= ~top_
 hair0 = ~skin0 & ((~sk & (lum < .42) & ~around & ((P[:, 2] > .84) | (D < .02))) | (D < .010) & ~ear & ~around | around & ~ear & (D < .006) | lock | top_ | around & ~ear & ~sk & (lum < .36) & (P[:, 1] > .001) & (P[:, 2] < .888))
+hp, sp = ren_locks.mask(P, ren_locks.HAIR, N=N), ren_locks.mask(P, ren_locks.SKIN, N=N); sp &= ~hp; band = ren_locks.mask(P, ren_locks.HAIR, 1.1, N=N) & ~hp & ~sp      # drawn outlines come first; the narrow band between them is left to the creases
+skin0 = (skin0 & ~hp & ~band) | sp; hair0 = (hair0 & ~sp & ~band) | hp; print('drawn hair', hp.sum(), 'skin', sp.sum(), 'left to the creases', band.sum())
 print('seeds skin', skin0.sum(), 'hair', hair0.sum(), 'open', (~skin0 & ~hair0).sum())
 v = np.where(skin0, 1., 0.); v = spread(lap(np.exp(-hollow * 40) + 1e-5), skin0 | hair0, v); skin = v > .5
 from scipy.sparse.csgraph import connected_components

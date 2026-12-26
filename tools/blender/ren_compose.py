@@ -1,6 +1,6 @@
 # Phase 2, step 7 (plain Python): finished texture sheets from the raw copies.
 # The face takes brows, lids, lips, nostrils and skin tone from the owner's own head reference, projected from the front and lined up with the model's lids, lips and brows.
-import numpy as np, sys, os
+import numpy as np, sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ren_locks
 from PIL import Image, ImageDraw; from scipy import ndimage as I; from scipy.interpolate import RBFInterpolator
 W = 'Work/Ren/'; RAW = W + 'phase2/raw/'; OUT = W + 'phase2/'; R = 4096
 L = lambda n: np.load(RAW + n + '.npy')[::-1, :, :3].astype('f4')
@@ -30,8 +30,20 @@ for x, z, px, py in ((10.0, 868.7, 675.5, 768.5), (13.6, 872.0, 694, 750), (16.5
 for x, z, px, py in ((0, 837.7, AX, 970.5), (5, 837.4, 648, 970), (10.8, 836.8, 691, 974.5), (0, 840.0, AX, 957), (3, 840.0, 634, 954.5), (0, 833.3, AX, 998), (6, 834.2, 655, 992), (3.6, 847.6, 641.5, 902.5), (0, 844.5, AX, 915)): tie(x * 1e-3, z * 1e-3, px, py)
 for x, z in ((0, .92), (.03, .92), (.036, .87), (.033, .845), (.0, .805), (.025, .81), (0, .885), (0, .865), (.012, .885), (.028, .889), (.018, .857), (.02, .84)): q = g(x, z); tie(x, z, *q)
 P0, P1 = np.array(P0), np.array(P1); u_, ix = np.unique(P0.round(3), axis=0, return_index=True); rbf = RBFInterpolator(P0[ix], (P1 - P0)[ix], kernel='thin_plate_spline', smoothing=.5)
+# ---- colour of the head: every texel asks the nearest point of the high model that faces the same way.
+# (Rays, as used for the normals, met a lock hanging just above the skin first and left its colour on the skin.)
+from scipy.spatial import cKDTree
+_z, _q = np.load(W + 'head_clean.npz'), np.load(W + 'head_paint.npz'); HP, HN = _z['P'].astype('f8'), np.load(W + 'head_colour.npz')['N'].astype('f4'); HT = cKDTree(HP)
+def ask(nm, cov):
+    ps, on = L(nm + '_pos')[cov], L(nm + '_ons')[cov]; on /= np.linalg.norm(on, axis=1)[:, None] + 1e-9; out = [np.zeros((*cov.shape, 3), 'f4'), np.zeros((*cov.shape, 3), 'f4'), np.zeros(cov.shape, 'f4')]; res = [np.zeros((len(ps), 3), 'f4'), np.zeros((len(ps), 3), 'f4'), np.zeros(len(ps), 'f4')]
+    for a in range(0, len(ps), 400000):
+        b = slice(a, a + 400000); d, i = HT.query(ps[b], k=14, workers=-1); dot = np.einsum('nkc,nc->nk', HN[i], on[b]); f = np.clip((dot - .15) / .35, 0, 1); d2 = np.where(f > 0, d, 9.); m = d2.min(1); none = m > 8; f[none] = 1; m[none] = d[none, 0]; w = f * np.exp(-(d ** 2 - (m ** 2)[:, None]) / (2 * .00038 ** 2)); w = np.clip(w, 0, 1); w /= w.sum(1)[:, None] + 1e-12
+        res[0][b] = np.einsum('nk,nkc->nc', w, _q['SK'][i]); res[1][b] = np.einsum('nk,nkc->nc', w, _q['HA'][i]); res[2][b] = (w * _q['sm'][i]).sum(1)
+    ed = ren_locks.edge(ps, on, HP); res[2] = np.where(ed >= 0, .5 + (ed - .5) / 9, res[2])      # the drawn outlines give a clean edge
+    for o_, r_ in zip(out, res): o_[cov] = r_
+    out[2] = out[2] * .5 + .5; wrong = cov & (np.abs(out[2] - L(nm + '_skin')[..., 0]) > .12); print(nm, 'texels that had met another surface', int(wrong.sum()), 'of', int(cov.sum())); return (*out, I.binary_dilation(wrong, iterations=6))
 # ---- face
-pos = L('face_pos'); cov = L('face_cov')[..., 0] > .5; col, sk, nr = L('face_skc'), L('face_skin')[..., 0], L('face_nrm'); ok = cov & (sk > .4); hit = cov & (sk > .72)
+pos = L('face_pos'); cov = L('face_cov')[..., 0] > .5; nr = L('face_nrm'); col, hac, sk, wrong = ask('face', cov); ok = cov; hit = cov & (sk > .72) & ~wrong
 gy, gx = np.mgrid[380:1240:8, 380:860:8]; dd = rbf(np.c_[gx.ravel(), gy.ravel()].astype('f8')).reshape(*gx.shape, 2)
 gain = base / np.array([217, 181, 158], 'f4') * 255; print('skin tone change', gain.round(3))
 def paint(pos, ons, clean):
@@ -41,18 +53,18 @@ def paint(pos, ons, clean):
     edge = np.clip((.0315 - ax) / .005, 0, 1) * np.clip((.899 - pos[..., 2]) / .012, 0, 1) * np.clip((pos[..., 2] - .8165) / .006, 0, 1) * np.clip((-.030 - pos[..., 1]) / .006, 0, 1); feat = np.clip(1 - np.hypot((ax - .019) / .0135, (pos[..., 2] - .8765) / .0125), 0, 1) * 4
     base_ = np.clip((.0095 - ax) / .002, 0, 1) * np.clip(1.6 - np.abs(pos[..., 2] - .8468) / .0032, 0, 1); front = np.maximum(front, base_)      # the underside of the nose
     w = np.clip(np.maximum(front, np.minimum(feat, 1) * np.clip((-ons[..., 1] - .1) / .2, 0, 1)) * edge * kn, 0, 1)[..., None]; return clean * (1 - w) + pr * w
-clean = np.clip(fill(col, ok) * gain, 0, 1); ax = np.abs(pos[..., 0]); hs = I.gaussian_filter(np.clip((.75 - fill(sk, ok)) * 18, 0, 1) * (ax > .0245), 1.5)[..., None]; c = paint(pos, L('face_ons'), clean)
+clean = np.clip(fill(col, ok) * gain, 0, 1); ax = np.abs(pos[..., 0]); hs = I.gaussian_filter(np.clip((.75 - fill(sk, ok)) * 18 + .5, 0, 1) * (ax > .0245), 1.5)[..., None]; c = paint(pos, L('face_ons'), clean)
 kind = L('face_in')      # red: lid edge and socket, green: mouth pocket
 wet = np.clip(kind[..., 0], 0, 1)[..., None]; up = (pos[..., 2] > .8697 + (ax - .010) * .16)[..., None]; c = c * (1 - wet) + np.where(up, np.array([.17, .11, .12]), np.array([.80, .53, .47])) * wet
-no = np.clip(kind[..., 2] * 1.1, 0, 1)[..., None]; c = c * (1 - no * .8) + np.array([.36, .17, .13]) * no * .8; mo = np.clip(kind[..., 1], 0, 1)[..., None]; c = c * (1 - mo) + np.array([.30, .12, .12]) * mo; c = c * (1 - hs) + fill(L('face_hac'), ok) * hs; c = fill(c, cov); save('Ren_Face_BaseColor', c)
+no = np.clip(kind[..., 2] * 1.1, 0, 1)[..., None]; c = c * (1 - no * .8) + np.array([.36, .17, .13]) * no * .8; mo = np.clip(kind[..., 1], 0, 1)[..., None]; c = c * (1 - mo) + np.array([.30, .12, .12]) * mo; c = c * (1 - hs) + fill(hac, ok) * hs; c = fill(c, cov); save('Ren_Face_BaseColor', c)
 lips = np.clip(1.25 - np.hypot(pos[..., 0] / .0098, (pos[..., 2] - .8367) / .0034), 0, 1); save('Ren_Face_Roughness', fill(.56 - .16 * np.minimum(lips * 3, 1) - .25 * wet[..., 0], cov))
 def normals(n, bad, soft=0):
     v = n * 2 - 1; v[bad] = (0, 0, 1); return v
 hit &= ~I.binary_dilation(cov & ~hit, iterations=34); v = normals(nr, ~hit | (nr[..., 2] < .72)); calm = np.clip(1.5 - np.hypot((ax - .019) / .0125, (pos[..., 2] - .8707) / .0062), 0, 1) + np.clip(1.6 - np.hypot(ax / .0125, (pos[..., 2] - .837) / .0045), 0, 1) + wet[..., 0] + mo[..., 0]; calm = np.clip(calm * 2, 0, 1)[..., None]; v = v * (1 - calm) + np.array([0, 0, 1.]) * calm
 v = np.stack([I.gaussian_filter(v[..., i], 7) for i in range(3)], -1); v /= np.linalg.norm(v, axis=-1, keepdims=True); save('Ren_Face_Normal', fill(v, cov) * .5 + .5); save('Ren_Face_AO', fill(.35 + .65 * L('face_ao')[..., 0], cov))
 # ---- hair, ears, neck
-cov = L('hair_cov')[..., 0] > .5; sc, hc, sk, nr = L('hair_skc'), L('hair_hac'), L('hair_skin')[..., 0], L('hair_nrm'); ok = cov & (sk > .4); s = np.clip((fill(sk, ok) * 2 - 1.5) * 9 + .5, 0, 1)[..., None]; hp = fill(L('hair_pos'), cov); s = np.maximum(s, ((hp[..., 2] < .8235) & (hp[..., 1] < -.012))[..., None]); c = fill(hc, ok) * (1 - s) + paint(fill(L('hair_pos'), cov), fill(L('hair_ons'), cov), np.clip(fill(sc, ok) * gain, 0, 1)) * s; save('Ren_Hair_BaseColor', c); save('Ren_Hair_Roughness', .60 - .03 * s[..., 0])
-v = normals(nr, ~ok | (nr[..., 2] < .74) | (hp[..., 2] < .8165) & (hp[..., 1] < -.012)); save('Ren_Hair_Normal', fill(v / np.linalg.norm(v, axis=-1, keepdims=True), cov) * .5 + .5); save('Ren_Hair_AO', fill(.3 + .7 * L('hair_ao')[..., 0], cov))
+cov = L('hair_cov')[..., 0] > .5; nr = L('hair_nrm'); sc, hc, sk, wrong = ask('hair', cov); ok = cov; s = np.clip((fill(sk, ok) * 2 - 1.5) * 9 + .5, 0, 1)[..., None]; hp = fill(L('hair_pos'), cov); s = np.maximum(s, ((hp[..., 2] < .8235) & (hp[..., 1] < -.012) & (np.abs(hp[..., 0]) < .0205))[..., None]); c = fill(hc, ok) * (1 - s) + paint(fill(L('hair_pos'), cov), fill(L('hair_ons'), cov), np.clip(fill(sc, ok) * gain, 0, 1)) * s; save('Ren_Hair_BaseColor', c); save('Ren_Hair_Roughness', .60 - .03 * s[..., 0])
+v = normals(nr, ~ok | wrong | (nr[..., 2] < .74) | (hp[..., 2] < .8165) & (hp[..., 1] < -.012)); save('Ren_Hair_Normal', fill(v / np.linalg.norm(v, axis=-1, keepdims=True), cov) * .5 + .5); save('Ren_Hair_AO', fill(.3 + .7 * L('hair_ao')[..., 0], cov))
 # ---- body
 cov = L('body_cov')[..., 0] > .5; c = fill(L('body_col'), cov); c = lin2s(c) if os.environ.get('LIN', '1') == '1' else c; 
 # skin of the body: the same tone as the face. The throat below the joint had smears of collar colour

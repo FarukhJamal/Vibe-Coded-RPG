@@ -17,18 +17,26 @@ Finished files: `Work/Ren/final/` (not in git): `Ren_Final.fbx`, `Ren_Final.blen
 ## Numbers (exported FBX, read back)
 | | Retopo | Final |
 |---|---|---|
-| Triangles, body mesh | 23,127 | 43,812 |
+| Triangles, body mesh | 23,127 | 43,780 |
 | Triangles, eyes and lashes | - | 2,672 |
 | Edges shared by 3+ faces | see phase 1 | 0 |
 | Flipped neighbours | see phase 1 | 0 |
 | Open edges | see phase 1 | 54, all inside the eye sockets behind the eyeballs |
-| Face pairs that cross | see phase 1 | 8 |
+| Face pairs that cross | see phase 1 | 10 |
+
+Also measured on the body mesh: 4 faces without area, 8 folded quads, 3 pinched points (before the correction below: 0, 7 and 2; crossing pairs 8).
+
+## Correction after review: hair against skin
+- The tips of the locks lying flat on the cheeks are painted in skin colour in the original. They had been taken for skin and partly replaced by the smooth face surface, so hair and cheek ran into each other.
+- These locks (both cheeks, both sideburns) are now outlined by hand in `tools/blender/ren_locks.py`, kept as their own geometry and coloured as hair up to a clean edge.
+- Colours are now taken from the nearest matching surface of the high-poly model, which removed dark strips beside the locks.
 
 ## Known limits
-- 20,685 triangles more than the retopology; almost all of it is hair. The hair is triangle-heavy, simplified by script and not drawn by hand. Game use would want lower-detail versions.
+- 20,653 triangles more than the retopology; almost all of it is hair. The hair is triangle-heavy, simplified by script and not drawn by hand. Game use would want lower-detail versions.
 - Hair colour is smooth; the fine painted strands of the concept art are not there.
 - The hair keeps the shape of the 3D model, so the fringe covers more of the face than in the head reference.
-- Small marks remain: on the bridge of the nose under a lock, where two locks meet the left cheek, a faint outline at the throat, dark dashes along the scarf edge (already in the original).
+- Small marks remain: a dark speck under the jaw behind each sideburn and slightly rough hair edges between the locks in extreme close-up, a faint outline at the throat, dark dashes along the scarf edge (already in the original).
+- The small dark dot on the bridge of the nose in some pictures is the shadow of a lock; it moves with the light and is not in the textures.
 - The shade of the upper lid is painted on the eyeball and turns with it in extreme gaze directions.
 - No rig, no blend shapes, not tested in Unity or in motion.
 
