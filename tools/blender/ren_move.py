@@ -40,6 +40,9 @@ def world(s, P, gr=(1, 1)):
     grip(Rl, 'L', gr[0]); grip(Rl, 'R', gr[1]); G = {'root': A([0, 0, 0.])}; Rw = {'root': Rl['root']}
     for b in ORDER[1:]: p = PAR[b]; G[b] = hips if b == 'hips' else G[p]+Rw[p]@(JJ[b]-JJ[p]); Rw[b] = Rw[p]@Rl[b]
     return G, Rw
+def hold(c, P):
+    """how far the left and right hand are closed"""
+    two = P['LG'][0] > .5; free = c.startswith(('npc', 'pose_calm', 'interact', 'rest', 'hover')) or c in ('idle', 'walk', 'run', 'sprint', 'walk_b', 'strafe_l', 'strafe_r'); return (1 if two or 'dual' in c or 'fist' in c else .15, .15 if free else 1)
 def play(seq, fps=30, warm=30, blend=.10):
     """list of world poses with cloth; the body travels as in the game"""
     s = solver(); fr = []; pos = A([0, 0, 0.]); prev = None
@@ -49,7 +52,7 @@ def play(seq, fps=30, warm=30, blend=.10):
             t = i/fps; P = f(t % L if me['loop'] else min(L, t))
             if prev is not None and t < blend: k = t/blend; P = anim.unflat(anim.flat(prev)*(1-k)+anim.flat(P)*k)
             last = P; v = me['spd'] if me['loop'] else (me['move']/L if me['move'] else 0); side = {'strafe_l': (1, 0), 'strafe_r': (-1, 0), 'walk_b': (0, 1)}.get(c, (0, -1)); pos = pos+A([side[0]*v, side[1]*v, 0])/fps
-            two = P['LG'][0] > .5; armed = not c.startswith(('npc', 'idle_fist', 'pose_calm')) and c not in ('idle', 'walk', 'run', 'sprint'); fr.append((P, pos.copy(), (1 if two or 'dual' in c else .15, 1 if armed else .15)))
+            fr.append((P, pos.copy(), hold(c, P)))
         prev = last
     cl = K.Cloth(ORDER, PAR, JJ); out = []
     def at(P, pos, g): G, Rw = world(s, P, g); return {b: v+pos for b, v in G.items()}, Rw

@@ -137,19 +137,46 @@ def seen(f):
         t = P[[vs[0], vs[i], vs[i+1]]]; m_ = np.cross(t[1]-t[0], t[2]-t[0]); m_ /= max(1e-12, np.linalg.norm(m_))
         for w in ((1/3, 1/3, 1/3), (.8, .1, .1), (.1, .8, .1), (.1, .1, .8)): o_ = Vector(w@t+m_*3e-4); c_ += sum(1 for d in DR[DR@m_ > .05] if bvh.ray_cast(o_, Vector(d))[0] is None)
     return c_/(len(vs)-2)
+# cream paint of the front cloth that lies on the trousers below it: those faces borrow the picture of a plain trouser face near by
+uv_ = b.loops.layers.uv.active; tone = np.zeros(len(b.faces)); fc = A([f.calc_center_median() for f in b.faces]); gou = WT[:, ix['gourd_1']] > .02; same = A([not gou[[v.index for v in f.verts]].any() and low[(vs := [v.index for v in f.verts])].all() and ((lab[vs] == 0).all() or (np.isin(lab[vs], (0, PANEL)).all() and P[vs][:, 1].max() < -.08 and P[vs][:, 2].min() > .54 and ax[vs].max() < .19)) for f in b.faces]); im_ = {}
+def pix(f):
+    m_ = me.materials[f.material_index]
+    if m_.name not in im_: nd = next(x for x in m_.node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Base Color'].links[0].from_node; im = nd.image; px = np.empty(im.size[0]*im.size[1]*4, 'f4'); im.pixels.foreach_get(px); im_[m_.name] = px.reshape(im.size[1], im.size[0], 4)[..., :3]
+    I_ = im_[m_.name]; u = A([l[uv_].uv for l in f.loops]); c_ = u.mean(0); q = np.vstack([c_]+[(u*a_+np.roll(u, 1, 0)*(1-a_))*r_+c_*(1-r_) for r_ in (.35, .65, .93) for a_ in (0, .33, .67)]); return I_[np.clip((q[:, 1]*I_.shape[0]).astype(int), 0, I_.shape[0]-1), np.clip((q[:, 0]*I_.shape[1]).astype(int), 0, I_.shape[1]-1)].mean(1)
+cand = [f for f in b.faces if same[f.index] and .40 < fc[f.index][2] < .97]; light = {f.index: pix(f) for f in cand}; plain = [i for i, v in light.items() if v.max() < .30]; pc = fc[plain]; nd_ = 0
+def plainly(f):
+    global nd_
+    for j in A(plain)[np.argsort(((pc-fc[f.index])**2).sum(1))[:40]]:
+        g_ = b.faces[int(j)]
+        if len(g_.loops) == len(f.loops) and g_.material_index == f.material_index: [setattr(l[uv_], 'uv', k_[uv_].uv.copy()) for l, k_ in zip(f.loops, g_.loops)]; nd_ += 1; break
+for f in cand:
+    if light[f.index].max() > .36: plainly(f)
+TR = np.median(A([im_['Ren_Body'][int(np.clip(l[uv_].uv[1], 0, .9999)*im_['Ren_Body'].shape[0]), int(np.clip(l[uv_].uv[0], 0, .9999)*im_['Ren_Body'].shape[1])] for j in plain for l in b.faces[int(j)].loops]), 0); print('EB trouser colour', np.round(TR, 3))
+# the inside of the front cloth is painted dark: it borrows the cream of the outside, so a fold never looks like a hole
+def rgb(f): pix(f); I_ = im_[me.materials[f.material_index].name]; u = A([l[uv_].uv for l in f.loops]).mean(0); return I_[int(np.clip(u[1], 0, .9999)*I_.shape[0]), int(np.clip(u[0], 0, .9999)*I_.shape[1])]
+tabf = [f for f in b.faces if (G_[(vs := [v.index for v in f.verts])] == 2).sum()*2 > len(vs) and not gou[vs].any() and .5 < fc[f.index][2] < .93]; tone_ = {f.index: (pix(f), rgb(f)) for f in tabf}; cream = [i for i, (q, c) in tone_.items() if q.min() > .55 and c[0]-c[2] < .25]; cc = fc[cream]; ni_ = 0
+for f in tabf:
+    q, c = tone_[f.index]
+    if q.min() > .42 or c[0]-c[1] > .10 or (rb[[v.index for v in f.verts]].any() and q.max() < .5): continue
+    if q.max() > .55 and N[[v.index for v in f.verts], 1].mean() < -.3 and f.normal.y < -.5 and q.mean() > .5: continue       # gold pattern on the outside stays
+    for j in A(cream)[np.argsort(((cc-fc[f.index])**2).sum(1))[:60]]:
+        g_ = b.faces[int(j)]
+        if len(g_.loops) == len(f.loops) and g_.material_index == f.material_index: [setattr(l[uv_], 'uv', k_[uv_].uv.copy()) for l, k_ in zip(f.loops, g_.loops)]; ni_ += 1; break
+print('EB cream faces', len(cream), 'inside painted', ni_, 'of', len(tabf))
 drop = []
 for f in list(b.faces):
     vs = [v.index for v in f.verts]; m = len(vs)
     if not any(tuple(sorted((vs[i], vs[i-1]))) in tied for i in range(m)):
-        if low[vs].all() and (G_[vs] == 0).all() and col[vs].mean() > .33 and P[vs][:, 1].max() < -.05 and .5 < P[vs][:, 2].mean() < .92 and seen(f) < 14: drop.append(f)      # cream scraps below the front cloth
+        if low[vs].all() and (G_[vs] == 0).all() and .56 < P[vs][:, 2].min() and P[vs][:, 2].max() < .97 and seen(f) < 14: drop.append(f)      # ragged remains below coat and front cloth: the lining takes over
         continue
     D_ = G_[vs][:, None] == G_[vs][None]; sn = seen(f)
     if sn < 14: drop.append(f); continue
     gs = G_[vs]; o_ = 2 if (gs == 2).any() and col[vs].mean() > .33 else 1 if (gs == 1).mean() > .6 and sn > 60 else 0 if (gs == 0).any() else 1; own = int(np.nonzero(gs == o_)[0][0]) if (gs == o_).any() else 0
+    if o_ == 0 and not gou[vs].any() and ((lab[vs] != PANEL).all() or P[vs][:, 2].min() > .54) and P[vs][:, 1].mean() < .02 and pix(f).max() > .36: plainly(f)
     for i, l in enumerate(list(f.loops)):
         if D_[own, i]: continue
         sep.append((l, vs[i], [vs[k] for k in range(m) if D_[own, k]]))
-b.verts.ensure_lookup_table(); P2 = list(P)
+print('EB cream paint on the trousers', nd_); b.verts.ensure_lookup_table(); P2 = list(P)
 for l, v, keep in sep:
     w = WT[keep].mean(0); near_ = [k for k in nb[v] | {q for a in keep for q in nb[a]} | set(keep) if G_[k] == G_[keep[0]]]; near_ = near_ or keep; g = 1/np.maximum(1e-4, np.linalg.norm(P[near_]-P[v], axis=1))**2; w = (WT[near_]*g[:, None]).sum(0)/g.sum(); old = l.vert; nv = bmesh.utils.loop_separate(l) if len(old.link_loops) > 1 else old
     newW.append((nv, w))
@@ -173,7 +200,7 @@ def lining():
         Rr = np.full((len(zs), na), np.nan)
         for i, z_ in enumerate(zs):
             for k in range(na):
-                a = 2*math.pi*k/na; d = Vector((math.sin(a), math.cos(a), 0)); o_ = Vector((cx(z_)*sd, -.022, z_)); q = bvh.ray_cast(o_, d, .3); x_ = q[3] if q[0] is not None else .12; x_ -= .013 if q[0] is not None and (G_[list(F[q[2]])] == 1).any() else .004 if z_ > .53 else 0; lim = (cx(z_)-.002)/max(1e-6, -d.x*sd) if d.x*sd < 0 else 9; Rr[i, k] = min(x_, lim, .150)
+                a = 2*math.pi*k/na; d = Vector((math.sin(a), math.cos(a), 0)); o_ = Vector((cx(z_)*sd, -.022, z_)); q = bvh.ray_cast(o_, d, .3); x_ = q[3] if q[0] is not None else .12; x_ -= .030 if q[0] is not None and (G_[list(F[q[2]])] == 2).any() else .013 if q[0] is not None and (G_[list(F[q[2]])] == 1).any() else .004 if z_ > .53 else 0; lim = (cx(z_)-.002)/max(1e-6, -d.x*sd) if d.x*sd < 0 else 9; Rr[i, k] = min(x_, lim, .150)
         for _ in range(3): Rr = np.minimum(Rr, (np.roll(Rr, 1, 1)+np.roll(Rr, -1, 1)+2*Rr)/4); u_ = np.vstack([Rr[:1], Rr, Rr[-1:]]); Rr = np.minimum(Rr, (u_[:-2]+u_[2:]+2*Rr)/4)
         Rr = np.maximum(Rr-.005, .02); o0 = len(V)
         for i, z_ in enumerate(zs):
@@ -181,7 +208,7 @@ def lining():
         for i in range(len(zs)-1):
             for k in range(na): k2 = (k+1) % na; f_ = (o0+i*na+k, o0+(i+1)*na+k, o0+(i+1)*na+k2, o0+i*na+k2); Fc.append(f_ if sd else f_)
     m_ = bpy.data.meshes.new('Ren_Lining'); m_.from_pydata(V, [], Fc); m_.update(); [setattr(p_, 'use_smooth', True) for p_ in m_.polygons]; o_ = bpy.data.objects.new('Ren_Lining', m_); bpy.context.scene.collection.objects.link(o_)
-    navy = np.median(col[(lab == PANEL) & low & (col.mean(1) < .25)], 0); lin_ = tuple(((navy+.055)/1.055)**2.4)+(1,); print('EB lining colour', np.round(navy, 3)); mt_ = bpy.data.materials.new('Ren_Lining'); mt_.diffuse_color = lin_; mt_.use_nodes = True; bs = mt_.node_tree.nodes.get('Principled BSDF'); bs.inputs['Base Color'].default_value = lin_; bs.inputs['Roughness'].default_value = .75; m_.materials.append(mt_)
+    navy = np.median(col[(lab == PANEL) & low & (col.mean(1) < .25)], 0); navy = TR; lin_ = tuple(((navy+.055)/1.055)**2.4)+(1,); print('EB lining colour', np.round(navy, 3)); mt_ = bpy.data.materials.new('Ren_Lining'); mt_.diffuse_color = lin_; mt_.use_nodes = True; bs = mt_.node_tree.nodes.get('Principled BSDF'); bs.inputs['Base Color'].default_value = lin_; bs.inputs['Roughness'].default_value = 1; m_.materials.append(mt_)
     v_ = A(V); w_ = R.legs(v_[:, 0], v_[:, 2]); gp = [o_.vertex_groups.new(name=x) for x in R.LEGB]; [gp[k].add([i], float(w_[i, k]), 'REPLACE') for i in range(len(V)) for k in range(5) if w_[i, k] > .01]; print('EB lining', len(V), len(Fc)); return o_
 lin = lining()
 np.savez(W_+'rig.npz', W=WT, P=P, bones=A(order))

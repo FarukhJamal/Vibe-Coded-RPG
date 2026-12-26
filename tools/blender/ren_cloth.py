@@ -9,7 +9,7 @@ def swing(a, b):
     if c < -.9999: return np.diag([-1., 1, -1])
     K = A([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3)+K+K@K/(1+c)
 #            pull  keep  gravity  follow leg   largest angle   (pull per second, keep = speed kept per 1/60 s)
-KIND = dict(coat=(34, .90, 7.0, .45, 70), tab=(26, .90, 8.0, .45, 80), sleeve=(12, .88, 9.8, 0, 100), tassel=(20, .93, 9.8, 0, 50), gourd=(22, .93, 9.8, 0, 35), pony=(38, .90, 4.0, 0, 55))
+KIND = dict(coat=(34, .90, 7.0, .45, 85), tab=(30, .88, 8.0, .80, 105), sleeve=(12, .88, 9.8, 0, 100), tassel=(20, .93, 9.8, 0, 50), gourd=(22, .93, 9.8, 0, 35), pony=(38, .90, 4.0, 0, 55))
 SK = ('coat', 'tab')
 class Cloth:
     def __init__(s, order, P, J):
@@ -32,10 +32,14 @@ class Cloth:
     def at(s, c, z, p):
         """point of a chain at a rest height"""
         k = np.interp(-z, -c['r'][:, 2], range(c['m']+1)); i = min(int(k), c['m']-1); return p[i]+(p[i+1]-p[i])*(k-i)
+    def sag(s, c, i, G, Rw):
+        """how far the middle front cloth may sink between knees that stand apart sideways"""
+        if c['n'] != 'tabC_': return 0
+        a, b = 'shin.L', 'shin.R'; return min(max(.5*((G[a]-G[b])@Rw['hips'][:, 0]-(s.J[a]-s.J[b])[0]), 0), .10)*i/c['m']
     def goals(s, G, Rw):
         for c in s.ch:
             pa = c['par']; T = lambda b, q: G[b]+Rw[b]@(q-s.J[b]); c['g'] = [T(pa, q) for q in c['r']]; c['g0'] = c['g']
-            if c['k'] in SK: e = [sum(w*T(b, q) for b, w in zip(R.LEGB, l) if w > 0) for q, l in zip(c['r'], c['lw'])]; d = e[0]-c['g'][0]; c['g'] = [(1-c['fol'])*(g+d)+c['fol']*v if i else v for i, (g, v) in enumerate(zip(c['g'], e))]
+            if c['k'] in SK: e = [sum(w*T(b, q) for b, w in zip(R.LEGB, l) if w > 0) for q, l in zip(c['r'], c['lw'])]; e = [v-nrm(sum(w*(Rw[b]@A([0, -1., 0])) for b, w in zip(R.LEGB, l)))*s.sag(c, i, G, Rw) for i, (v, l) in enumerate(zip(e, c['lw']))]; d = e[0]-c['g'][0]; c['g'] = [(1-c['fol'])*(g+d)+c['fol']*v if i else v for i, (g, v) in enumerate(zip(c['g'], e))]
     def reset(s, G, Rw):
         s.goals(G, Rw)
         for c in s.ch: c['p'] = [g.copy() for g in c['g']]; c['q'] = [g.copy() for g in c['g']]
@@ -61,7 +65,7 @@ class Cloth:
         for c in s.ch:
             if c['k'] in SK:
                 c['pl'] = []
-                for (q, w), n, r in zip(c['S'], c['n_'], c['r']): c['pl'].append([(sum(a*(m@r+t) for a, (m, t) in zip(v, M_)), nrm(sum(a*(m@n) for a, (m, t) in zip(v, M_)))) for v in w])
+                for i, ((q, w), n, r) in enumerate(zip(c['S'], c['n_'], c['r'])): h = s.sag(c, i, G, Rw); c['pl'].append([(sum(a*(m@r+t) for a, (m, t) in zip(v, M_))-o*h, o) for v in w for o in (nrm(sum(a*(m@n) for a, (m, t) in zip(v, M_))),)])
     def collide(s, c, G, Rw):
         k = c['k']
         if k in SK:
@@ -70,7 +74,7 @@ class Cloth:
                 p = c['p'][i]
                 for e, n in c['pl'][i]:
                     d = (e-p)@n
-                    if d > -.004: p = p+n*(d+.004)
+                    if d > -(air := .014 if k == 'tab' else .004): p = p+n*(d+air)
                 if tab:
                     n = H@c['n_'][i]; h = c['r'][i][2]; d = (s.at(tab, h, tab['p'])-s.at(tab, h, tab['g0'])-(p-c['g0'][i]))@n
                     if d > 0: p = p+n*d
